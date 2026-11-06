@@ -48,5 +48,6 @@ export const brandColors = {
 export const brandFont = {
   family: "Montserrat, sans-serif",
   weightRegular: 400,
-  weightBold: 700,
+  weightMedium: 500,
+  weightSemibold: 600,
 } as const;
