@@ -76,16 +76,38 @@ body {
   }
 }
 
+/* Skala hero pod wysokość viewportu — cały blok ma się mieścić w 100svh */
+.hero-logo {
+  width: clamp(5.5rem, 18svh, 13.5rem);
+}
+
+.hero-quote {
+  font-size: clamp(0.95rem, 2.6svh, 1.5rem);
+  line-height: 1.3;
+}
+
+.hero-title {
+  font-size: clamp(1.2rem, 3.8svh, 2.55rem);
+  line-height: 1.15;
+}
+
+.hero-purpose {
+  font-size: clamp(0.8rem, 2.15svh, 1.125rem);
+  line-height: 1.45;
+}
+
+.hero-cta {
+  min-height: clamp(2.4rem, 5.5svh, 3.15rem);
+  font-size: clamp(0.8rem, 2svh, 1rem);
+  animation: hero-copy-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
 .hero-copy-motion {
   animation: hero-copy-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .hero-bg-motion {
   animation: hero-bg-in 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.hero-cta {
-  animation: hero-copy-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
 }
 
 @media (prefers-reduced-motion: reduce) {

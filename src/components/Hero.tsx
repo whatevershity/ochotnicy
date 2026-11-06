@@ -9,7 +9,7 @@ export function Hero() {
   return (
     <section
       aria-label="Wprowadzenie"
-      className="relative isolate flex min-h-[100svh] items-center justify-center overflow-hidden"
+      className="hero relative isolate flex h-[100svh] max-h-[100svh] w-full items-center justify-center overflow-hidden"
     >
       <Image
         src="/brand/hero-dabrowszczacy.jpg"
@@ -20,38 +20,34 @@ export function Hero() {
         className="hero-bg-motion object-cover object-center"
       />
 
-      {/* Overlay jak na starej stronie: navy ~55% — mniej koloru, więcej czytelności */}
-      <div
-        aria-hidden
-        className="absolute inset-0 bg-[var(--ow-navy)]/55"
-      />
+      <div aria-hidden className="absolute inset-0 bg-[var(--ow-navy)]/55" />
 
-      <div className="relative z-10 flex w-full flex-col items-center px-5 py-16 text-center sm:px-8 sm:py-20 lg:px-12 lg:py-24">
-        <div className="hero-copy-motion flex w-full max-w-[42rem] flex-col items-center">
+      <div className="relative z-10 flex h-full w-full max-w-[42rem] flex-col items-center justify-center px-[clamp(1rem,3vw,2.5rem)] py-[clamp(0.75rem,3svh,2rem)] text-center">
+        <div className="hero-copy-motion flex w-full flex-col items-center gap-[clamp(0.55rem,2.2svh,1.35rem)]">
           <Image
             src="/brand/logo-white.png"
             alt="Logo Stowarzyszenia Ochotnicy Wolności"
             width={220}
             height={224}
             priority
-            className="h-auto w-[9.5rem] sm:w-[12rem] md:w-[14rem] lg:w-[15.5rem]"
+            className="hero-logo h-auto w-auto"
           />
 
-          <p className="mt-8 max-w-[34rem] text-pretty text-lg font-medium italic leading-snug text-white/95 sm:mt-10 sm:text-xl md:text-2xl md:leading-snug">
+          <p className="hero-quote max-w-[34rem] text-pretty font-medium italic text-white/95">
             {quote}
           </p>
 
-          <h1 className="mt-6 text-balance text-[1.65rem] font-medium leading-[1.2] tracking-tight text-white sm:mt-7 sm:text-3xl md:text-4xl md:leading-[1.15] lg:text-[2.75rem]">
+          <h1 className="hero-title text-balance font-medium tracking-tight text-white">
             Stowarzyszenie Ochotnicy Wolności
           </h1>
 
-          <p className="mt-5 max-w-[36rem] text-pretty text-base font-normal leading-relaxed text-white/88 sm:mt-6 sm:text-lg sm:leading-8">
+          <p className="hero-purpose max-w-[36rem] text-pretty font-normal text-white/88">
             {purpose}
           </p>
 
           <a
             href="#wiecej"
-            className="hero-cta mt-8 inline-flex min-h-12 items-center justify-center bg-[var(--ow-accent-dark)] px-8 text-sm font-medium tracking-wide text-white transition-[background-color,transform] duration-200 hover:bg-[var(--ow-accent-light)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white active:translate-y-px sm:mt-10 sm:min-h-[3.25rem] sm:px-9 sm:text-base"
+            className="hero-cta inline-flex items-center justify-center bg-[var(--ow-accent-dark)] px-[clamp(1.25rem,3vw,2.25rem)] font-medium tracking-wide text-white transition-[background-color,transform] duration-200 hover:bg-[var(--ow-accent-light)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white active:translate-y-px"
           >
             Dowiedz się więcej
           </a>
