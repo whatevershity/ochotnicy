@@ -34,24 +34,24 @@ export function Hero() {
           />
 
           {/* Cytat: element wspierający, nie konkuruje z H1 */}
-          <p className="hero-quote mt-[clamp(0.75rem,2.5svh,1.25rem)] max-w-[36rem] text-pretty font-normal italic text-white/80">
+          <p className="hero-quote mt-[clamp(1rem,3svh,1.5rem)] max-w-[36rem] text-pretty font-normal italic text-white/80">
             {quote}
           </p>
 
           {/* Tytuł: dominanta hierarchii — wyraźnie większy odstęp przed nim */}
-          <h1 className="hero-title mt-[clamp(1.1rem,3.5svh,2rem)] text-balance font-semibold uppercase tracking-[0.06em] text-white">
+          <h1 className="hero-title mt-[clamp(1.35rem,4svh,2.35rem)] text-balance font-semibold uppercase tracking-[0.06em] text-white">
             Stowarzyszenie
             <br />
             Ochotnicy Wolności
           </h1>
 
-          <p className="hero-purpose mt-[clamp(0.85rem,2.8svh,1.35rem)] max-w-[44rem] text-pretty font-normal text-white/88">
+          <p className="hero-purpose mt-[clamp(1.1rem,3.4svh,1.65rem)] max-w-[44rem] text-pretty font-normal text-white/88">
             {purpose}
           </p>
 
           <a
             href="#wiecej"
-            className="hero-cta mt-[clamp(1.25rem,4svh,2.25rem)] inline-flex items-center justify-center bg-[var(--ow-accent-dark)] px-[clamp(1.25rem,3vw,2.25rem)] font-medium tracking-wide text-white transition-[background-color,transform] duration-200 hover:bg-[var(--ow-accent-light)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white active:translate-y-px"
+            className="hero-cta mt-[clamp(1.5rem,4.5svh,2.5rem)] inline-flex items-center justify-center bg-[var(--ow-accent-dark)] px-[clamp(1.25rem,3vw,2.25rem)] font-medium tracking-wide text-white transition-[background-color,transform] duration-200 hover:bg-[var(--ow-accent-light)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white active:translate-y-px"
           >
             Dowiedz się więcej
           </a>
