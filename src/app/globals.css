@@ -76,29 +76,33 @@ body {
   }
 }
 
-/* Skala hero pod 100svh — z większym oddechem niż poprzednia, ciasna wersja */
+/*
+ * Hierarchia typografii hero (skala ~1.25 / major third):
+ * opis ≈ 1 → cytat ≈ 1.15 → tytuł ≈ 2.2–2.5 cytatu
+ * Odstępy asymetryczne: większy skok przed H1 i przed CTA.
+ */
 .hero-logo {
-  width: clamp(6.75rem, 20svh, 14.5rem);
+  width: clamp(5.75rem, 16svh, 12rem);
 }
 
 .hero-quote {
-  font-size: clamp(1.05rem, 2.9svh, 1.6rem);
-  line-height: 1.35;
+  font-size: clamp(0.95rem, 2.2svh, 1.2rem);
+  line-height: 1.4;
 }
 
 .hero-title {
-  font-size: clamp(1.55rem, 5svh, 3.15rem);
-  line-height: 1.12;
+  font-size: clamp(1.85rem, 6.2svh, 3.5rem);
+  line-height: 1.08;
 }
 
 .hero-purpose {
-  font-size: clamp(0.88rem, 2.35svh, 1.15rem);
-  line-height: 1.55;
+  font-size: clamp(0.9rem, 2.2svh, 1.0625rem);
+  line-height: 1.6;
 }
 
 .hero-cta {
-  min-height: clamp(2.6rem, 6svh, 3.25rem);
-  font-size: clamp(0.85rem, 2.1svh, 1rem);
+  min-height: clamp(2.55rem, 5.8svh, 3.15rem);
+  font-size: clamp(0.85rem, 2svh, 1rem);
   animation: hero-copy-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
 }
 

@@ -22,8 +22,8 @@ export function Hero() {
 
       <div aria-hidden className="absolute inset-0 bg-[var(--ow-navy)]/55" />
 
-      <div className="relative z-10 flex h-full w-full max-w-[44rem] flex-col items-center justify-center px-[clamp(1.25rem,4vw,3rem)] py-[clamp(1.25rem,5svh,3rem)] text-center">
-        <div className="hero-copy-motion flex w-full flex-col items-center gap-[clamp(0.85rem,3svh,1.75rem)]">
+      <div className="relative z-10 flex h-full w-full max-w-[48rem] flex-col items-center justify-center px-[clamp(1.25rem,4vw,3rem)] py-[clamp(1rem,4svh,2.5rem)] text-center">
+        <div className="hero-copy-motion flex w-full flex-col items-center">
           <Image
             src="/brand/logo-white.png"
             alt="Logo Stowarzyszenia Ochotnicy Wolności"
@@ -33,23 +33,25 @@ export function Hero() {
             className="hero-logo h-auto w-auto"
           />
 
-          <p className="hero-quote max-w-[34rem] text-pretty font-medium italic text-white/95">
+          {/* Cytat: element wspierający, nie konkuruje z H1 */}
+          <p className="hero-quote mt-[clamp(0.75rem,2.5svh,1.25rem)] max-w-[36rem] text-pretty font-normal italic text-white/80">
             {quote}
           </p>
 
-          <h1 className="hero-title text-balance font-medium uppercase tracking-[0.04em] text-white">
+          {/* Tytuł: dominanta hierarchii — wyraźnie większy odstęp przed nim */}
+          <h1 className="hero-title mt-[clamp(1.1rem,3.5svh,2rem)] text-balance font-semibold uppercase tracking-[0.06em] text-white">
             Stowarzyszenie
             <br />
             Ochotnicy Wolności
           </h1>
 
-          <p className="hero-purpose max-w-[40rem] text-pretty font-normal text-white/88">
+          <p className="hero-purpose mt-[clamp(0.85rem,2.8svh,1.35rem)] max-w-[44rem] text-pretty font-normal text-white/88">
             {purpose}
           </p>
 
           <a
             href="#wiecej"
-            className="hero-cta inline-flex items-center justify-center bg-[var(--ow-accent-dark)] px-[clamp(1.25rem,3vw,2.25rem)] font-medium tracking-wide text-white transition-[background-color,transform] duration-200 hover:bg-[var(--ow-accent-light)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white active:translate-y-px"
+            className="hero-cta mt-[clamp(1.25rem,4svh,2.25rem)] inline-flex items-center justify-center bg-[var(--ow-accent-dark)] px-[clamp(1.25rem,3vw,2.25rem)] font-medium tracking-wide text-white transition-[background-color,transform] duration-200 hover:bg-[var(--ow-accent-light)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white active:translate-y-px"
           >
             Dowiedz się więcej
           </a>
