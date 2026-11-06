@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Reveal } from "@/components/Reveal";
 
 const paragraphs = [
   "W lipcu 1936 roku w Hiszpanii doszło do buntu wojskowego generała Francisco Franco przeciwko legalnemu rządowi Republiki. Wojna domowa szybko stała się starciem faszyzmu z siłami, które stanęły w obronie demokracji i reform społecznych.",
@@ -12,7 +13,7 @@ export function DabrowszczacySection() {
     <section
       id="dabrowszczacy"
       aria-labelledby="dabrowszczacy-heading"
-      className="relative isolate mt-[clamp(6.25rem,12vw,8.75rem)] overflow-hidden"
+      className="relative isolate mt-[clamp(6.25rem,12vw,8.75rem)] scroll-mt-8 overflow-hidden"
     >
       <Image
         src="/brand/hero-dabrowszczacy.jpg"
@@ -22,13 +23,10 @@ export function DabrowszczacySection() {
         className="object-cover object-center opacity-40"
         aria-hidden
       />
-      <div
-        aria-hidden
-        className="absolute inset-0 bg-[var(--ow-navy)]/88"
-      />
+      <div aria-hidden className="absolute inset-0 bg-[var(--ow-navy)]/88" />
 
       <div className="relative z-10 px-[var(--space-section-x)] py-24 md:py-32">
-        <div className="mx-auto max-w-3xl text-center">
+        <Reveal className="mx-auto max-w-3xl text-center">
           <div
             aria-hidden
             className="mx-auto mb-8 h-1 w-12 bg-[var(--ow-accent)] md:mb-10"
@@ -42,11 +40,13 @@ export function DabrowszczacySection() {
           </h2>
 
           <div className="mt-10 space-y-7 text-pretty text-base leading-[1.7] text-white/88 md:mt-12 md:space-y-8 md:text-lg md:leading-[1.7]">
-            {paragraphs.map((paragraph) => (
-              <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+            {paragraphs.map((paragraph, index) => (
+              <Reveal key={paragraph.slice(0, 32)} delay={80 + index * 70}>
+                <p>{paragraph}</p>
+              </Reveal>
             ))}
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

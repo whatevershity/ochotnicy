@@ -66,10 +66,65 @@
   --font-sans: var(--font-montserrat);
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-montserrat), "Montserrat", sans-serif;
+}
+
+/* —— Scroll reveal —— */
+.reveal {
+  --reveal-duration: 0.6s;
+  --reveal-delay: 0ms;
+  opacity: 0;
+  transform: translateY(1rem);
+  transition:
+    opacity var(--reveal-duration) ease-out var(--reveal-delay),
+    transform var(--reveal-duration) ease-out var(--reveal-delay);
+  will-change: opacity, transform;
+}
+
+.reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* —— Hero text link (zamiast przycisku) —— */
+.hero-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ow-white);
+  font-size: clamp(0.95rem, 2.1svh, 1.05rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+  text-decoration-thickness: 1px;
+  transition: color 0.2s ease, font-weight 0.2s ease;
+}
+
+.hero-text-link__arrow {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.hero-text-link:hover {
+  color: #fff;
+  font-weight: 600;
+}
+
+.hero-text-link:hover .hero-text-link__arrow {
+  transform: translateX(4px);
+}
+
+.hero-text-link:focus-visible {
+  outline: 2px solid var(--ow-white);
+  outline-offset: 6px;
 }
 
 /* —— Przyciski (pill + hover) —— */
@@ -217,32 +272,39 @@ body {
   line-height: 1.6;
 }
 
-.hero-cta {
-  min-height: clamp(2.55rem, 5.8svh, 3.15rem);
-  font-size: clamp(0.85rem, 2svh, 1rem);
-  animation: hero-copy-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+.hero-text-link.hero-cta-enter,
+.hero-cta-enter {
+  animation: hero-copy-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
 }
 
 .hero-copy-motion {
-  animation: hero-copy-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: hero-copy-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .hero-bg-motion {
-  animation: hero-bg-in 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: hero-bg-in 1.3s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .hero-copy-motion,
   .hero-bg-motion,
-  .hero-cta,
+  .hero-cta-enter,
   .ow-btn,
-  .ow-card {
+  .ow-card,
+  .reveal {
     animation: none;
     transition: none;
+    opacity: 1;
+    transform: none;
   }
 
   .ow-btn:hover,
-  .ow-card:hover {
+  .ow-card:hover,
+  .hero-text-link:hover .hero-text-link__arrow {
     transform: none;
   }
 }

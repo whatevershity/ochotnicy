@@ -47,8 +47,14 @@ export function Hero() {
             {purpose}
           </p>
 
-          <a href="#wiecej" className="ow-btn hero-cta mt-[clamp(2.25rem,6.5svh,3.6rem)]">
-            Dowiedz się więcej
+          <a
+            href="#dabrowszczacy"
+            className="hero-text-link hero-cta-enter mt-[clamp(2.25rem,6.5svh,3.6rem)]"
+          >
+            <span>Poznaj historię</span>
+            <span aria-hidden className="hero-text-link__arrow">
+              →
+            </span>
           </a>
         </div>
       </div>
