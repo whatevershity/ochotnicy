@@ -87,8 +87,8 @@ body {
 }
 
 .hero-title {
-  font-size: clamp(1.35rem, 4.1svh, 2.65rem);
-  line-height: 1.18;
+  font-size: clamp(1.55rem, 5svh, 3.15rem);
+  line-height: 1.12;
 }
 
 .hero-purpose {

@@ -37,7 +37,7 @@ export function Hero() {
             {quote}
           </p>
 
-          <h1 className="hero-title text-balance font-medium tracking-tight text-white">
+          <h1 className="hero-title text-balance font-medium uppercase tracking-[0.04em] text-white">
             Stowarzyszenie Ochotnicy Wolności
           </h1>
 
