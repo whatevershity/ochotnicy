@@ -22,8 +22,8 @@ export function Hero() {
 
       <div aria-hidden className="absolute inset-0 bg-[var(--ow-navy)]/55" />
 
-      <div className="relative z-10 flex h-full w-full max-w-[42rem] flex-col items-center justify-center px-[clamp(1rem,3vw,2.5rem)] py-[clamp(0.75rem,3svh,2rem)] text-center">
-        <div className="hero-copy-motion flex w-full flex-col items-center gap-[clamp(0.55rem,2.2svh,1.35rem)]">
+      <div className="relative z-10 flex h-full w-full max-w-[42rem] flex-col items-center justify-center px-[clamp(1.25rem,4vw,3rem)] py-[clamp(1.25rem,5svh,3rem)] text-center">
+        <div className="hero-copy-motion flex w-full flex-col items-center gap-[clamp(0.85rem,3svh,1.75rem)]">
           <Image
             src="/brand/logo-white.png"
             alt="Logo Stowarzyszenia Ochotnicy Wolności"
