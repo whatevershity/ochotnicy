@@ -230,7 +230,7 @@ body {
 @keyframes hero-copy-in {
   from {
     opacity: 0;
-    transform: translateY(1.25rem);
+    transform: translateY(0.9rem);
   }
   to {
     opacity: 1;
@@ -240,8 +240,8 @@ body {
 
 @keyframes hero-bg-in {
   from {
-    transform: scale(1.06);
-    opacity: 0.85;
+    transform: scale(1.05);
+    opacity: 0.88;
   }
   to {
     transform: scale(1);
@@ -249,40 +249,53 @@ body {
   }
 }
 
-/*
- * Hierarchia typografii hero (skala ~1.25 / major third):
- * opis ≈ 1 → cytat ≈ 1.15 → tytuł ≈ 2.2–2.5 cytatu
- */
 .hero-logo {
-  width: clamp(5.5rem, 15svh, 11.5rem);
+  width: clamp(3.75rem, 10svh, 5.75rem);
 }
 
 .hero-quote {
-  font-size: clamp(0.95rem, 2.2svh, 1.2rem);
-  line-height: 1.4;
+  font-size: clamp(0.9rem, 2svh, 1.1rem);
+  line-height: 1.45;
+  letter-spacing: 0.01em;
 }
 
 .hero-title {
-  font-size: clamp(1.85rem, 6.2svh, 3.5rem);
-  line-height: 1.08;
+  font-size: clamp(1.9rem, 6.5svh, 3.65rem);
+  line-height: 1.06;
+  letter-spacing: 0.09em;
 }
 
 .hero-purpose {
-  font-size: clamp(0.9rem, 2.2svh, 1.0625rem);
-  line-height: 1.6;
-}
-
-.hero-text-link.hero-cta-enter,
-.hero-cta-enter {
-  animation: hero-copy-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
-}
-
-.hero-copy-motion {
-  animation: hero-copy-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+  font-size: clamp(0.9rem, 2.1svh, 1.05rem);
+  line-height: 1.65;
 }
 
 .hero-bg-motion {
-  animation: hero-bg-in 1.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: hero-bg-in 1.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-stagger-1,
+.hero-stagger-2,
+.hero-stagger-3,
+.hero-stagger-4,
+.hero-stagger-5 {
+  animation: hero-copy-in 0.65s ease-out both;
+}
+
+.hero-stagger-1 {
+  animation-delay: 0.08s;
+}
+.hero-stagger-2 {
+  animation-delay: 0.2s;
+}
+.hero-stagger-3 {
+  animation-delay: 0.34s;
+}
+.hero-stagger-4 {
+  animation-delay: 0.48s;
+}
+.hero-stagger-5 {
+  animation-delay: 0.62s;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -290,9 +303,12 @@ body {
     scroll-behavior: auto;
   }
 
-  .hero-copy-motion,
   .hero-bg-motion,
-  .hero-cta-enter,
+  .hero-stagger-1,
+  .hero-stagger-2,
+  .hero-stagger-3,
+  .hero-stagger-4,
+  .hero-stagger-5,
   .ow-btn,
   .ow-card,
   .reveal {

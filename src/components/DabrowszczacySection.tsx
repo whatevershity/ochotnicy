@@ -2,10 +2,10 @@ import Image from "next/image";
 import { Reveal } from "@/components/Reveal";
 
 const paragraphs = [
-  "W lipcu 1936 roku w Hiszpanii doszło do buntu wojskowego generała Francisco Franco przeciwko legalnemu rządowi Republiki. Wojna domowa szybko stała się starciem faszyzmu z siłami, które stanęły w obronie demokracji i reform społecznych.",
-  "Na pomoc Republice ruszyli ochotnicy z całego świata. Wśród nich znalazło się kilka tysięcy Polaków, którzy walczyli w Brygadach Międzynarodowych. Największą polską jednostką był batalion (a później brygada) imienia Jarosława Dąbrowskiego – generała z czasów Komuny Paryskiej. Od jego nazwiska polskich interbrygadzistów zaczęto nazywać Dąbrowszczakami.",
-  "Walczyli w najważniejszych bitwach wojny: w obronie Madrytu, nad rzeką Jarama, pod Guadalajarą, pod Brunete i nad Ebro. Wielu z nich powtarzało wtedy: „Jeśli padnie Madryt, padnie też Warszawa”.",
-  "Byli robotnikami, emigrantami, ludźmi lewicy różnych odcieni. Po wojnie większość z nich nie mogła wrócić do Polski – rząd II RP pozbawił ich obywatelstwa. Ich historia przez lata była spychana na margines. My uważamy, że zasługuje na pamięć.",
+  "W lipcu 1936 roku w Hiszpanii wybuchła wojna domowa. Przeciw Republice stanął bunt generała Franco — starcie faszyzmu z siłami broniącymi demokracji i reform społecznych.",
+  "__dabrowszczacy__",
+  "Walczyli pod Madrytem, nad Jaramą, pod Guadalajarą, Brunete i nad Ebro. Wielu powtarzało: „Jeśli padnie Madryt, padnie też Warszawa”.",
+  "Byli robotnikami, emigrantami, ludźmi lewicy. Po wojnie większość nie mogła wrócić do Polski — pozbawiono ich obywatelstwa. Ich historia zasługuje na pamięć.",
 ] as const;
 
 export function DabrowszczacySection() {
@@ -13,40 +13,65 @@ export function DabrowszczacySection() {
     <section
       id="dabrowszczacy"
       aria-labelledby="dabrowszczacy-heading"
-      className="relative isolate mt-[clamp(6.25rem,12vw,8.75rem)] scroll-mt-8 overflow-hidden"
+      className="relative isolate overflow-x-clip bg-[var(--ow-navy)] scroll-mt-8"
     >
-      <Image
-        src="/brand/hero-dabrowszczacy.jpg"
-        alt=""
-        fill
-        sizes="100vw"
-        className="object-cover object-center opacity-40"
-        aria-hidden
-      />
-      <div aria-hidden className="absolute inset-0 bg-[var(--ow-navy)]/88" />
+      <div className="relative mx-auto max-w-6xl px-[var(--space-section-x)] py-[clamp(7.5rem,12vw,10rem)]">
+        <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-10">
+          <Reveal className="lg:col-span-6 xl:col-span-5">
+            <h2
+              id="dabrowszczacy-heading"
+              className="text-balance text-4xl font-light tracking-tight text-white sm:text-5xl lg:text-[3.35rem] lg:leading-[1.1]"
+            >
+              Dąbrowszczacy
+            </h2>
+            <div
+              aria-hidden
+              className="mt-6 h-px w-16 bg-[var(--ow-accent)] md:mt-7"
+            />
 
-      <div className="relative z-10 px-[var(--space-section-x)] py-24 md:py-32">
-        <Reveal className="mx-auto max-w-3xl text-center">
-          <div
-            aria-hidden
-            className="mx-auto mb-8 h-1 w-12 bg-[var(--ow-accent)] md:mb-10"
-          />
+            <div className="mt-10 max-w-[40rem] space-y-6 text-pretty text-base leading-[1.7] text-white/84 md:mt-12 md:space-y-7 md:text-[1.05rem] md:leading-[1.75] lg:max-w-[38rem]">
+              {paragraphs.map((paragraph, index) => (
+                <Reveal key={`${index}-${paragraph.slice(0, 20)}`} delay={90 + index * 70}>
+                  <p>
+                    {paragraph === "__dabrowszczacy__" ? (
+                      <>
+                        Na pomoc ruszyli ochotnicy z całego świata. Wśród kilku
+                        tysięcy Polaków w Brygadach Międzynarodowych największą
+                        jednostką była brygada imienia Jarosława Dąbrowskiego.
+                        Od jego nazwiska nazwano ich{" "}
+                        <span className="font-medium text-[var(--ow-accent-light)]">
+                          Dąbrowszczakami
+                        </span>
+                        .
+                      </>
+                    ) : (
+                      paragraph
+                    )}
+                  </p>
+                </Reveal>
+              ))}
+            </div>
+          </Reveal>
 
-          <h2
-            id="dabrowszczacy-heading"
-            className="text-balance text-3xl font-medium tracking-tight text-white md:text-4xl"
+          <Reveal
+            delay={120}
+            className="relative lg:col-span-6 xl:col-span-7 lg:mt-8"
           >
-            Kim byli Dąbrowszczacy?
-          </h2>
-
-          <div className="mt-10 space-y-7 text-pretty text-base leading-[1.7] text-white/88 md:mt-12 md:space-y-8 md:text-lg md:leading-[1.7]">
-            {paragraphs.map((paragraph, index) => (
-              <Reveal key={paragraph.slice(0, 32)} delay={80 + index * 70}>
-                <p>{paragraph}</p>
-              </Reveal>
-            ))}
-          </div>
-        </Reveal>
+            <div className="relative aspect-[4/5] w-full max-w-xl lg:ml-auto lg:max-w-none lg:translate-x-8 xl:translate-x-16 lg:aspect-[5/6]">
+              <Image
+                src="/brand/hero-dabrowszczacy.jpg"
+                alt="Archiwalne zdjęcie Dąbrowszczaków"
+                fill
+                sizes="(max-width: 1024px) 100vw, 55vw"
+                className="object-cover object-center grayscale"
+              />
+              <div
+                aria-hidden
+                className="absolute inset-0 bg-[var(--ow-navy)]/25"
+              />
+            </div>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

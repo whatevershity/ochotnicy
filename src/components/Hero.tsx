@@ -3,13 +3,13 @@ import Image from "next/image";
 const quote = "„Jeśli padnie Madryt, padnie też Warszawa”";
 
 const purpose =
-  "Celem Stowarzyszenia Ochotnicy Wolności jest upowszechnianie wiedzy historycznej, działanie na rzecz przywracania pamięci o osobach, organizacjach i ruchach wykluczonych z dominującej narracji historycznej, dbanie o miejsca pamięci oraz budowanie pola do dyskusji na temat pamięci historycznej.";
+  "Upowszechniamy wiedzę historyczną i działamy na rzecz pamięci o osobach, organizacjach i ruchach wykluczonych z dominującej narracji — w tym o Dąbrowszczakach.";
 
 export function Hero() {
   return (
     <section
       aria-label="Wprowadzenie"
-      className="hero relative isolate flex h-[100svh] max-h-[100svh] w-full items-center justify-center overflow-hidden"
+      className="hero relative isolate flex h-[100svh] max-h-[100svh] w-full overflow-hidden"
     >
       <Image
         src="/brand/hero-dabrowszczacy.jpg"
@@ -19,39 +19,44 @@ export function Hero() {
         sizes="100vw"
         className="hero-bg-motion object-cover object-center"
       />
+      <div aria-hidden className="absolute inset-0 bg-[var(--ow-navy)]/70" />
+      <div
+        aria-hidden
+        className="absolute inset-0 bg-gradient-to-t from-[var(--ow-navy)]/50 via-transparent to-[var(--ow-navy)]/35"
+      />
 
-      <div aria-hidden className="absolute inset-0 bg-[var(--ow-navy)]/55" />
-
-      <div className="relative z-10 flex h-full w-full max-w-[48rem] flex-col items-center justify-center px-[var(--space-section-x)] py-[clamp(1.25rem,5svh,3rem)] text-center">
-        <div className="hero-copy-motion flex w-full flex-col items-center">
+      <div className="relative z-10 flex h-full w-full flex-col px-[var(--space-section-x)] pb-[clamp(2rem,8svh,4rem)] pt-[clamp(1.5rem,5svh,2.5rem)]">
+        <div className="hero-stagger-1 mx-auto w-full max-w-6xl">
           <Image
             src="/brand/logo-white.png"
             alt="Logo Stowarzyszenia Ochotnicy Wolności"
-            width={220}
-            height={224}
+            width={160}
+            height={163}
             priority
             className="hero-logo h-auto w-auto"
           />
+        </div>
 
-          <p className="hero-quote mt-[clamp(1.35rem,3.8svh,1.9rem)] max-w-[36rem] text-pretty font-normal italic text-white/80">
+        <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-end">
+          <p className="hero-stagger-2 hero-quote max-w-xl text-pretty font-normal italic text-white/65">
             {quote}
           </p>
 
-          <h1 className="hero-title mt-[clamp(1.75rem,5svh,2.9rem)] text-balance font-semibold uppercase tracking-[0.06em] text-white">
+          <h1 className="hero-stagger-3 hero-title mt-[clamp(1.25rem,3.5svh,2rem)] max-w-3xl text-balance font-semibold uppercase text-white">
             Stowarzyszenie
             <br />
             Ochotnicy Wolności
           </h1>
 
-          <p className="hero-purpose mt-[clamp(1.45rem,4.3svh,2.1rem)] max-w-[44rem] text-pretty font-normal text-white/88">
+          <p className="hero-stagger-4 hero-purpose mt-[clamp(1.1rem,3svh,1.65rem)] max-w-[34rem] text-pretty font-normal text-white/85">
             {purpose}
           </p>
 
           <a
             href="#dabrowszczacy"
-            className="hero-text-link hero-cta-enter mt-[clamp(2.25rem,6.5svh,3.6rem)]"
+            className="hero-stagger-5 hero-text-link mt-[clamp(1.75rem,5svh,2.75rem)] self-start"
           >
-            <span>Poznaj historię</span>
+            <span>Czytaj dalej</span>
             <span aria-hidden className="hero-text-link__arrow">
               →
             </span>
