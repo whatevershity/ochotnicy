@@ -51,7 +51,7 @@ export function Hero() {
 
           <a
             href="#wiecej"
-            className="hero-cta mt-[clamp(1.75rem,5.3svh,2.95rem)] inline-flex items-center justify-center bg-[var(--ow-accent-dark)] px-[clamp(1.25rem,3vw,2.25rem)] font-medium tracking-wide text-white transition-[background-color,transform] duration-200 hover:bg-[var(--ow-accent-light)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white active:translate-y-px"
+            className="hero-cta mt-[clamp(2.1rem,6.2svh,3.4rem)] inline-flex items-center justify-center rounded-full bg-[var(--ow-accent-dark)] px-[clamp(1.25rem,3vw,2.25rem)] font-medium tracking-wide text-white transition-[background-color,transform] duration-200 hover:bg-[var(--ow-accent-light)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white active:translate-y-px"
           >
             Dowiedz się więcej
           </a>
