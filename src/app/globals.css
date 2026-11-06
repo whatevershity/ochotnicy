@@ -33,6 +33,24 @@
 
   --background: var(--ow-bg);
   --foreground: var(--ow-text);
+
+  /* Spójny rytm odstępów */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 2.5rem;
+  --space-8: 3rem;
+  --space-9: 4rem;
+  --space-10: 5rem;
+  --space-section-y: clamp(5rem, 8vw, 7.5rem); /* ~80–120px */
+  --space-section-x: clamp(1.25rem, 4vw, 3rem);
+  --space-card-gap: clamp(1.5rem, 3vw, 2rem); /* 24–32px */
+  --space-stack-sm: clamp(1rem, 2.5vw, 1.25rem);
+  --space-stack-md: clamp(1.5rem, 3vw, 2rem);
+  --space-stack-lg: clamp(2rem, 4vw, 3rem);
 }
 
 @theme inline {
@@ -52,6 +70,106 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-montserrat), "Montserrat", sans-serif;
+}
+
+/* —— Przyciski (pill + hover) —— */
+.ow-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.85rem 1.75rem;
+  border-radius: 9999px;
+  background: var(--ow-accent-dark);
+  color: var(--ow-white);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.ow-btn:hover {
+  background: var(--ow-accent-light);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(217, 73, 72, 0.28);
+}
+
+.ow-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 12px rgba(217, 73, 72, 0.2);
+}
+
+.ow-btn:focus-visible {
+  outline: 2px solid var(--ow-white);
+  outline-offset: 4px;
+}
+
+.ow-btn--on-light:focus-visible {
+  outline-color: var(--ow-navy);
+}
+
+.ow-btn--ghost {
+  background: transparent;
+  color: var(--ow-accent-dark);
+  box-shadow: inset 0 0 0 1.5px var(--ow-accent-dark);
+}
+
+.ow-btn--ghost:hover {
+  background: var(--ow-accent-dark);
+  color: var(--ow-white);
+  box-shadow: 0 10px 24px rgba(217, 73, 72, 0.28);
+}
+
+/* —— Sekcje —— */
+.ow-section {
+  padding-block: var(--space-section-y);
+  padding-inline: var(--space-section-x);
+}
+
+.ow-section__inner {
+  margin-inline: auto;
+  max-width: 68rem;
+}
+
+.ow-section__header {
+  margin-bottom: var(--space-stack-lg);
+  max-width: 40rem;
+}
+
+.ow-card-grid {
+  display: grid;
+  gap: var(--space-card-gap);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .ow-card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.ow-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-6);
+  background: var(--ow-white);
+  border: 1px solid var(--ow-border-subtle);
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.ow-card:hover {
+  border-color: color-mix(in srgb, var(--ow-accent) 35%, var(--ow-border-subtle));
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(1, 22, 39, 0.08);
 }
 
 @keyframes hero-copy-in {
@@ -79,10 +197,9 @@ body {
 /*
  * Hierarchia typografii hero (skala ~1.25 / major third):
  * opis ≈ 1 → cytat ≈ 1.15 → tytuł ≈ 2.2–2.5 cytatu
- * Odstępy asymetryczne: większy skok przed H1 i przed CTA.
  */
 .hero-logo {
-  width: clamp(5.75rem, 16svh, 12rem);
+  width: clamp(5.5rem, 15svh, 11.5rem);
 }
 
 .hero-quote {
@@ -117,7 +234,15 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .hero-copy-motion,
   .hero-bg-motion,
-  .hero-cta {
+  .hero-cta,
+  .ow-btn,
+  .ow-card {
     animation: none;
+    transition: none;
+  }
+
+  .ow-btn:hover,
+  .ow-card:hover {
+    transform: none;
   }
 }
