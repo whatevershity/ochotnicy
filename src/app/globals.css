@@ -1,26 +1,97 @@
 @import "tailwindcss";
 
+/*
+ * Paleta Ochotnicy Wolności — z https://www.ochotnicywolnosci.org
+ * NIE ZMIENIAĆ bez decyzji klienta.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ow-accent: #d94948;
+  --ow-accent-hover: rgba(217, 73, 72, 0.85);
+  --ow-accent-light: #fa5151;
+  --ow-accent-dark: #cc4f4f;
+  --ow-accent-deep: #c50000;
+
+  --ow-text: rgba(1, 22, 39, 0.75);
+  --ow-navy: #011627;
+  --ow-heading: #3a3a3a;
+  --ow-muted: #4b4f58;
+  --ow-link-hover: #4c4848;
+  --ow-gray: #7a7a7a;
+
+  --ow-blue: #0170b9;
+  --ow-blue-bright: #0a87bb;
+  --ow-blue-dark: #0a2941;
+
+  --ow-bg: #ffffff;
+  --ow-surface: #f5f5f5;
+  --ow-surface-alt: #eeeeee;
+  --ow-surface-menu: #f9f8f8;
+  --ow-border: #e5e5e5;
+  --ow-border-subtle: #eaeaea;
+  --ow-black: #000000;
+  --ow-white: #ffffff;
+
+  --background: var(--ow-bg);
+  --foreground: var(--ow-text);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-ow-accent: var(--ow-accent);
+  --color-ow-accent-hover: var(--ow-accent-hover);
+  --color-ow-navy: var(--ow-navy);
+  --color-ow-heading: var(--ow-heading);
+  --color-ow-muted: var(--ow-muted);
+  --color-ow-surface: var(--ow-surface);
+  --color-ow-border: var(--ow-border);
+  --font-sans: var(--font-montserrat);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+}
+
+@keyframes hero-copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-bg-in {
+  from {
+    transform: scale(1.06);
+    opacity: 0.85;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.hero-copy-motion {
+  animation: hero-copy-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-bg-motion {
+  animation: hero-bg-in 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-cta {
+  animation: hero-copy-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy-motion,
+  .hero-bg-motion,
+  .hero-cta {
+    animation: none;
+  }
 }

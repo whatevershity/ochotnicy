@@ -1,48 +1,25 @@
-import Image from "next/image";
+import { Hero } from "@/components/Hero";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Logo Next.js"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-md text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            Next.js + Tailwind działa.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Edytuj{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              src/app/page.tsx
-            </code>
-            , a zmiany pojawią się od razu. Style piszesz klasami Tailwind.
+    <main className="flex flex-1 flex-col">
+      <Hero />
+
+      {/* Kotwica pod CTA — kolejne sekcje one-pagera dojdą później */}
+      <section
+        id="wiecej"
+        className="scroll-mt-8 bg-[var(--ow-bg)] px-5 py-20 sm:px-8 lg:px-12"
+      >
+        <div className="mx-auto max-w-[40rem]">
+          <h2 className="text-2xl font-bold tracking-tight text-[var(--ow-heading)] sm:text-3xl">
+            Więcej wkrótce
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-[var(--ow-text)] sm:text-lg sm:leading-8">
+            Tu pojawią się kolejne części strony — aktualności, projekty i
+            kampania — w czytelnej kolejności.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-auto"
-            href="https://nextjs.org/docs"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Dokumentacja Next.js
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-auto"
-            href="https://tailwindcss.com/docs"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Dokumentacja Tailwind
-          </a>
-        </div>
-      </main>
-    </div>
+      </section>
+    </main>
   );
 }
