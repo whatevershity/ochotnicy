@@ -38,7 +38,9 @@ export function Hero() {
           </p>
 
           <h1 className="hero-title text-balance font-medium uppercase tracking-[0.04em] text-white">
-            Stowarzyszenie Ochotnicy Wolności
+            Stowarzyszenie
+            <br />
+            Ochotnicy Wolności
           </h1>
 
           <p className="hero-purpose max-w-[36rem] text-pretty font-normal text-white/88">
