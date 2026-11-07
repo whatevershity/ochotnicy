@@ -27,7 +27,7 @@ export function Hero() {
   return (
     <section
       aria-label="Wprowadzenie"
-      className={`hero-cinematic relative isolate flex h-[100svh] max-h-[100svh] w-full items-center overflow-hidden bg-[var(--ow-navy)] ${
+      className={`hero-cinematic relative isolate flex h-[100svh] max-h-[100svh] w-full max-w-[100vw] items-center overflow-hidden bg-[var(--ow-navy)] ${
         animating ? "hero-animating" : ""
       } ${ready ? "is-ready" : ""}`}
     >
@@ -43,9 +43,9 @@ export function Hero() {
         <div className="hero-bg__shade absolute inset-0" />
       </div>
 
-      <div className="relative z-10 w-full px-[clamp(1.75rem,6vw,5.5rem)] py-[clamp(2rem,6svh,4rem)]">
+      <div className="relative z-10 w-full px-[clamp(1.75rem,6vw,5.5rem)] py-[clamp(1.5rem,4.5svh,3rem)]">
         <div className="max-w-4xl">
-          <div className="hero-item hero-item--logo mb-[clamp(1.25rem,3.5svh,2.25rem)] size-[clamp(5.25rem,10vw,7.25rem)]">
+          <div className="hero-item hero-item--logo mb-[clamp(1rem,2.8svh,1.85rem)] size-[clamp(5.25rem,10vw,7.25rem)]">
             <Image
               src="/brand/logo-white.png"
               alt="Logo Stowarzyszenia Ochotnicy Wolności"
@@ -60,18 +60,18 @@ export function Hero() {
             {EYEBROW}
           </p>
 
-          <h1 className="hero-item hero-item--title mt-[clamp(0.85rem,2svh,1.25rem)] text-balance text-[clamp(1.7rem,4.8vw,3.85rem)] font-semibold uppercase leading-[1.05] tracking-[0.03em] text-white sm:tracking-[0.06em]">
+          <h1 className="hero-item hero-item--title mt-[clamp(0.7rem,1.6svh,1.05rem)] text-balance text-[clamp(1.65rem,4.5vw,3.7rem)] font-semibold uppercase leading-[1.05] tracking-[0.03em] text-white sm:tracking-[0.06em]">
             <span className="block">Stowarzyszenie</span>
             <span className="block sm:whitespace-nowrap">
               Ochotnicy Wolności
             </span>
           </h1>
 
-          <p className="hero-item hero-item--body mt-[clamp(1.1rem,2.8svh,1.75rem)] max-w-[36rem] text-pretty text-[clamp(0.9rem,1.4vw,1.05rem)] leading-[1.65] text-white/88">
+          <p className="hero-item hero-item--body mt-[clamp(0.9rem,2.2svh,1.4rem)] max-w-[36rem] text-pretty text-[clamp(0.88rem,1.3vw,1.02rem)] leading-[1.6] text-white/88">
             {PURPOSE}
           </p>
 
-          <div className="hero-item hero-item--cta mt-[clamp(1.35rem,3.5svh,2.25rem)] flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.72rem] font-medium uppercase tracking-[0.12em] text-white sm:text-[0.8rem] sm:tracking-[0.14em]">
+          <div className="hero-item hero-item--cta mt-[clamp(1.1rem,2.8svh,1.85rem)] flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.72rem] font-medium uppercase tracking-[0.12em] text-white sm:text-[0.8rem] sm:tracking-[0.14em]">
             <a href="#dabrowszczacy" className="hero-text-cta group">
               Kim byli Dąbrowszczacy?
             </a>
@@ -84,6 +84,10 @@ export function Hero() {
           </div>
         </div>
       </div>
+
+      {/* Kotwice wewnątrz hero — bez dodatkowej wysokości strony */}
+      <span id="dabrowszczacy" className="absolute bottom-0 left-0 h-0 w-0" />
+      <span id="co-robimy" className="absolute bottom-0 left-0 h-0 w-0" />
     </section>
   );
 }

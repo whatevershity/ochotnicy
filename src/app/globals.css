@@ -52,12 +52,15 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  overflow-x: hidden;
+  max-width: 100vw;
 }
 
 /* —— Cinematic hero (i-creativ inspired) —— */
@@ -122,58 +125,55 @@ body {
   transform: none;
 }
 
-/* Animating: image emerges (fade + de-scale), text staggered */
+/* Animating: image breathes first, then text rises slowly */
 .hero-animating:not(.is-ready) .hero-bg__img {
   opacity: 0;
-  transform: scale(1.14);
+  transform: scale(1.16);
 }
 
 .hero-animating:not(.is-ready) .hero-bg__shade {
-  opacity: 0.3;
+  opacity: 0.2;
 }
 
 .hero-animating:not(.is-ready) .hero-item {
   opacity: 0;
-  transform: translateY(1rem);
-}
-
-.hero-animating.is-ready .hero-bg__img {
-  animation: hero-bg-reveal 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform: translateY(1.35rem);
 }
 
 .hero-animating.is-ready .hero-bg__shade {
-  animation: hero-shade-in 1.4s ease-out both;
+  animation: hero-shade-in 2.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .hero-animating.is-ready .hero-item {
-  animation: hero-rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: hero-rise 1.35s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/* Text waits for the photo to settle, then enters with soft stagger */
 .hero-animating.is-ready .hero-item--logo {
-  animation-delay: 0.15s;
+  animation-delay: 1.55s;
 }
 
 .hero-animating.is-ready .hero-item--eyebrow {
-  animation-delay: 0.35s;
+  animation-delay: 1.9s;
 }
 
 .hero-animating.is-ready .hero-item--title {
-  animation-delay: 0.5s;
+  animation-delay: 2.2s;
 }
 
 .hero-animating.is-ready .hero-item--body {
-  animation-delay: 0.78s;
+  animation-delay: 2.55s;
 }
 
 .hero-animating.is-ready .hero-item--cta {
-  animation-delay: 0.98s;
+  animation-delay: 2.95s;
 }
 
 @keyframes hero-bg-reveal {
   from {
     opacity: 0;
-    transform: scale(1.14);
-    filter: brightness(0.55) contrast(1.05);
+    transform: scale(1.16);
+    filter: brightness(0.45) contrast(1.05);
   }
   to {
     opacity: 1;
@@ -184,7 +184,7 @@ body {
 
 @keyframes hero-shade-in {
   from {
-    opacity: 0.15;
+    opacity: 0.12;
   }
   to {
     opacity: 1;
@@ -194,11 +194,11 @@ body {
 @keyframes hero-rise {
   from {
     opacity: 0;
-    transform: translateY(1rem);
-    filter: brightness(1.35);
+    transform: translateY(1.35rem);
+    filter: brightness(1.2);
   }
-  40% {
-    filter: brightness(1.12);
+  55% {
+    filter: brightness(1.05);
   }
   to {
     opacity: 1;
@@ -207,11 +207,11 @@ body {
   }
 }
 
-/* Slow drift after reveal — subtle, like reference mood */
+/* Photo reveal + quiet drift after it has settled */
 .hero-animating.is-ready .hero-bg__img {
   animation:
-    hero-bg-reveal 1.8s cubic-bezier(0.22, 1, 0.36, 1) both,
-    hero-bg-drift 22s ease-in-out 1.8s infinite alternate;
+    hero-bg-reveal 2.8s cubic-bezier(0.22, 1, 0.36, 1) both,
+    hero-bg-drift 28s ease-in-out 2.8s infinite alternate;
 }
 
 @keyframes hero-bg-drift {
