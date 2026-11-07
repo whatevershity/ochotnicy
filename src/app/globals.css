@@ -34,7 +34,7 @@
   --background: var(--ow-bg);
   --foreground: var(--ow-text);
 
-  --space-section-x: clamp(1.25rem, 4vw, 3rem);
+  --space-section-x: clamp(1.75rem, 6vw, 5.5rem);
 }
 
 @theme inline {

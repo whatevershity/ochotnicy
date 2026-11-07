@@ -45,15 +45,15 @@ export function Hero() {
         <div className="hero-bg__shade absolute inset-0" />
       </div>
 
-      <div className="relative z-10 w-full px-[clamp(1.25rem,5vw,4.5rem)] pb-[clamp(3rem,8vw,5.5rem)] pt-[clamp(5.5rem,12vw,7rem)]">
+      <div className="relative z-10 w-full px-[clamp(1.75rem,6vw,5.5rem)] pb-[clamp(3.5rem,9vw,6rem)] pt-[clamp(5.5rem,12vw,7rem)]">
         <div className="max-w-4xl">
           <Image
             src="/brand/logo-white.png"
             alt="Logo Stowarzyszenia Ochotnicy Wolności"
-            width={72}
-            height={73}
+            width={112}
+            height={114}
             priority
-            className="hero-item hero-item--logo mb-10 h-auto w-[clamp(2.75rem,5vw,3.75rem)]"
+            className="hero-item hero-item--logo mb-10 h-auto w-[clamp(4.25rem,7.5vw,6rem)]"
           />
 
           {/* Eyebrow = cytat (jak linia lokalizacji na i-creativ) */}
