@@ -3,10 +3,10 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
-const TITLE = "STOWARZYSZENIE OCHOTNICY WOLNOŚCI";
-const QUOTE = "„Jeśli padnie Madryt, padnie też Warszawa”";
 const PURPOSE =
   "Celem Stowarzyszenia Ochotnicy Wolności jest upowszechnianie wiedzy historycznej, działanie na rzecz przywracania pamięci o osobach, organizacjach i ruchach wykluczonych z dominującej narracji historycznej, dbanie o miejsca pamięci oraz budowanie pola do dyskusji na temat pamięci historycznej.";
+
+const QUOTE = "„Jeśli padnie Madryt, padnie też Warszawa”";
 
 export function Hero() {
   const [animating, setAnimating] = useState(false);
@@ -20,12 +20,11 @@ export function Hero() {
     }
 
     setAnimating(true);
-
     const timers = [
-      window.setTimeout(() => setPhase(1), 80),
-      window.setTimeout(() => setPhase(2), 420),
-      window.setTimeout(() => setPhase(3), 900),
-      window.setTimeout(() => setPhase(4), 1400),
+      window.setTimeout(() => setPhase(1), 60),
+      window.setTimeout(() => setPhase(2), 380),
+      window.setTimeout(() => setPhase(3), 820),
+      window.setTimeout(() => setPhase(4), 1250),
     ];
     return () => timers.forEach(clearTimeout);
   }, []);
@@ -33,85 +32,84 @@ export function Hero() {
   return (
     <section
       aria-label="Wprowadzenie"
-      className={`hero-light relative w-full overflow-hidden bg-white ${
+      className={`hero-editorial relative w-full overflow-x-clip bg-white ${
         animating ? "hero-animating" : ""
       }`}
     >
-      <div
-        className={`hero-glint absolute left-[clamp(1.25rem,4vw,3rem)] top-[clamp(1.25rem,3vw,2rem)] z-30 ${
-          phase >= 4 ? "is-in" : ""
-        }`}
-      >
-        <Image
-          src="/brand/logo.png"
-          alt="Logo Stowarzyszenia Ochotnicy Wolności"
-          width={108}
-          height={108}
-          priority
-          className="h-auto w-[clamp(3.75rem,8vw,5.5rem)]"
-        />
-      </div>
-
-      <div className="relative z-20 mx-auto flex w-full max-w-6xl flex-col px-[clamp(1.25rem,4vw,3rem)] pt-[clamp(6.5rem,14vw,8.5rem)]">
-        <h1
-          className={`hero-title-light hero-glint whitespace-nowrap text-[clamp(0.92rem,3.9vw,3.25rem)] font-semibold uppercase leading-[1.08] tracking-[0.04em] text-[var(--ow-navy)] sm:tracking-[0.08em] ${
-            phase >= 1 ? "is-in" : ""
-          }`}
-        >
-          {TITLE.split("").map((char, index) => (
-            <span
-              key={`${char}-${index}`}
-              className="hero-letter inline-block"
-              style={{ animationDelay: `${index * 18}ms` }}
-            >
-              {char === " " ? "\u00A0" : char}
-            </span>
-          ))}
-        </h1>
-
-        <div
-          className={`hero-glint mt-[clamp(1.25rem,3vw,2rem)] max-w-[38rem] ${
-            phase >= 4 ? "is-in" : ""
-          }`}
-        >
-          <p className="text-pretty text-[clamp(0.95rem,1.7vw,1.125rem)] font-normal leading-[1.7] text-[var(--ow-text)]">
-            {PURPOSE}
-          </p>
-
-          <a href="#dabrowszczacy" className="hero-read-link mt-8 inline-flex">
-            <span className="hero-read-link__lines">
-              <span>Czytaj dalej</span>
-            </span>
-            <span aria-hidden className="hero-read-link__arrow">
-              →
-            </span>
-          </a>
+      <div className="mx-auto max-w-6xl px-[clamp(1.25rem,4vw,3rem)] pb-[clamp(3rem,8vw,5.5rem)] pt-[clamp(1.5rem,3.5vw,2.25rem)]">
+        {/* Logo — lewy górny, spokojne */}
+        <div className={`hero-glint mb-[clamp(2.5rem,6vw,4.5rem)] ${phase >= 4 ? "is-in" : ""}`}>
+          <Image
+            src="/brand/logo.png"
+            alt="Logo Stowarzyszenia Ochotnicy Wolności"
+            width={88}
+            height={88}
+            priority
+            className="h-auto w-[clamp(3.25rem,6vw,4.5rem)]"
+          />
         </div>
 
-        <p
-          className={`hero-quote-script hero-glint mt-[clamp(2rem,5vw,3.5rem)] max-w-xl self-end text-right text-[clamp(1.35rem,3vw,2rem)] leading-snug text-[var(--ow-navy)]/80 ${
-            phase >= 3 ? "is-in" : ""
-          }`}
-        >
-          {QUOTE}
-        </p>
-      </div>
+        {/* Siatka 12: tekst 5 / zdjęcie 7 */}
+        <div className="grid items-start gap-x-10 gap-y-12 lg:grid-cols-12 lg:gap-x-12">
+          <div className="flex flex-col lg:col-span-5 lg:min-h-full lg:pb-4">
+            <h1
+              className={`hero-glint text-balance text-[clamp(2rem,4.8vw,3.5rem)] font-semibold uppercase leading-[1.08] tracking-[0.06em] text-[var(--ow-navy)] ${
+                phase >= 1 ? "is-in" : ""
+              }`}
+            >
+              Stowarzyszenie
+              <br />
+              Ochotnicy Wolności
+            </h1>
 
-      <div
-        className={`hero-photo-wrap relative z-10 mt-[clamp(1.5rem,4vw,3rem)] w-full ${
-          phase >= 2 ? "is-in" : ""
-        }`}
-      >
-        <div className="hero-photo-fade pointer-events-none absolute inset-x-0 top-0 z-10 h-24 bg-gradient-to-b from-white to-transparent sm:h-32" />
-        <Image
-          src="/brand/hero-soldiers-cutout.jpg"
-          alt="Dąbrowszczacy z flagami — archiwalne zdjęcie"
-          width={1776}
-          height={1120}
-          priority
-          sizes="100vw"
-          className="hero-photo block h-auto w-full object-cover object-bottom"
-        />
+            <p
+              className={`hero-glint mt-[clamp(1.5rem,3vw,2.25rem)] max-w-[34rem] text-pretty text-[clamp(1rem,1.5vw,1.125rem)] leading-[1.7] text-[var(--ow-text)] ${
+                phase >= 4 ? "is-in" : ""
+              }`}
+            >
+              {PURPOSE}
+            </p>
+
+            <a
+              href="#dabrowszczacy"
+              className={`hero-read-link hero-glint mt-[clamp(1.75rem,3.5vw,2.5rem)] inline-flex self-start ${
+                phase >= 4 ? "is-in" : ""
+              }`}
+            >
+              <span className="hero-read-link__lines">Czytaj dalej</span>
+              <span aria-hidden className="hero-read-link__arrow">
+                →
+              </span>
+            </a>
+          </div>
+
+          <div className="relative lg:col-span-7">
+            <div
+              className={`hero-photo-wrap relative lg:-mt-6 lg:translate-x-6 xl:translate-x-10 ${
+                phase >= 2 ? "is-in" : ""
+              }`}
+            >
+              <div className="relative aspect-[5/4] w-full overflow-hidden sm:aspect-[4/3] lg:aspect-[5/4]">
+                <Image
+                  src="/brand/hero-soldiers-cutout.jpg"
+                  alt="Dąbrowszczacy z flagami — archiwalne zdjęcie"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 58vw"
+                  className="hero-photo object-contain object-right-bottom"
+                />
+              </div>
+            </div>
+
+            <p
+              className={`hero-quote-script hero-glint mt-6 max-w-md text-[clamp(1.35rem,2.4vw,1.85rem)] leading-snug text-[var(--ow-navy)]/75 lg:ml-auto lg:mt-8 lg:text-right ${
+                phase >= 3 ? "is-in" : ""
+              }`}
+            >
+              {QUOTE}
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   );

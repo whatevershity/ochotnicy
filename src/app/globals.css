@@ -61,89 +61,19 @@ body {
   font-family: var(--font-montserrat), "Montserrat", sans-serif;
 }
 
-/* —— Hero light —— */
-.hero-light {
-  color: var(--ow-navy);
-}
-
+/* —— Hero editorial —— */
 .hero-quote-script {
   font-family: var(--font-caveat), "Caveat", cursive;
   font-weight: 600;
 }
 
-/* Bez JS treść widoczna; animacje tylko po .hero-animating */
-.hero-glint,
-.hero-photo-wrap {
-  opacity: 1;
-  transform: none;
-  filter: none;
-}
-
-.hero-animating .hero-glint:not(.is-in) {
-  opacity: 0;
-  transform: translateY(0.85rem);
-  filter: brightness(1.35);
-}
-
-.hero-animating .hero-glint {
-  transition:
-    opacity 0.7s ease-out,
-    transform 0.7s ease-out,
-    filter 0.9s ease-out;
-}
-
-.hero-animating .hero-glint.is-in {
-  opacity: 1;
-  transform: translateY(0);
-  filter: brightness(1);
-}
-
-.hero-animating .hero-title-light:not(.is-in) .hero-letter {
-  opacity: 0;
-  transform: translateY(0.45em);
-}
-
-.hero-animating .hero-title-light.is-in .hero-letter {
-  animation: hero-letter-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes hero-letter-in {
-  from {
-    opacity: 0;
-    transform: translateY(0.45em);
-    filter: brightness(1.5);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-    filter: brightness(1);
-  }
-}
-
-.hero-animating .hero-photo-wrap:not(.is-in) {
-  opacity: 0;
-  transform: translateY(1.25rem);
-}
-
-.hero-animating .hero-photo-wrap {
-  transition:
-    opacity 1.15s ease-out,
-    transform 1.15s ease-out;
-}
-
-.hero-animating .hero-photo-wrap.is-in {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 .hero-photo {
-  filter: brightness(1.18) contrast(0.96);
-  mix-blend-mode: multiply;
+  filter: brightness(1.12) contrast(0.98);
 }
 
 .hero-read-link {
-  align-items: flex-start;
-  gap: 0.55rem;
+  align-items: center;
+  gap: 0.5rem;
   color: var(--ow-navy);
   font-size: 0.95rem;
   font-weight: 500;
@@ -153,18 +83,15 @@ body {
 }
 
 .hero-read-link__lines {
-  display: inline-flex;
-  flex-direction: column;
   border-bottom: 1px solid currentColor;
-  padding-bottom: 0.15rem;
+  padding-bottom: 0.12rem;
   line-height: 1.35;
 }
 
 .hero-read-link__arrow {
   display: inline-block;
-  margin-top: 0.1rem;
-  transition: transform 0.25s ease;
   color: var(--ow-accent);
+  transition: transform 0.25s ease;
 }
 
 .hero-read-link:hover {
@@ -180,18 +107,59 @@ body {
   outline-offset: 6px;
 }
 
+/* Progressive enhancement: widoczne bez JS */
+.hero-glint,
+.hero-photo-wrap {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+.hero-animating .hero-glint:not(.is-in) {
+  opacity: 0;
+  transform: translateY(0.75rem);
+  filter: brightness(1.25);
+}
+
+.hero-animating .hero-glint {
+  transition:
+    opacity 0.65s ease-out,
+    transform 0.65s ease-out,
+    filter 0.85s ease-out;
+}
+
+.hero-animating .hero-glint.is-in {
+  opacity: 1;
+  transform: translateY(0);
+  filter: brightness(1);
+}
+
+.hero-animating .hero-photo-wrap:not(.is-in) {
+  opacity: 0;
+  transform: translateY(1rem);
+}
+
+.hero-animating .hero-photo-wrap {
+  transition:
+    opacity 1s ease-out,
+    transform 1s ease-out;
+}
+
+.hero-animating .hero-photo-wrap.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
   .hero-glint,
-  .hero-photo-wrap,
-  .hero-title-light .hero-letter {
+  .hero-photo-wrap {
     opacity: 1 !important;
     transform: none !important;
     filter: none !important;
-    animation: none !important;
     transition: none !important;
   }
 
