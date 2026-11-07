@@ -71,28 +71,39 @@ body {
   font-weight: 600;
 }
 
-.hero-glint {
+/* Bez JS treść widoczna; animacje tylko po .hero-animating */
+.hero-glint,
+.hero-photo-wrap {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+.hero-animating .hero-glint:not(.is-in) {
   opacity: 0;
   transform: translateY(0.85rem);
   filter: brightness(1.35);
+}
+
+.hero-animating .hero-glint {
   transition:
     opacity 0.7s ease-out,
     transform 0.7s ease-out,
     filter 0.9s ease-out;
 }
 
-.hero-glint.is-in {
+.hero-animating .hero-glint.is-in {
   opacity: 1;
   transform: translateY(0);
   filter: brightness(1);
 }
 
-.hero-title-light .hero-letter {
+.hero-animating .hero-title-light:not(.is-in) .hero-letter {
   opacity: 0;
   transform: translateY(0.45em);
 }
 
-.hero-title-light.is-in .hero-letter {
+.hero-animating .hero-title-light.is-in .hero-letter {
   animation: hero-letter-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
@@ -109,15 +120,18 @@ body {
   }
 }
 
-.hero-photo-wrap {
+.hero-animating .hero-photo-wrap:not(.is-in) {
   opacity: 0;
   transform: translateY(1.25rem);
+}
+
+.hero-animating .hero-photo-wrap {
   transition:
     opacity 1.15s ease-out,
     transform 1.15s ease-out;
 }
 
-.hero-photo-wrap.is-in {
+.hero-animating .hero-photo-wrap.is-in {
   opacity: 1;
   transform: translateY(0);
 }

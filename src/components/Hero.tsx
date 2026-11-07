@@ -9,6 +9,7 @@ const PURPOSE =
   "Celem Stowarzyszenia Ochotnicy Wolności jest upowszechnianie wiedzy historycznej, działanie na rzecz przywracania pamięci o osobach, organizacjach i ruchach wykluczonych z dominującej narracji historycznej, dbanie o miejsca pamięci oraz budowanie pola do dyskusji na temat pamięci historycznej.";
 
 export function Hero() {
+  const [animating, setAnimating] = useState(false);
   const [phase, setPhase] = useState(0);
 
   useEffect(() => {
@@ -18,11 +19,13 @@ export function Hero() {
       return;
     }
 
+    setAnimating(true);
+
     const timers = [
-      window.setTimeout(() => setPhase(1), 80), // title
-      window.setTimeout(() => setPhase(2), 420), // image overlaps
-      window.setTimeout(() => setPhase(3), 900), // quote
-      window.setTimeout(() => setPhase(4), 1400), // logo + purpose + link
+      window.setTimeout(() => setPhase(1), 80),
+      window.setTimeout(() => setPhase(2), 420),
+      window.setTimeout(() => setPhase(3), 900),
+      window.setTimeout(() => setPhase(4), 1400),
     ];
     return () => timers.forEach(clearTimeout);
   }, []);
@@ -30,9 +33,10 @@ export function Hero() {
   return (
     <section
       aria-label="Wprowadzenie"
-      className="hero-light relative w-full overflow-hidden bg-white"
+      className={`hero-light relative w-full overflow-hidden bg-white ${
+        animating ? "hero-animating" : ""
+      }`}
     >
-      {/* Logo — lewy górny róg, nad wszystkim; wchodzi na końcu z opisem */}
       <div
         className={`hero-glint absolute left-[clamp(1.25rem,4vw,3rem)] top-[clamp(1.25rem,3vw,2rem)] z-30 ${
           phase >= 4 ? "is-in" : ""
@@ -49,7 +53,6 @@ export function Hero() {
       </div>
 
       <div className="relative z-20 mx-auto flex w-full max-w-6xl flex-col px-[clamp(1.25rem,4vw,3rem)] pt-[clamp(6.5rem,14vw,8.5rem)]">
-        {/* 1. Tytuł — pierwszy */}
         <h1
           className={`hero-title-light hero-glint whitespace-nowrap text-[clamp(0.92rem,3.9vw,3.25rem)] font-semibold uppercase leading-[1.08] tracking-[0.04em] text-[var(--ow-navy)] sm:tracking-[0.08em] ${
             phase >= 1 ? "is-in" : ""
@@ -66,7 +69,6 @@ export function Hero() {
           ))}
         </h1>
 
-        {/* Opis + link — razem z logo na końcu */}
         <div
           className={`hero-glint mt-[clamp(1.25rem,3vw,2rem)] max-w-[38rem] ${
             phase >= 4 ? "is-in" : ""
@@ -86,7 +88,6 @@ export function Hero() {
           </a>
         </div>
 
-        {/* Cytat script — równowaga, pojawia się w trakcie */}
         <p
           className={`hero-quote-script hero-glint mt-[clamp(2rem,5vw,3.5rem)] max-w-xl self-end text-right text-[clamp(1.35rem,3vw,2rem)] leading-snug text-[var(--ow-navy)]/80 ${
             phase >= 3 ? "is-in" : ""
@@ -96,7 +97,6 @@ export function Hero() {
         </p>
       </div>
 
-      {/* Zdjęcie — biała przestrzeń u góry, sekcja kończy się ze zdjęciem */}
       <div
         className={`hero-photo-wrap relative z-10 mt-[clamp(1.5rem,4vw,3rem)] w-full ${
           phase >= 2 ? "is-in" : ""
