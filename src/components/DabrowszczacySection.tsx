@@ -13,25 +13,31 @@ export function DabrowszczacySection() {
     <section
       id="dabrowszczacy"
       aria-labelledby="dabrowszczacy-heading"
-      className="relative isolate overflow-x-clip bg-[var(--ow-navy)] scroll-mt-8"
+      className="relative isolate overflow-x-clip bg-[var(--ow-bg)] scroll-mt-8"
     >
-      <div className="relative mx-auto max-w-6xl px-[var(--space-section-x)] py-[clamp(7.5rem,12vw,10rem)]">
-        <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-10">
+      <div className="relative mx-auto max-w-6xl px-[var(--space-section-x)] py-[clamp(5.5rem,12svh,9rem)]">
+        <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-6 xl:col-span-5">
+            <p className="text-[0.72rem] font-medium uppercase tracking-[0.16em] text-[var(--ow-accent)] sm:text-[0.78rem]">
+              Historia
+            </p>
             <h2
               id="dabrowszczacy-heading"
-              className="text-balance text-4xl font-light tracking-tight text-white sm:text-5xl lg:text-[3.35rem] lg:leading-[1.1]"
+              className="mt-4 text-balance text-[clamp(1.85rem,4vw,3.1rem)] font-semibold leading-[1.12] tracking-tight text-[var(--ow-heading)]"
             >
-              Dąbrowszczacy
+              Kim byli Dąbrowszczacy?
             </h2>
             <div
               aria-hidden
               className="mt-6 h-px w-16 bg-[var(--ow-accent)] md:mt-7"
             />
 
-            <div className="mt-10 max-w-[40rem] space-y-6 text-pretty text-base leading-[1.7] text-white/84 md:mt-12 md:space-y-7 md:text-[1.05rem] md:leading-[1.75] lg:max-w-[38rem]">
+            <div className="mt-10 max-w-[40rem] space-y-6 text-pretty text-base leading-[1.75] text-[var(--ow-text)] md:mt-12 md:space-y-7 md:text-[1.05rem] md:leading-[1.8]">
               {paragraphs.map((paragraph, index) => (
-                <Reveal key={`${index}-${paragraph.slice(0, 20)}`} delay={90 + index * 70}>
+                <Reveal
+                  key={`${index}-${paragraph.slice(0, 20)}`}
+                  delay={90 + index * 80}
+                >
                   <p>
                     {paragraph === "__dabrowszczacy__" ? (
                       <>
@@ -39,7 +45,7 @@ export function DabrowszczacySection() {
                         tysięcy Polaków w Brygadach Międzynarodowych największą
                         jednostką była brygada imienia Jarosława Dąbrowskiego.
                         Od jego nazwiska nazwano ich{" "}
-                        <span className="font-medium text-[var(--ow-accent-light)]">
+                        <span className="font-medium text-[var(--ow-accent)]">
                           Dąbrowszczakami
                         </span>
                         .
@@ -54,20 +60,16 @@ export function DabrowszczacySection() {
           </Reveal>
 
           <Reveal
-            delay={120}
-            className="relative lg:col-span-6 xl:col-span-7 lg:mt-8"
+            delay={140}
+            className="relative lg:col-span-6 xl:col-span-7"
           >
-            <div className="relative aspect-[4/5] w-full max-w-xl lg:ml-auto lg:max-w-none lg:translate-x-8 xl:translate-x-16 lg:aspect-[5/6]">
+            <div className="relative aspect-[4/5] w-full max-w-xl overflow-hidden lg:ml-auto lg:max-w-none lg:aspect-[5/6]">
               <Image
                 src="/brand/hero-dabrowszczacy.jpg"
                 alt="Archiwalne zdjęcie Dąbrowszczaków"
                 fill
                 sizes="(max-width: 1024px) 100vw, 55vw"
-                className="object-cover object-center grayscale"
-              />
-              <div
-                aria-hidden
-                className="absolute inset-0 bg-[var(--ow-navy)]/25"
+                className="object-cover object-center"
               />
             </div>
           </Reveal>

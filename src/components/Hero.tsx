@@ -85,8 +85,6 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Kotwice wewnątrz hero — bez dodatkowej wysokości strony */}
-      <span id="dabrowszczacy" className="absolute bottom-0 left-0 h-0 w-0" />
       <span id="co-robimy" className="absolute bottom-0 left-0 h-0 w-0" />
     </section>
   );
