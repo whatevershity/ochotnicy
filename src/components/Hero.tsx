@@ -62,9 +62,11 @@ export function Hero() {
           </p>
 
           {/* Główny nagłówek */}
-          <h1 className="hero-item hero-item--title mt-5 text-balance text-[clamp(2.1rem,5.5vw,4.25rem)] font-semibold uppercase leading-[1.05] tracking-[0.04em] text-white sm:tracking-[0.06em]">
-            <span className="block whitespace-nowrap">Stowarzyszenie</span>
-            <span className="block whitespace-nowrap">Ochotnicy Wolności</span>
+          <h1 className="hero-item hero-item--title mt-5 text-balance text-[clamp(1.85rem,5.2vw,4.25rem)] font-semibold uppercase leading-[1.05] tracking-[0.03em] text-white sm:tracking-[0.06em]">
+            <span className="block">Stowarzyszenie</span>
+            <span className="block sm:whitespace-nowrap">
+              Ochotnicy Wolności
+            </span>
           </h1>
 
           {/* Opis */}
