@@ -223,6 +223,73 @@ body {
   }
 }
 
+/* —— Asymmetric square gallery —— */
+.gallery-mosaic {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  gap: clamp(0.35rem, 0.9vw, 0.65rem);
+  overflow: hidden;
+}
+
+.gallery-tile {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background: var(--ow-navy);
+  opacity: 0;
+  transform: scale(1.06) translateY(0.6rem);
+  transition:
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1)
+      calc(var(--tile-i, 0) * 70ms + 80ms),
+    transform 1.05s cubic-bezier(0.16, 1, 0.3, 1)
+      calc(var(--tile-i, 0) * 70ms + 80ms);
+}
+
+.gallery-mosaic.is-in .gallery-tile {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.gallery-tile img {
+  transition: transform 8s ease-out;
+}
+
+.gallery-mosaic.is-in .gallery-tile img {
+  transform: scale(1.04);
+}
+
+.gallery-tile--a {
+  grid-area: 1 / 1 / 5 / 5;
+}
+.gallery-tile--b {
+  grid-area: 1 / 5 / 3 / 7;
+}
+.gallery-tile--c {
+  grid-area: 1 / 7 / 3 / 9;
+}
+.gallery-tile--d {
+  grid-area: 3 / 5 / 5 / 9;
+}
+.gallery-tile--e {
+  grid-area: 5 / 1 / 9 / 3;
+}
+.gallery-tile--f {
+  grid-area: 5 / 3 / 7 / 5;
+}
+.gallery-tile--g {
+  grid-area: 5 / 5 / 9 / 7;
+}
+.gallery-tile--h {
+  grid-area: 5 / 7 / 7 / 9;
+}
+.gallery-tile--i {
+  grid-area: 7 / 3 / 9 / 5;
+}
+.gallery-tile--j {
+  grid-area: 7 / 7 / 9 / 9;
+}
+
 /* —— Scroll reveal —— */
 .reveal {
   opacity: 0;
@@ -260,6 +327,17 @@ body {
 
   .reveal {
     opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .gallery-tile {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .gallery-tile img {
     transform: none !important;
     transition: none !important;
   }
