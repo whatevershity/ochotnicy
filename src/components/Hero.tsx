@@ -47,14 +47,16 @@ export function Hero() {
 
       <div className="relative z-10 w-full px-[clamp(1.75rem,6vw,5.5rem)] pb-[clamp(3.5rem,9vw,6rem)] pt-[clamp(5.5rem,12vw,7rem)]">
         <div className="max-w-4xl">
-          <Image
-            src="/brand/logo-white.png"
-            alt="Logo Stowarzyszenia Ochotnicy Wolności"
-            width={112}
-            height={114}
-            priority
-            className="hero-item hero-item--logo mb-10 h-auto w-[clamp(4.25rem,7.5vw,6rem)]"
-          />
+          <div className="hero-item hero-item--logo mb-10 size-[clamp(4.75rem,9vw,7rem)]">
+            <Image
+              src="/brand/logo-white.png"
+              alt="Logo Stowarzyszenia Ochotnicy Wolności"
+              width={168}
+              height={168}
+              priority
+              className="size-full object-contain"
+            />
+          </div>
 
           {/* Eyebrow = cytat (jak linia lokalizacji na i-creativ) */}
           <p className="hero-item hero-item--eyebrow max-w-xl text-[clamp(0.95rem,1.6vw,1.125rem)] font-normal leading-snug text-white/80">
