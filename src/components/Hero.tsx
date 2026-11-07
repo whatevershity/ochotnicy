@@ -3,111 +3,83 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
+const EYEBROW = "„Jeśli padnie Madryt, padnie też Warszawa”";
+const TITLE = "STOWARZYSZENIE OCHOTNICY WOLNOŚCI";
 const PURPOSE =
   "Celem Stowarzyszenia Ochotnicy Wolności jest upowszechnianie wiedzy historycznej, działanie na rzecz przywracania pamięci o osobach, organizacjach i ruchach wykluczonych z dominującej narracji historycznej, dbanie o miejsca pamięci oraz budowanie pola do dyskusji na temat pamięci historycznej.";
 
-const QUOTE = "„Jeśli padnie Madryt, padnie też Warszawa”";
-
 export function Hero() {
   const [animating, setAnimating] = useState(false);
-  const [phase, setPhase] = useState(0);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
-      setPhase(4);
+      setReady(true);
       return;
     }
 
+    // Start hidden only after mount so SSR stays readable
     setAnimating(true);
-    const timers = [
-      window.setTimeout(() => setPhase(1), 60),
-      window.setTimeout(() => setPhase(2), 380),
-      window.setTimeout(() => setPhase(3), 820),
-      window.setTimeout(() => setPhase(4), 1250),
-    ];
-    return () => timers.forEach(clearTimeout);
+    const t = window.setTimeout(() => setReady(true), 40);
+    return () => clearTimeout(t);
   }, []);
 
   return (
     <section
       aria-label="Wprowadzenie"
-      className={`hero-editorial relative w-full overflow-x-clip bg-white ${
+      className={`hero-cinematic relative isolate flex min-h-[100svh] w-full items-end overflow-hidden bg-[var(--ow-navy)] ${
         animating ? "hero-animating" : ""
-      }`}
+      } ${ready ? "is-ready" : ""}`}
     >
-      <div className="mx-auto max-w-6xl px-[clamp(1.25rem,4vw,3rem)] pb-[clamp(3rem,8vw,5.5rem)] pt-[clamp(1.5rem,3.5vw,2.25rem)]">
-        {/* Logo — lewy górny, spokojne */}
-        <div className={`hero-glint mb-[clamp(2.5rem,6vw,4.5rem)] ${phase >= 4 ? "is-in" : ""}`}>
+      {/* Tło: wyłanianie + lekki ken-burns */}
+      <div className="hero-bg absolute inset-0" aria-hidden>
+        <Image
+          src="/brand/hero-bg-march.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="hero-bg__img object-cover object-[center_35%]"
+        />
+        <div className="hero-bg__shade absolute inset-0" />
+      </div>
+
+      <div className="relative z-10 w-full px-[clamp(1.25rem,5vw,4.5rem)] pb-[clamp(3rem,8vw,5.5rem)] pt-[clamp(5.5rem,12vw,7rem)]">
+        <div className="max-w-4xl">
           <Image
-            src="/brand/logo.png"
+            src="/brand/logo-white.png"
             alt="Logo Stowarzyszenia Ochotnicy Wolności"
-            width={88}
-            height={88}
+            width={72}
+            height={73}
             priority
-            className="h-auto w-[clamp(3.25rem,6vw,4.5rem)]"
+            className="hero-item hero-item--logo mb-10 h-auto w-[clamp(2.75rem,5vw,3.75rem)]"
           />
-        </div>
 
-        {/* Siatka 12: tekst 5 / zdjęcie 7 */}
-        <div className="grid items-start gap-x-10 gap-y-12 lg:grid-cols-12 lg:gap-x-12">
-          <div className="flex flex-col lg:col-span-5 lg:min-h-full lg:pb-4">
-            <h1
-              className={`hero-glint text-[clamp(1.85rem,4.2vw,3.25rem)] font-semibold uppercase leading-[1.08] tracking-[0.06em] text-[var(--ow-navy)] ${
-                phase >= 1 ? "is-in" : ""
-              }`}
-            >
-              Stowarzyszenie
-              <br />
-              <span className="whitespace-nowrap">Ochotnicy Wolności</span>
-            </h1>
+          {/* Eyebrow = cytat (jak linia lokalizacji na i-creativ) */}
+          <p className="hero-item hero-item--eyebrow max-w-xl text-[clamp(0.95rem,1.6vw,1.125rem)] font-normal leading-snug text-white/80">
+            {EYEBROW}
+          </p>
 
-            <p
-              className={`hero-glint mt-[clamp(1.5rem,3vw,2.25rem)] max-w-[34rem] text-pretty text-[clamp(1rem,1.5vw,1.125rem)] leading-[1.7] text-[var(--ow-text)] ${
-                phase >= 4 ? "is-in" : ""
-              }`}
-            >
-              {PURPOSE}
-            </p>
+          {/* Główny nagłówek */}
+          <h1 className="hero-item hero-item--title mt-5 text-balance text-[clamp(2.1rem,5.5vw,4.25rem)] font-semibold uppercase leading-[1.05] tracking-[0.04em] text-white sm:tracking-[0.06em]">
+            <span className="block whitespace-nowrap">Stowarzyszenie</span>
+            <span className="block whitespace-nowrap">Ochotnicy Wolności</span>
+          </h1>
 
-            <a
-              href="#dabrowszczacy"
-              className={`hero-read-link hero-glint mt-[clamp(1.75rem,3.5vw,2.5rem)] inline-flex self-start ${
-                phase >= 4 ? "is-in" : ""
-              }`}
-            >
-              <span className="hero-read-link__lines">Czytaj dalej</span>
-              <span aria-hidden className="hero-read-link__arrow">
+          {/* Opis */}
+          <p className="hero-item hero-item--body mt-8 max-w-[36rem] text-pretty text-[clamp(0.95rem,1.5vw,1.0625rem)] leading-[1.7] text-white/88">
+            {PURPOSE}
+          </p>
+
+          {/* CTA w stylu tekstowym, jak na referencji */}
+          <div className="hero-item hero-item--cta mt-10 flex flex-wrap items-center gap-x-4 gap-y-3 text-[0.8rem] font-medium uppercase tracking-[0.14em] text-white sm:text-[0.85rem]">
+            <a href="#dabrowszczacy" className="hero-text-cta group">
+              Czytaj dalej
+              <span aria-hidden className="hero-text-cta__arrow">
                 →
               </span>
             </a>
-          </div>
-
-          <div className="relative lg:col-span-7">
-            <div
-              className={`hero-photo-wrap relative lg:-mt-6 lg:translate-x-6 xl:translate-x-10 ${
-                phase >= 2 ? "is-in" : ""
-              }`}
-            >
-              <div className="relative aspect-[5/4] w-full overflow-hidden sm:aspect-[4/3] lg:aspect-[5/4]">
-                <Image
-                  src="/brand/hero-soldiers-cutout.jpg"
-                  alt="Dąbrowszczacy z flagami — archiwalne zdjęcie"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 58vw"
-                  className="hero-photo object-contain object-right-bottom"
-                />
-              </div>
-            </div>
-
-            <p
-              className={`hero-quote-script hero-glint mt-6 max-w-md text-[clamp(1.35rem,2.4vw,1.85rem)] leading-snug text-[var(--ow-navy)]/75 lg:ml-auto lg:mt-8 lg:text-right ${
-                phase >= 3 ? "is-in" : ""
-              }`}
-            >
-              {QUOTE}
-            </p>
           </div>
         </div>
       </div>
