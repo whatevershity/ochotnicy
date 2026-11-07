@@ -223,65 +223,105 @@ body {
   }
 }
 
-/* —— Column gallery: equal cols, slow alternating vertical drift —— */
-.gallery-columns {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: clamp(0.4rem, 0.9vw, 0.7rem);
+/* —— Fading archive photos behind section copy (~22% opacity) —— */
+.fade-archive {
+  z-index: 0;
 }
 
-.gallery-col {
-  min-width: 0;
+.fade-shot {
+  position: absolute;
   overflow: hidden;
+  opacity: 0;
+  will-change: opacity;
 }
 
-.gallery-col__track {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(0.4rem, 0.9vw, 0.7rem);
-  will-change: transform;
+.fade-shot--1 {
+  top: -4%;
+  right: 18%;
+  width: min(42%, 19rem);
+  aspect-ratio: 3 / 4;
 }
 
-.gallery-columns.is-moving .gallery-col__track--up {
-  animation: gallery-col-up 55s linear infinite;
+.fade-shot--2 {
+  top: 8%;
+  right: -2%;
+  width: min(36%, 16rem);
+  aspect-ratio: 3 / 4;
 }
 
-.gallery-columns.is-moving .gallery-col__track--down {
-  animation: gallery-col-down 62s linear infinite;
+.fade-shot--3 {
+  top: 42%;
+  right: 28%;
+  width: min(34%, 15rem);
+  aspect-ratio: 4 / 5;
 }
 
-.gallery-columns.is-moving .gallery-col:nth-child(3) .gallery-col__track--up {
-  animation-duration: 58s;
+.fade-shot--4 {
+  bottom: -6%;
+  right: 2%;
+  width: min(40%, 17.5rem);
+  aspect-ratio: 3 / 4;
 }
 
-.gallery-columns.is-moving .gallery-col:nth-child(5) .gallery-col__track--up {
-  animation-duration: 64s;
+.fade-shot--5 {
+  top: 22%;
+  right: 40%;
+  width: min(30%, 13.5rem);
+  aspect-ratio: 4 / 5;
 }
 
-.gallery-columns.is-moving .gallery-col:nth-child(4) .gallery-col__track--down {
-  animation-duration: 50s;
+/* Slow appear / disappear; staggered so frames overlap in time */
+.fade-archive.is-living .fade-shot--1 {
+  animation: archive-fade 22s ease-in-out infinite;
+}
+.fade-archive.is-living .fade-shot--2 {
+  animation: archive-fade 26s ease-in-out 4s infinite;
+}
+.fade-archive.is-living .fade-shot--3 {
+  animation: archive-fade 24s ease-in-out 9s infinite;
+}
+.fade-archive.is-living .fade-shot--4 {
+  animation: archive-fade 28s ease-in-out 2s infinite;
+}
+.fade-archive.is-living .fade-shot--5 {
+  animation: archive-fade 25s ease-in-out 13s infinite;
 }
 
-.gallery-columns.is-static .gallery-col__track {
-  transform: none;
-  animation: none;
+.fade-archive.is-static .fade-shot--1,
+.fade-archive.is-static .fade-shot--2 {
+  opacity: 0.22;
 }
 
-@keyframes gallery-col-up {
-  from {
-    transform: translate3d(0, 0, 0);
+@keyframes archive-fade {
+  0%,
+  12% {
+    opacity: 0;
   }
-  to {
-    transform: translate3d(0, calc(-50% - clamp(0.2rem, 0.45vw, 0.35rem)), 0);
+  28%,
+  48% {
+    opacity: 0.22;
+  }
+  64%,
+  100% {
+    opacity: 0;
   }
 }
 
-@keyframes gallery-col-down {
-  from {
-    transform: translate3d(0, calc(-50% - clamp(0.2rem, 0.45vw, 0.35rem)), 0);
+@media (max-width: 640px) {
+  .fade-shot--1 {
+    right: 0;
+    width: 48%;
   }
-  to {
-    transform: translate3d(0, 0, 0);
+  .fade-shot--2 {
+    right: -8%;
+    width: 42%;
+  }
+  .fade-shot--3,
+  .fade-shot--5 {
+    display: none;
+  }
+  .fade-shot--4 {
+    width: 46%;
   }
 }
 
@@ -326,10 +366,18 @@ body {
     transition: none !important;
   }
 
-  .gallery-col__track,
-  .gallery-columns.is-moving .gallery-col__track--up,
-  .gallery-columns.is-moving .gallery-col__track--down {
+  .fade-shot {
     animation: none !important;
-    transform: none !important;
+  }
+
+  .fade-shot--1,
+  .fade-shot--2 {
+    opacity: 0.22 !important;
+  }
+
+  .fade-shot--3,
+  .fade-shot--4,
+  .fade-shot--5 {
+    opacity: 0 !important;
   }
 }

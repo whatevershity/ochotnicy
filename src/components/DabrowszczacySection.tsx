@@ -1,4 +1,4 @@
-import { AsymmetricGallery } from "@/components/AsymmetricGallery";
+import { FadingArchive } from "@/components/FadingArchive";
 import { Reveal } from "@/components/Reveal";
 
 const BODY = [
@@ -15,26 +15,27 @@ export function DabrowszczacySection() {
       aria-labelledby="dabrowszczacy-heading"
       className="relative isolate overflow-x-clip bg-[var(--ow-surface)] scroll-mt-8"
     >
-      {/* Równe marginesy L/P + wyśrodkowany blok (jak na szkicu), miara jak treść hero */}
-      <div className="w-full px-[clamp(2rem,7vw,6rem)] py-[clamp(4.5rem,10svh,7.5rem)]">
-        <div className="mx-auto w-full max-w-4xl">
-          <AsymmetricGallery />
+      <div className="relative w-full px-[clamp(2rem,7vw,6rem)] py-[clamp(5rem,11svh,8.5rem)]">
+        <div className="relative mx-auto w-full max-w-4xl">
+          <FadingArchive />
 
-          <Reveal className="mt-[clamp(2.25rem,5vw,3.5rem)]">
-            <h2
-              id="dabrowszczacy-heading"
-              className="text-balance text-center text-[clamp(1.65rem,3.6vw,2.75rem)] font-semibold uppercase leading-[1.12] tracking-[0.04em] text-[var(--ow-heading)]"
-            >
-              Kim byli Dąbrowszczacy?
-            </h2>
-          </Reveal>
+          <div className="relative z-10 max-w-[34rem] lg:max-w-[36rem]">
+            <Reveal>
+              <h2
+                id="dabrowszczacy-heading"
+                className="text-balance text-[clamp(1.65rem,3.6vw,2.75rem)] font-semibold uppercase leading-[1.12] tracking-[0.04em] text-[var(--ow-heading)]"
+              >
+                Kim byli Dąbrowszczacy?
+              </h2>
+            </Reveal>
 
-          <div className="mt-[clamp(1.35rem,3vw,2rem)] space-y-5 text-pretty text-[clamp(0.95rem,1.35vw,1.08rem)] leading-[1.75] text-[var(--ow-text)]">
-            {BODY.map((paragraph, index) => (
-              <Reveal key={paragraph.slice(0, 24)} delay={70 + index * 70}>
-                <p>{paragraph}</p>
-              </Reveal>
-            ))}
+            <div className="mt-[clamp(1.35rem,3vw,2rem)] space-y-5 text-pretty text-[clamp(0.95rem,1.35vw,1.08rem)] leading-[1.75] text-[var(--ow-text)]">
+              {BODY.map((paragraph, index) => (
+                <Reveal key={paragraph.slice(0, 24)} delay={70 + index * 70}>
+                  <p>{paragraph}</p>
+                </Reveal>
+              ))}
+            </div>
           </div>
         </div>
       </div>
