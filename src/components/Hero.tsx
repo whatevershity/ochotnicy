@@ -43,9 +43,9 @@ export function Hero() {
         <div className="hero-bg__shade absolute inset-0" />
       </div>
 
-      <div className="relative z-10 w-full px-[clamp(1.75rem,6vw,5.5rem)] py-[clamp(1.5rem,4.5svh,3rem)]">
+      <div className="relative z-10 w-full px-[clamp(2rem,7vw,6rem)] py-[clamp(1.75rem,5.5svh,3.75rem)]">
         <div className="max-w-4xl">
-          <div className="hero-item hero-item--logo mb-[clamp(1rem,2.8svh,1.85rem)] size-[clamp(5.25rem,10vw,7.25rem)]">
+          <div className="hero-item hero-item--logo mb-[clamp(1.5rem,4svh,2.75rem)] size-[clamp(5.25rem,10vw,7.25rem)]">
             <Image
               src="/brand/logo-white.png"
               alt="Logo Stowarzyszenia Ochotnicy Wolności"
@@ -60,18 +60,18 @@ export function Hero() {
             {EYEBROW}
           </p>
 
-          <h1 className="hero-item hero-item--title mt-[clamp(0.7rem,1.6svh,1.05rem)] text-balance text-[clamp(1.65rem,4.5vw,3.7rem)] font-semibold uppercase leading-[1.05] tracking-[0.03em] text-white sm:tracking-[0.06em]">
+          <h1 className="hero-item hero-item--title mt-[clamp(1.05rem,2.6svh,1.65rem)] text-balance text-[clamp(1.65rem,4.5vw,3.7rem)] font-semibold uppercase leading-[1.05] tracking-[0.03em] text-white sm:tracking-[0.06em]">
             <span className="block">Stowarzyszenie</span>
             <span className="block sm:whitespace-nowrap">
               Ochotnicy Wolności
             </span>
           </h1>
 
-          <p className="hero-item hero-item--body mt-[clamp(0.9rem,2.2svh,1.4rem)] max-w-[36rem] text-pretty text-[clamp(0.88rem,1.3vw,1.02rem)] leading-[1.6] text-white/88">
+          <p className="hero-item hero-item--body mt-[clamp(1.25rem,3.2svh,2.1rem)] max-w-[36rem] text-pretty text-[clamp(0.88rem,1.3vw,1.02rem)] leading-[1.6] text-white/88">
             {PURPOSE}
           </p>
 
-          <div className="hero-item hero-item--cta mt-[clamp(1.1rem,2.8svh,1.85rem)] flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.72rem] font-medium uppercase tracking-[0.12em] text-white sm:text-[0.8rem] sm:tracking-[0.14em]">
+          <div className="hero-item hero-item--cta mt-[clamp(1.5rem,3.8svh,2.6rem)] flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.72rem] font-medium uppercase tracking-[0.12em] text-white sm:text-[0.8rem] sm:tracking-[0.14em]">
             <a href="#dabrowszczacy" className="hero-text-cta group">
               Kim byli Dąbrowszczacy?
             </a>
