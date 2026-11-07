@@ -53,13 +53,13 @@ export function Hero() {
         <div className="grid items-start gap-x-10 gap-y-12 lg:grid-cols-12 lg:gap-x-12">
           <div className="flex flex-col lg:col-span-5 lg:min-h-full lg:pb-4">
             <h1
-              className={`hero-glint text-balance text-[clamp(2rem,4.8vw,3.5rem)] font-semibold uppercase leading-[1.08] tracking-[0.06em] text-[var(--ow-navy)] ${
+              className={`hero-glint text-[clamp(1.85rem,4.2vw,3.25rem)] font-semibold uppercase leading-[1.08] tracking-[0.06em] text-[var(--ow-navy)] ${
                 phase >= 1 ? "is-in" : ""
               }`}
             >
               Stowarzyszenie
               <br />
-              Ochotnicy Wolności
+              <span className="whitespace-nowrap">Ochotnicy Wolności</span>
             </h1>
 
             <p
