@@ -11,19 +11,68 @@ const PHOTOS = [
   { src: "/brand/hero-dabrowszczacy.jpg", alt: "Dąbrowszczacy — archiwum" },
 ] as const;
 
-/** Showpiece mosaic — photos repeat until we have a full set */
-const TILES = [
-  { photo: 0, area: "a" },
-  { photo: 1, area: "b" },
-  { photo: 2, area: "c" },
-  { photo: 3, area: "d" },
-  { photo: 4, area: "e" },
-  { photo: 0, area: "f" },
-  { photo: 2, area: "g" },
-  { photo: 1, area: "h" },
-  { photo: 3, area: "i" },
-  { photo: 4, area: "j" },
-] as const;
+type Photo = (typeof PHOTOS)[number];
+
+/** Equal columns; asymmetric heights via aspect ratios. Photos repeat for now. */
+const COLUMNS: { photo: Photo; aspect: string }[][] = [
+  [
+    { photo: PHOTOS[0], aspect: "aspect-[3/4]" },
+    { photo: PHOTOS[2], aspect: "aspect-[4/5]" },
+    { photo: PHOTOS[1], aspect: "aspect-square" },
+    { photo: PHOTOS[3], aspect: "aspect-[3/4]" },
+  ],
+  [
+    { photo: PHOTOS[1], aspect: "aspect-[4/5]" },
+    { photo: PHOTOS[4], aspect: "aspect-[3/4]" },
+    { photo: PHOTOS[0], aspect: "aspect-[5/6]" },
+    { photo: PHOTOS[2], aspect: "aspect-square" },
+  ],
+  [
+    { photo: PHOTOS[3], aspect: "aspect-[3/4]" },
+    { photo: PHOTOS[0], aspect: "aspect-square" },
+    { photo: PHOTOS[4], aspect: "aspect-[4/5]" },
+    { photo: PHOTOS[1], aspect: "aspect-[3/4]" },
+  ],
+  [
+    { photo: PHOTOS[2], aspect: "aspect-[5/6]" },
+    { photo: PHOTOS[1], aspect: "aspect-[3/4]" },
+    { photo: PHOTOS[3], aspect: "aspect-square" },
+    { photo: PHOTOS[0], aspect: "aspect-[4/5]" },
+  ],
+  [
+    { photo: PHOTOS[4], aspect: "aspect-[3/4]" },
+    { photo: PHOTOS[3], aspect: "aspect-[4/5]" },
+    { photo: PHOTOS[2], aspect: "aspect-square" },
+    { photo: PHOTOS[1], aspect: "aspect-[5/6]" },
+  ],
+];
+
+function ColumnStrip({
+  items,
+  suffix,
+}: {
+  items: { photo: Photo; aspect: string }[];
+  suffix: string;
+}) {
+  return (
+    <div className="flex flex-col gap-[clamp(0.4rem,0.9vw,0.7rem)]" aria-hidden={suffix === "dup" ? true : undefined}>
+      {items.map((item, index) => (
+        <figure
+          key={`${suffix}-${item.photo.src}-${index}`}
+          className={`relative w-full overflow-hidden bg-[var(--ow-navy)] ${item.aspect}`}
+        >
+          <Image
+            src={item.photo.src}
+            alt={suffix === "dup" ? "" : item.photo.alt}
+            fill
+            sizes="(max-width: 768px) 30vw, 12vw"
+            className="object-cover"
+          />
+        </figure>
+      ))}
+    </div>
+  );
+}
 
 export function AsymmetricGallery() {
   const ref = useRef<HTMLDivElement>(null);
@@ -34,46 +83,28 @@ export function AsymmetricGallery() {
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
-      root.classList.add("is-in");
+      root.classList.add("is-static");
       return;
     }
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          root.classList.add("is-in");
-          observer.unobserve(root);
-        }
-      },
-      { threshold: 0.18, rootMargin: "0px 0px -8% 0px" },
-    );
-
-    observer.observe(root);
-    return () => observer.disconnect();
+    root.classList.add("is-moving");
   }, []);
 
   return (
     <div
       ref={ref}
-      className="gallery-mosaic aspect-square w-full"
+      className="gallery-columns aspect-square w-full overflow-hidden"
       aria-label="Galeria archiwalna"
     >
-      {TILES.map((tile, index) => {
-        const photo = PHOTOS[tile.photo];
+      {COLUMNS.map((items, colIndex) => {
+        const direction = colIndex % 2 === 0 ? "up" : "down";
         return (
-          <figure
-            key={`${tile.area}-${index}`}
-            className={`gallery-tile gallery-tile--${tile.area}`}
-            style={{ ["--tile-i" as string]: index }}
-          >
-            <Image
-              src={photo.src}
-              alt={photo.alt}
-              fill
-              sizes="(max-width: 768px) 50vw, 28vw"
-              className="object-cover"
-            />
-          </figure>
+          <div key={colIndex} className="gallery-col" data-dir={direction}>
+            <div className={`gallery-col__track gallery-col__track--${direction}`}>
+              <ColumnStrip items={items} suffix="a" />
+              <ColumnStrip items={items} suffix="dup" />
+            </div>
+          </div>
         );
       })}
     </div>
