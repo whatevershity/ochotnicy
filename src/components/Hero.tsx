@@ -45,12 +45,12 @@ export function Hero() {
 
       <div className="relative z-10 w-full px-[clamp(1.75rem,6vw,5.5rem)] py-[clamp(2rem,6svh,4rem)]">
         <div className="max-w-4xl">
-          <div className="hero-item hero-item--logo mb-[clamp(1.25rem,3.5svh,2.25rem)] size-[clamp(4.25rem,8.5svh,6.5rem)]">
+          <div className="hero-item hero-item--logo mb-[clamp(1.25rem,3.5svh,2.25rem)] size-[clamp(5.25rem,10vw,7.25rem)]">
             <Image
               src="/brand/logo-white.png"
               alt="Logo Stowarzyszenia Ochotnicy Wolności"
-              width={168}
-              height={168}
+              width={184}
+              height={184}
               priority
               className="size-full object-contain"
             />
