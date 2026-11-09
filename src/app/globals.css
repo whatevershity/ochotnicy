@@ -223,7 +223,7 @@ body {
   }
 }
 
-/* —— Fading archive: large frames, sequential crossfade @ ~22% —— */
+/* —— Archive photos behind section copy (static, ~22% opacity) —— */
 .fade-archive {
   z-index: 0;
   overflow: visible;
@@ -232,108 +232,29 @@ body {
 .fade-shot {
   position: absolute;
   overflow: hidden;
-  opacity: 0;
-  transition: opacity var(--fade-ms, 2400ms) ease-in-out;
-  will-change: opacity;
-}
-
-.fade-shot.is-on {
-  opacity: 0.22;
-  z-index: 2;
-}
-
-.fade-shot.is-leaving {
-  opacity: 0;
-  z-index: 1;
-}
-
-.fade-shot.is-off {
-  opacity: 0;
-  z-index: 0;
-}
-
-.fade-archive.is-static .fade-shot--a,
-.fade-archive.is-static .fade-shot--b {
   opacity: 0.22;
 }
 
-/* Large placements — varied spots, sometimes overlapping areas */
 .fade-shot--a {
   top: -6%;
   right: 10%;
   width: min(48%, 26rem);
   aspect-ratio: 3 / 4;
 }
+
 .fade-shot--b {
   top: 4%;
   right: -5vw;
   width: min(44%, 24rem);
   aspect-ratio: 3 / 4;
 }
-.fade-shot--c {
-  top: 18%;
-  right: 22%;
-  width: min(46%, 25rem);
-  aspect-ratio: 4 / 5;
-}
-.fade-shot--d {
-  top: 8%;
-  right: 36%;
-  width: min(40%, 22rem);
-  aspect-ratio: 3 / 4;
-}
-.fade-shot--e {
-  bottom: -8%;
-  right: 6%;
-  width: min(50%, 27rem);
-  aspect-ratio: 3 / 4;
-}
-.fade-shot--f {
-  top: 28%;
-  right: -2%;
-  width: min(42%, 23rem);
-  aspect-ratio: 4 / 5;
-}
-.fade-shot--g {
-  top: -2%;
-  right: 28%;
-  width: min(45%, 24.5rem);
-  aspect-ratio: 3 / 4;
-}
-.fade-shot--h {
-  bottom: 4%;
-  right: 30%;
-  width: min(43%, 23.5rem);
-  aspect-ratio: 4 / 5;
-}
-.fade-shot--i {
-  top: 36%;
-  right: 14%;
-  width: min(47%, 25.5rem);
-  aspect-ratio: 3 / 4;
-}
-/* Celowo wystaje poza prawą krawędź strony */
-.fade-shot--j {
-  top: 12%;
-  right: -12vw;
-  width: min(52%, 28rem);
-  aspect-ratio: 3 / 4;
-}
 
 @media (max-width: 640px) {
-  .fade-shot--a,
-  .fade-shot--c,
-  .fade-shot--e,
-  .fade-shot--g,
-  .fade-shot--i {
+  .fade-shot--a {
     right: -4%;
     width: min(72%, 18rem);
   }
-  .fade-shot--b,
-  .fade-shot--d,
-  .fade-shot--f,
-  .fade-shot--h,
-  .fade-shot--j {
+  .fade-shot--b {
     right: -14%;
     width: min(68%, 17rem);
   }
@@ -380,16 +301,4 @@ body {
     transition: none !important;
   }
 
-  .fade-shot {
-    transition: none !important;
-  }
-
-  .fade-archive .fade-shot--a,
-  .fade-archive .fade-shot--b {
-    opacity: 0.22 !important;
-  }
-
-  .fade-archive .fade-shot:not(.fade-shot--a):not(.fade-shot--b) {
-    opacity: 0 !important;
-  }
 }
