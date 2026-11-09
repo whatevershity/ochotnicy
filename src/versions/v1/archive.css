@@ -1,0 +1,36 @@
+/* —— Archive photos behind section copy (static, ~22% opacity) —— */
+.fade-archive {
+  z-index: 0;
+  overflow: visible;
+}
+
+.fade-shot {
+  position: absolute;
+  overflow: hidden;
+  opacity: 0.22;
+}
+
+.fade-shot--a {
+  top: -6%;
+  right: 10%;
+  width: min(48%, 26rem);
+  aspect-ratio: 3 / 4;
+}
+
+.fade-shot--b {
+  top: 4%;
+  right: -5vw;
+  width: min(44%, 24rem);
+  aspect-ratio: 3 / 4;
+}
+
+@media (max-width: 640px) {
+  .fade-shot--a {
+    right: -4%;
+    width: min(72%, 18rem);
+  }
+  .fade-shot--b {
+    right: -14%;
+    width: min(68%, 17rem);
+  }
+}

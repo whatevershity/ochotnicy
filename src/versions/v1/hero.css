@@ -1,0 +1,159 @@
+/* —— Cinematic hero (i-creativ inspired) —— */
+.hero-bg__img {
+  transform: scale(1.08);
+  filter: brightness(0.95) contrast(1.05);
+}
+
+.hero-bg__shade {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(1, 22, 39, 0.82) 0%,
+      rgba(1, 22, 39, 0.62) 42%,
+      rgba(1, 22, 39, 0.35) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(1, 22, 39, 0.45) 0%,
+      rgba(1, 22, 39, 0.2) 40%,
+      rgba(1, 22, 39, 0.72) 100%
+    );
+}
+
+.hero-text-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: #fff;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+  padding-bottom: 0.2rem;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.hero-text-cta__arrow {
+  display: inline-block;
+  color: var(--ow-accent-light);
+  transition: transform 0.25s ease;
+}
+
+.hero-text-cta:hover {
+  color: #fff;
+  border-color: var(--ow-accent-light);
+}
+
+.hero-text-cta:hover .hero-text-cta__arrow {
+  transform: translateX(4px);
+}
+
+.hero-text-cta:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 6px;
+}
+
+/* Default: visible without JS */
+.hero-item,
+.hero-bg__img {
+  opacity: 1;
+  transform: none;
+}
+
+/* Animating: image breathes first, then text rises slowly */
+.hero-animating:not(.is-ready) .hero-bg__img {
+  opacity: 0;
+  transform: scale(1.16);
+}
+
+.hero-animating:not(.is-ready) .hero-bg__shade {
+  opacity: 0.2;
+}
+
+.hero-animating:not(.is-ready) .hero-item {
+  opacity: 0;
+  transform: translateY(1.35rem);
+}
+
+.hero-animating.is-ready .hero-bg__shade {
+  animation: hero-shade-in 2.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-animating.is-ready .hero-item {
+  animation: hero-rise 1.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Text waits for the photo to settle, then enters with soft stagger */
+.hero-animating.is-ready .hero-item--logo {
+  animation-delay: 1.55s;
+}
+
+.hero-animating.is-ready .hero-item--eyebrow {
+  animation-delay: 1.9s;
+}
+
+.hero-animating.is-ready .hero-item--title {
+  animation-delay: 2.2s;
+}
+
+.hero-animating.is-ready .hero-item--body {
+  animation-delay: 2.55s;
+}
+
+.hero-animating.is-ready .hero-item--cta {
+  animation-delay: 2.95s;
+}
+
+@keyframes hero-bg-reveal {
+  from {
+    opacity: 0;
+    transform: scale(1.16);
+    filter: brightness(0.45) contrast(1.05);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.08);
+    filter: brightness(0.95) contrast(1.05);
+  }
+}
+
+@keyframes hero-shade-in {
+  from {
+    opacity: 0.12;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.35rem);
+    filter: brightness(1.2);
+  }
+  55% {
+    filter: brightness(1.05);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: brightness(1);
+  }
+}
+
+/* Photo reveal + quiet drift after it has settled */
+.hero-animating.is-ready .hero-bg__img {
+  animation:
+    hero-bg-reveal 2.8s cubic-bezier(0.22, 1, 0.36, 1) both,
+    hero-bg-drift 28s ease-in-out 2.8s infinite alternate;
+}
+
+@keyframes hero-bg-drift {
+  from {
+    transform: scale(1.08) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.12) translate3d(-1.2%, -0.6%, 0);
+  }
+}

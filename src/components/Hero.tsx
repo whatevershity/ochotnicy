@@ -1,5 +1,9 @@
 "use client";
 
+/**
+ * Live hero. Snapshot of this cinematic layout lives in
+ * `src/versions/v1/` (git tag `wersja-1`) before Wersja 2.
+ */
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
