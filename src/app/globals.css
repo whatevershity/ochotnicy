@@ -30,6 +30,8 @@
   --ow-border-subtle: #eaeaea;
   --ow-black: #000000;
   --ow-white: #ffffff;
+  /* Ciepły papier (nie róż) — hero Wersja 2 */
+  --ow-paper: #f1eee6;
 
   --background: var(--ow-bg);
   --foreground: var(--ow-text);
@@ -63,164 +65,38 @@ body {
   max-width: 100vw;
 }
 
-/* —— Cinematic hero (i-creativ inspired) —— */
-.hero-bg__img {
-  transform: scale(1.08);
-  filter: brightness(0.95) contrast(1.05);
+/* —— Hero Wersja 2: papier + zdjęcie osobno —— */
+.hero-paper {
+  background-color: var(--ow-paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.55 0 0 0 0 0.52 0 0 0 0 0.45 0 0 0 0.45 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
 }
 
-.hero-bg__shade {
-  background:
-    linear-gradient(
-      90deg,
-      rgba(1, 22, 39, 0.82) 0%,
-      rgba(1, 22, 39, 0.62) 42%,
-      rgba(1, 22, 39, 0.35) 100%
-    ),
-    linear-gradient(
-      180deg,
-      rgba(1, 22, 39, 0.45) 0%,
-      rgba(1, 22, 39, 0.2) 40%,
-      rgba(1, 22, 39, 0.72) 100%
-    );
+.hero-photo {
+  background: var(--ow-navy);
 }
 
 .hero-text-cta {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  color: #fff;
+  color: var(--ow-heading);
   text-decoration: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+  border-bottom: 1px solid color-mix(in srgb, var(--ow-heading) 35%, transparent);
   padding-bottom: 0.2rem;
   transition:
     color 0.2s ease,
     border-color 0.2s ease;
 }
 
-.hero-text-cta__arrow {
-  display: inline-block;
-  color: var(--ow-accent-light);
-  transition: transform 0.25s ease;
-}
-
 .hero-text-cta:hover {
-  color: #fff;
-  border-color: var(--ow-accent-light);
-}
-
-.hero-text-cta:hover .hero-text-cta__arrow {
-  transform: translateX(4px);
+  color: var(--ow-accent);
+  border-color: var(--ow-accent);
 }
 
 .hero-text-cta:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--ow-accent);
   outline-offset: 6px;
-}
-
-/* Default: visible without JS */
-.hero-item,
-.hero-bg__img {
-  opacity: 1;
-  transform: none;
-}
-
-/* Animating: image breathes first, then text rises slowly */
-.hero-animating:not(.is-ready) .hero-bg__img {
-  opacity: 0;
-  transform: scale(1.16);
-}
-
-.hero-animating:not(.is-ready) .hero-bg__shade {
-  opacity: 0.2;
-}
-
-.hero-animating:not(.is-ready) .hero-item {
-  opacity: 0;
-  transform: translateY(1.35rem);
-}
-
-.hero-animating.is-ready .hero-bg__shade {
-  animation: hero-shade-in 2.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.hero-animating.is-ready .hero-item {
-  animation: hero-rise 1.35s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-/* Text waits for the photo to settle, then enters with soft stagger */
-.hero-animating.is-ready .hero-item--logo {
-  animation-delay: 1.55s;
-}
-
-.hero-animating.is-ready .hero-item--eyebrow {
-  animation-delay: 1.9s;
-}
-
-.hero-animating.is-ready .hero-item--title {
-  animation-delay: 2.2s;
-}
-
-.hero-animating.is-ready .hero-item--body {
-  animation-delay: 2.55s;
-}
-
-.hero-animating.is-ready .hero-item--cta {
-  animation-delay: 2.95s;
-}
-
-@keyframes hero-bg-reveal {
-  from {
-    opacity: 0;
-    transform: scale(1.16);
-    filter: brightness(0.45) contrast(1.05);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1.08);
-    filter: brightness(0.95) contrast(1.05);
-  }
-}
-
-@keyframes hero-shade-in {
-  from {
-    opacity: 0.12;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes hero-rise {
-  from {
-    opacity: 0;
-    transform: translateY(1.35rem);
-    filter: brightness(1.2);
-  }
-  55% {
-    filter: brightness(1.05);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-    filter: brightness(1);
-  }
-}
-
-/* Photo reveal + quiet drift after it has settled */
-.hero-animating.is-ready .hero-bg__img {
-  animation:
-    hero-bg-reveal 2.8s cubic-bezier(0.22, 1, 0.36, 1) both,
-    hero-bg-drift 28s ease-in-out 2.8s infinite alternate;
-}
-
-@keyframes hero-bg-drift {
-  from {
-    transform: scale(1.08) translate3d(0, 0, 0);
-  }
-  to {
-    transform: scale(1.12) translate3d(-1.2%, -0.6%, 0);
-  }
 }
 
 /* —— Archive photos behind section copy (static, ~22% opacity) —— */
@@ -282,23 +158,9 @@ body {
     scroll-behavior: auto;
   }
 
-  .hero-item,
-  .hero-bg__img,
-  .hero-bg__shade {
-    opacity: 1 !important;
-    transform: none !important;
-    filter: none !important;
-    animation: none !important;
-  }
-
-  .hero-text-cta:hover .hero-text-cta__arrow {
-    transform: none;
-  }
-
   .reveal {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
   }
-
 }
