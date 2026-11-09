@@ -29,12 +29,12 @@ export function Hero() {
 
       <div className="relative z-10 w-full px-[clamp(2rem,7vw,6rem)] py-[clamp(2rem,6svh,4rem)]">
         <div className="max-w-4xl">
-          <div className="mb-[clamp(1.25rem,3.2svh,2rem)] size-[clamp(6.5rem,14vw,9.5rem)]">
+          <div className="mb-[clamp(1.5rem,4svh,2.75rem)] size-[clamp(5.25rem,10vw,7.25rem)]">
             <Image
-              src="/brand/logo-transparent.png"
+              src="/brand/logo-white.png"
               alt="Logo Stowarzyszenia Ochotnicy Wolności"
-              width={220}
-              height={216}
+              width={184}
+              height={184}
               priority
               className="size-full object-contain"
             />
