@@ -48,7 +48,7 @@ export function Hero() {
             {PURPOSE}
           </p>
 
-          <div className="mt-[clamp(1.5rem,3.5svh,2.25rem)] flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.75rem] font-medium uppercase tracking-[0.12em] text-[var(--ow-heading)] sm:text-[0.8rem] sm:tracking-[0.14em]">
+          <div className="mt-[clamp(1.5rem,3.5svh,2.25rem)] flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.88rem] font-medium uppercase tracking-[0.1em] text-[var(--ow-heading)] sm:text-[0.95rem] sm:tracking-[0.12em]">
             <a href="#dabrowszczacy" className="hero-text-cta">
               Kim byli Dąbrowszczacy?
             </a>

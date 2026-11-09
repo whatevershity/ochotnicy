@@ -82,8 +82,8 @@ body {
   gap: 0.55rem;
   color: var(--ow-heading);
   text-decoration: none;
-  border-bottom: 1px solid color-mix(in srgb, var(--ow-heading) 35%, transparent);
-  padding-bottom: 0.2rem;
+  border-bottom: 2px solid color-mix(in srgb, var(--ow-accent) 70%, transparent);
+  padding-bottom: 0.25rem;
   transition:
     color 0.2s ease,
     border-color 0.2s ease;
