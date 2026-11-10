@@ -33,6 +33,22 @@ export function ManifestSection() {
         .filter(Boolean)
         .join(" ")}
     >
+      <nav className="site-menu" aria-label="Menu główne">
+        <div className="site-menu__left">
+          <a className="site-menu__link" href="#link1">
+            Link1
+          </a>
+          <a className="site-menu__link" href="#link2">
+            Link2
+          </a>
+        </div>
+        <div className="site-menu__right">
+          <a className="site-menu__link" href="#link3">
+            Link3
+          </a>
+        </div>
+      </nav>
+
       <div className="manifest__bg absolute inset-0" aria-hidden>
         <Image
           src="/brand/manifest-bg-march.jpg"

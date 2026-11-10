@@ -233,10 +233,76 @@ body {
   }
 }
 
+/* Menu: czerwony pasek wsuwa się z góry po animacjach hero */
+.site-menu {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 2.75rem;
+  padding: 0.7rem clamp(1.25rem, 5vw, 3.5rem);
+  background: var(--ow-accent);
+  color: #fff;
+  transform: translateY(0);
+}
+
+.site-menu__left,
+.site-menu__right {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.site-menu__link {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-size: clamp(0.72rem, 1.1vw, 0.82rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #fff;
+}
+
+.site-menu__link:hover,
+.site-menu__link:focus-visible {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.site-menu__link:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.manifest--anim:not(.is-ready) .site-menu,
+.manifest--anim.is-ready .site-menu {
+  transform: translateY(-100%);
+}
+
+.manifest--anim.is-ready .site-menu {
+  animation: site-menu-down 0.75s cubic-bezier(0.16, 1, 0.3, 1) 3.35s both;
+}
+
+@keyframes site-menu-down {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .manifest__bg-img,
   .manifest__bg-wash,
-  .manifest__reveal {
+  .manifest__reveal,
+  .site-menu {
     animation: none !important;
     opacity: revert-layer;
     transform: none !important;
@@ -245,6 +311,10 @@ body {
 
   .manifest__bg-img {
     opacity: 0.23;
+  }
+
+  .site-menu {
+    transform: translateY(0) !important;
   }
 }
 
