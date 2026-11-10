@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Caveat, Montserrat } from "next/font/google";
+import { Caveat, Libre_Baskerville, Montserrat } from "next/font/google";
 import "./globals.css";
 
 const montserrat = Montserrat({
@@ -16,6 +16,14 @@ const caveat = Caveat({
   display: "swap",
 });
 
+const baskerville = Libre_Baskerville({
+  variable: "--font-baskerville",
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "Stowarzyszenie Ochotnicy Wolności",
   description:
@@ -26,7 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pl"
-      className={`${montserrat.variable} ${caveat.variable} h-full antialiased`}
+      className={`${montserrat.variable} ${caveat.variable} ${baskerville.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-white font-sans text-[var(--ow-text)]">
         {children}

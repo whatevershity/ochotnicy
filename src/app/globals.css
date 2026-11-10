@@ -50,6 +50,7 @@
   --color-ow-border: var(--ow-border);
   --font-sans: var(--font-montserrat);
   --font-script: var(--font-caveat);
+  --font-serif: var(--font-baskerville);
 }
 
 html {
@@ -126,13 +127,23 @@ body {
   background-size: 180px 180px;
 }
 
-/* —— Manifest section (szkic 1 → sekcja pod hero) —— */
+/* —— Manifest section (London Gallery Weekend–inspired) —— */
 .manifest {
-  font-family: Georgia, "Times New Roman", Times, serif;
+  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
 }
 
 .manifest__grid {
   grid-template-columns: 1fr;
+}
+
+.manifest__title {
+  text-wrap: balance;
+}
+
+@media (max-width: 480px) {
+  .manifest__title {
+    letter-spacing: 0.01em;
+  }
 }
 
 /* —— Archive photos behind section copy (static, ~22% opacity) —— */
