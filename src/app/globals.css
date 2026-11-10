@@ -223,7 +223,8 @@ body {
 }
 
 .manifest__bg-img {
-  opacity: 0.23;
+  /* zdjęcie już przygaszone w pliku — nie ubijamy go drugi raz */
+  opacity: 0.55;
   transform: scale(1);
   will-change: transform, opacity;
 }
@@ -295,7 +296,7 @@ body {
     transform: scale(1.14);
   }
   to {
-    opacity: 0.23;
+    opacity: 0.55;
     transform: scale(1);
   }
 }
@@ -427,7 +428,7 @@ body {
   }
 
   .manifest__bg-img {
-    opacity: 0.23;
+    opacity: 0.55;
   }
 
   .site-menu {
