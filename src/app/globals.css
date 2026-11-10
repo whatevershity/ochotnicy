@@ -460,7 +460,8 @@ body {
   isolation: isolate;
   overflow: clip;
   scroll-margin-top: 2rem;
-  background: #ffffff;
+  /* ten sam papier co hero — bez szwu koloru */
+  background: #fafaf7;
 }
 
 /* Dół zdjęcia z hero u góry sekcji; znika niesymetrycznie ~ w ⅓ */
