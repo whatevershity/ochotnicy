@@ -16,9 +16,9 @@ export function ManifestSection() {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center opacity-[0.34] brightness-[1.22] contrast-[0.95] saturate-[0.4]"
+          className="object-cover object-center opacity-[0.23] brightness-[1.2] contrast-[0.95] saturate-[0.4]"
         />
-        <div className="absolute inset-0 bg-[#fafaf7]/70" />
+        <div className="absolute inset-0 bg-[#fafaf7]/72" />
       </div>
 
       <div className="manifest__grid relative z-10 w-full px-[clamp(1.25rem,5vw,3.5rem)]">
