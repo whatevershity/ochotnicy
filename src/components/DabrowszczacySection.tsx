@@ -16,9 +16,12 @@ export function DabrowszczacySection() {
       className="dabrow"
     >
       <div className="dabrow__inner">
-        <h2 id="dabrowszczacy-heading" className="dabrow__lead">
-          {LEAD}
-        </h2>
+        <div className="dabrow__lead-block">
+          <p className="dabrow__label">o nas</p>
+          <h2 id="dabrowszczacy-heading" className="dabrow__lead">
+            {LEAD}
+          </h2>
+        </div>
 
         <p className="dabrow__aside">{LOREM}</p>
       </div>

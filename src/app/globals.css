@@ -447,11 +447,31 @@ body {
     clamp(4rem, 9svh, 6.5rem);
 }
 
-.dabrow__lead {
+.dabrow__lead-block {
+  position: relative;
   grid-column: 1;
   grid-row: 1;
+  max-width: 44rem; /* trochę dłuższy kontener niż 36rem */
+}
+
+.dabrow__label {
+  position: absolute;
+  left: 0;
+  top: 0.42em;
   margin: 0;
-  max-width: 36rem;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-size: clamp(0.65rem, 1vw, 0.75rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+  color: rgba(244, 241, 234, 0.45);
+  line-height: 1;
+}
+
+.dabrow__lead {
+  margin: 0;
+  /* akapit ≈ tab; robi też miejsce na „o nas” w pierwszej linii */
+  text-indent: 4ch;
   font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   /* dość duży, ale wyraźnie poniżej tytułu hero (max ~5.25rem) */
   font-size: clamp(1.45rem, 2.8vw, 2.35rem);
@@ -482,7 +502,7 @@ body {
     grid-template-rows: auto;
   }
 
-  .dabrow__lead,
+  .dabrow__lead-block,
   .dabrow__aside {
     grid-column: 1;
     grid-row: auto;
