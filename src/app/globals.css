@@ -537,14 +537,14 @@ body {
     clamp(4.5rem, 10svh, 7.5rem);
 }
 
-/* kontener 1 (txt1): bardziej w prawo / do środka, odrobinę szerszy */
+/* kontener 1 (txt1): cały blok −4 litery w lewo, szerokość −4 litery, mniejszy tekst */
 .dabrow__lead-block {
-  --lead-size: clamp(1.35rem, 2.5vw, 2.1rem);
+  --lead-size: clamp(1.2rem, 2.15vw, 1.85rem);
   position: relative;
   grid-column: 3 / span 7;
   width: 100%;
-  max-width: 46rem;
-  margin-left: 0;
+  max-width: calc(46rem - 4ch);
+  margin-left: -4ch;
   justify-self: start;
 }
 
@@ -575,15 +575,15 @@ body {
   text-wrap: pretty;
 }
 
-/* kontener 2 (txt2): nadal wąski, ale bardziej w lewo / do środka */
+/* kontener 2 (txt2): pomiędzy poprzednią a obecną pozycją; litery trochę mniejsze */
 .dabrow__aside {
-  grid-column: 5 / span 5;
+  grid-column: 6 / span 5;
   width: 100%;
-  max-width: 28rem;
+  max-width: 30rem;
   margin: 0;
   justify-self: start;
   font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
-  font-size: clamp(0.95rem, 1.4vw, 1.08rem);
+  font-size: clamp(0.88rem, 1.25vw, 0.98rem);
   line-height: 1.7;
   color: var(--ow-text);
 }
