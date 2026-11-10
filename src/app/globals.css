@@ -133,6 +133,121 @@ body {
   font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
 }
 
+.manifest__bg-img {
+  opacity: 0.23;
+  transform: scale(1);
+  will-change: transform, opacity;
+}
+
+.manifest__bg-wash {
+  opacity: 1;
+}
+
+/* Domyślnie widoczne (bez JS / reduced motion) */
+.manifest__reveal {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stan startowy animacji */
+.manifest--anim:not(.is-ready) .manifest__bg-img {
+  opacity: 0;
+  transform: scale(1.14);
+}
+
+.manifest--anim:not(.is-ready) .manifest__bg-wash {
+  opacity: 0.35;
+}
+
+.manifest--anim:not(.is-ready) .manifest__reveal {
+  clip-path: inset(0 0 100% 0);
+  opacity: 0;
+  transform: translateY(0.55rem);
+}
+
+/* Zoom tła jak W1 */
+.manifest--anim.is-ready .manifest__bg-img {
+  animation: manifest-bg-zoom 2.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.manifest--anim.is-ready .manifest__bg-wash {
+  animation: manifest-wash-in 2.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Mask reveal napisów — stagger po zoomie */
+.manifest--anim.is-ready .manifest__reveal {
+  animation: manifest-mask 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.manifest--anim.is-ready .manifest__reveal--eyebrow {
+  animation-delay: 1.35s;
+}
+
+.manifest--anim.is-ready .manifest__reveal--title-a {
+  animation-delay: 1.6s;
+}
+
+.manifest--anim.is-ready .manifest__reveal--title-b {
+  animation-delay: 1.82s;
+}
+
+.manifest--anim.is-ready .manifest__reveal--rule {
+  animation-delay: 2.05s;
+}
+
+.manifest--anim.is-ready .manifest__reveal--lead {
+  animation-delay: 2.25s;
+}
+
+@keyframes manifest-bg-zoom {
+  from {
+    opacity: 0;
+    transform: scale(1.14);
+  }
+  to {
+    opacity: 0.23;
+    transform: scale(1);
+  }
+}
+
+@keyframes manifest-wash-in {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes manifest-mask {
+  from {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0;
+    transform: translateY(0.55rem);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .manifest__bg-img,
+  .manifest__bg-wash,
+  .manifest__reveal {
+    animation: none !important;
+    opacity: revert-layer;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  .manifest__bg-img {
+    opacity: 0.23;
+  }
+}
+
 .manifest__grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

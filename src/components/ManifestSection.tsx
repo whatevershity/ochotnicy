@@ -1,13 +1,37 @@
+"use client";
+
 import Image from "next/image";
+import { useEffect, useState } from "react";
 
 /**
- * Sekcja centralna — pełny viewport, kompozycja na środku (lekko podniesiona).
+ * Sekcja centralna — pełny viewport, kompozycja na środku.
+ * Wejście: zoom tła (jak W1) + mask reveal napisów.
  */
 export function ManifestSection() {
+  const [animating, setAnimating] = useState(false);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      setReady(true);
+      return;
+    }
+    setAnimating(true);
+    const t = window.setTimeout(() => setReady(true), 40);
+    return () => window.clearTimeout(t);
+  }, []);
+
   return (
     <section
       aria-labelledby="manifest-heading"
-      className="manifest relative isolate grid h-[100svh] w-screen max-w-[100vw] place-items-center overflow-x-clip bg-[#fafaf7]"
+      className={[
+        "manifest relative isolate grid h-[100svh] w-screen max-w-[100vw] place-items-center overflow-x-clip bg-[#fafaf7]",
+        animating ? "manifest--anim" : "",
+        ready ? "is-ready" : "",
+      ]
+        .filter(Boolean)
+        .join(" ")}
     >
       <div className="manifest__bg absolute inset-0" aria-hidden>
         <Image
@@ -16,13 +40,13 @@ export function ManifestSection() {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center opacity-[0.23] brightness-[1.2] contrast-[0.95] saturate-[0.4]"
+          className="manifest__bg-img object-cover object-center brightness-[1.2] contrast-[0.95] saturate-[0.4]"
         />
-        <div className="absolute inset-0 bg-[#fafaf7]/72" />
+        <div className="manifest__bg-wash absolute inset-0 bg-[#fafaf7]/72" />
       </div>
 
       <div className="manifest__grid relative z-10 w-full px-[clamp(1.25rem,5vw,3.5rem)]">
-        <div className="manifest__eyebrow">
+        <div className="manifest__eyebrow manifest__reveal manifest__reveal--eyebrow">
           <Image
             src="/brand/logo-mark.png"
             alt=""
@@ -37,13 +61,20 @@ export function ManifestSection() {
         </div>
 
         <h1 id="manifest-heading" className="manifest__title">
-          <span className="block">Stowarzyszenie</span>
-          <span className="manifest__title-line block">Ochotnicy Wolności</span>
+          <span className="manifest__reveal manifest__reveal--title-a block">
+            Stowarzyszenie
+          </span>
+          <span className="manifest__title-line manifest__reveal manifest__reveal--title-b block">
+            Ochotnicy Wolności
+          </span>
         </h1>
 
-        <hr className="manifest__rule" aria-hidden />
+        <hr
+          className="manifest__rule manifest__reveal manifest__reveal--rule"
+          aria-hidden
+        />
 
-        <p className="manifest__lead">
+        <p className="manifest__lead manifest__reveal manifest__reveal--lead">
           Naszym celem jest{" "}
           <span className="manifest__lead-red">
             przywracanie pamięci o ludziach, organizacjach i ruchach
