@@ -542,6 +542,8 @@ body {
   position: relative;
   grid-column: 1 / span 8;
   max-width: 44rem;
+  /* cały blok o 1 tab w prawo — nie większy text-indent */
+  margin-left: 4ch;
 }
 
 .dabrow__label {
@@ -561,7 +563,7 @@ body {
 
 .dabrow__lead {
   margin: 0;
-  text-indent: 8ch; /* +1 tab w prawo */
+  text-indent: 4ch; /* akapit jak było — przesunięcie jest na bloku */
   font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   font-size: var(--lead-size);
   font-weight: 500;
