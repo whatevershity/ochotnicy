@@ -436,70 +436,148 @@ body {
   user-select: none;
 }
 
-/* —— Stopka / kontakt —— */
+/* —— Stopka: granat + grid kolumn (zgrabnie, do lewej) —— */
 .site-footer {
   position: relative;
   z-index: 1;
   scroll-margin-top: 3rem;
-  background: #f0eee8;
-  border-top: 1px solid rgba(17, 17, 17, 0.12);
+  background: #0a2941;
+  color: rgba(250, 250, 247, 0.88);
 }
 
 .site-footer__inner {
   width: 100%;
-  max-width: 52rem;
+  max-width: 72rem;
   margin-inline: auto;
   padding:
-    clamp(3rem, 8svh, 4.5rem)
+    clamp(3.25rem, 8svh, 5rem)
     clamp(1.75rem, 5vw, 4rem)
-    clamp(3.5rem, 9svh, 5.5rem);
+    clamp(3.5rem, 9svh, 5.25rem);
 }
 
-.site-footer__title {
-  margin: 0 0 1.5rem;
-  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(1.55rem, 3vw, 2.1rem);
-  font-weight: 500;
-  color: #181818;
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .site-footer__grid {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: clamp(1.75rem, 4vw, 3rem);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: clamp(1.25rem, 3vw, 2.5rem);
+  row-gap: clamp(2rem, 4vw, 2.75rem);
+  align-items: start;
 }
 
-.site-footer__block {
-  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
-  font-size: clamp(0.82rem, 1.15vw, 0.92rem);
-  line-height: 1.65;
-  color: var(--ow-text);
+.site-footer__col {
+  min-width: 0;
+  text-align: left;
 }
 
-.site-footer__block p {
-  margin: 0 0 1em;
-}
-
-.site-footer__block a {
-  color: var(--ow-accent-dark);
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
-}
-
-.site-footer__label {
-  font-family: var(--font-montserrat), "Montserrat", sans-serif !important;
-  font-size: 0.72rem !important;
+.site-footer__col-name {
+  margin: 0;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #181818 !important;
+  color: #fafaf7;
 }
 
-.site-footer__note {
-  color: rgba(1, 22, 39, 0.62);
+.site-footer__rule {
+  display: block;
+  width: 100%;
+  height: 0;
+  margin: 0.55rem 0 0.85rem;
+  border: 0;
+  border-top: 1px solid rgba(250, 250, 247, 0.28);
 }
 
-@media (max-width: 700px) {
+.site-footer__links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-footer__links li {
+  margin: 0 0 0.45rem;
+}
+
+.site-footer__links a {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+  color: rgba(250, 250, 247, 0.78);
+  text-decoration: none;
+}
+
+.site-footer__links a:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.site-footer__links--compact a {
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+
+.site-footer__links--quiet a {
+  font-size: 0.68rem;
+  color: rgba(250, 250, 247, 0.55);
+}
+
+.site-footer__col--quiet .site-footer__col-name {
+  color: rgba(250, 250, 247, 0.7);
+}
+
+.site-footer__col--quiet .site-footer__rule {
+  border-top-color: rgba(250, 250, 247, 0.16);
+}
+
+.site-footer__muted {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-size: 0.7rem;
+  line-height: 1.45;
+  color: rgba(250, 250, 247, 0.55);
+}
+
+.site-footer__account {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-size: 0.7rem;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  color: rgba(250, 250, 247, 0.82);
+  word-break: break-word;
+}
+
+.site-footer__tiny {
+  margin: 0;
+  font-size: 0.62rem;
+}
+
+@media (max-width: 980px) {
+  .site-footer__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .site-footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
   .site-footer__grid {
     grid-template-columns: 1fr;
   }
