@@ -223,8 +223,8 @@ body {
 }
 
 .manifest__bg-img {
-  /* plik już ma winietę — jak poprzednie tło: prawie pełna widoczność */
-  opacity: 0.92;
+  /* jak na wzorze: blade, prawie papierowe */
+  opacity: 0.4;
   transform: scale(1);
   will-change: transform, opacity;
 }
@@ -296,7 +296,7 @@ body {
     transform: scale(1.14);
   }
   to {
-    opacity: 0.92;
+    opacity: 0.4;
     transform: scale(1);
   }
 }
@@ -428,7 +428,7 @@ body {
   }
 
   .manifest__bg-img {
-    opacity: 0.92;
+    opacity: 0.4;
   }
 
   .site-menu {
