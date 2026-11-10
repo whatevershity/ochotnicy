@@ -249,6 +249,7 @@ body {
   background: var(--ow-accent);
   color: #fff;
   transform: translateY(0);
+  overflow: visible;
 }
 
 .site-menu__left,
@@ -256,20 +257,27 @@ body {
   display: flex;
   align-items: center;
   gap: clamp(1.25rem, 3vw, 2.25rem);
+  overflow: visible;
 }
 
-/* Link 0: gwiazda → home; bez zmiany paddingu menu */
+/* Link 0: duża gwiazda, ale nie rozpycha wysokości paska */
 .site-menu__home {
-  display: inline-flex;
-  align-items: center;
+  position: relative;
+  display: inline-block;
   flex-shrink: 0;
-  line-height: 0;
+  width: 1.9rem;
+  height: 0.82rem; /* ≈ wysokość napisów linków */
   text-decoration: none;
+  overflow: visible;
 }
 
 .site-menu__home-icon {
-  width: 1.9rem; /* 2× */
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1.9rem;
   height: 1.9rem;
+  transform: translate(-50%, -50%);
   display: block;
 }
 
