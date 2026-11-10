@@ -1,5 +1,3 @@
-import { FadingArchive } from "@/components/FadingArchive";
-
 const BODY = [
   "W lipcu 1936 roku w Hiszpanii wybuchła wojna domowa. Przeciw Republice stanął bunt generała Franco — starcie faszyzmu z siłami broniącymi demokracji i reform społecznych.",
   "Na pomoc ruszyli ochotnicy z całego świata. Wśród kilku tysięcy Polaków w Brygadach Międzynarodowych największą jednostką była brygada imienia Jarosława Dąbrowskiego. Od jego nazwiska nazwano ich Dąbrowszczakami.",
@@ -12,11 +10,9 @@ export function DabrowszczacySection() {
     <section
       id="dabrowszczacy"
       aria-labelledby="dabrowszczacy-heading"
-      className="relative isolate overflow-x-visible bg-[var(--ow-surface)] scroll-mt-8"
+      className="relative bg-[var(--ow-surface)] scroll-mt-8"
     >
-      <FadingArchive />
-
-      <div className="relative z-10 w-full px-[clamp(2rem,7vw,6rem)] py-[clamp(5rem,11svh,8.5rem)]">
+      <div className="w-full px-[clamp(2rem,7vw,6rem)] py-[clamp(5rem,11svh,8.5rem)]">
         <div className="mx-auto w-full max-w-4xl">
           <div className="max-w-[34rem] lg:max-w-[36rem]">
             <h2
