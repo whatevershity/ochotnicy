@@ -77,10 +77,7 @@ export function formatAktualnoscDate(iso: string): string {
   return formatDatePl(iso);
 }
 
-/** 0: foto L + tytuł P, 1: tytuł L + foto P, 2: foto na środku */
+/** Pozioma siatka: naprzemiennie foto L / foto P */
 export function layoutForIndex(index: number): AktualnoscLayout {
-  const cycle = index % 3;
-  if (cycle === 0) return "image-left";
-  if (cycle === 1) return "image-right";
-  return "image-center";
+  return index % 2 === 0 ? "image-left" : "image-right";
 }

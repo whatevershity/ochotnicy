@@ -12,8 +12,9 @@ export const metadata = {
 };
 
 /**
- * Lista chronologiczna. Krótkie „artykuły” (listOnly) — więcej miejsca,
- * odcień różu, bez osobnej podstrony; treść w samym wierszu.
+ * Lista chronologiczna w poziomym układzie siatki:
+ * tytuł / zdjęcie z przestrzenią wokół / data.
+ * Krótkie „artykuły” (listOnly) — treść w wierszu, bez osobnej podstrony.
  */
 export default function AktualnosciPage() {
   const posts = getAllAktualnosci();
@@ -47,27 +48,21 @@ export default function AktualnosciPage() {
 
               const media = (
                 <div className="news-list__media">
-                  <Image
-                    src={post.image}
-                    alt=""
-                    width={640}
-                    height={400}
-                    className="news-list__img"
-                    sizes="80px"
-                  />
+                  <div className="news-list__frame">
+                    <Image
+                      src={post.image}
+                      alt=""
+                      width={720}
+                      height={480}
+                      className="news-list__img"
+                      sizes="(max-width: 768px) 70vw, 280px"
+                    />
+                  </div>
                 </div>
               );
 
               const copy = (
                 <div className="news-list__copy">
-                  <div className="news-list__meta">
-                    <time className="news__date" dateTime={post.date}>
-                      {formatAktualnoscDate(post.date)}
-                    </time>
-                    {isArtykul ? (
-                      <span className="news-list__badge">Artykuł</span>
-                    ) : null}
-                  </div>
                   <h2 className="news-list__title">{post.title}</h2>
                   {post.listOnly ? (
                     <div className="news-list__inline-body">
@@ -76,15 +71,19 @@ export default function AktualnosciPage() {
                       ))}
                     </div>
                   ) : null}
+                  <div className="news-list__meta">
+                    <time className="news__date" dateTime={post.date}>
+                      {formatAktualnoscDate(post.date)}
+                    </time>
+                    {isArtykul ? (
+                      <span className="news-list__badge">Artykuł</span>
+                    ) : null}
+                  </div>
                 </div>
               );
 
               return (
-                <li
-                  key={post.slug}
-                  id={post.slug}
-                  className={rowClass}
-                >
+                <li key={post.slug} id={post.slug} className={rowClass}>
                   {post.listOnly ? (
                     <div className="news-list__link news-list__link--static">
                       {media}
