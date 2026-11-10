@@ -439,7 +439,7 @@ body {
   margin-inline: auto;
   padding:
     clamp(4.5rem, 10svh, 7.5rem)
-    clamp(1.25rem, 5vw, 3.5rem)
+    clamp(1.875rem, 5vw, 3.5rem)
     clamp(4rem, 9svh, 6.5rem);
 }
 
