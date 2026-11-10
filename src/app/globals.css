@@ -258,6 +258,26 @@ body {
   gap: clamp(1.25rem, 3vw, 2.25rem);
 }
 
+/* Link 0: gwiazda → home; bez zmiany paddingu menu */
+.site-menu__home {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  line-height: 0;
+  text-decoration: none;
+}
+
+.site-menu__home-icon {
+  width: 0.95rem;
+  height: 0.95rem;
+  display: block;
+}
+
+.site-menu__home:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
 .site-menu__link {
   font-family: var(--font-montserrat), "Montserrat", sans-serif;
   font-size: clamp(0.72rem, 1.1vw, 0.82rem);

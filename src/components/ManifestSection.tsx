@@ -35,6 +35,19 @@ export function ManifestSection() {
     >
       <nav className="site-menu" aria-label="Menu główne">
         <div className="site-menu__left">
+          <a
+            className="site-menu__home"
+            href="/"
+            aria-label="Strona główna"
+          >
+            <Image
+              src="/brand/menu-star.png"
+              alt=""
+              width={20}
+              height={20}
+              className="site-menu__home-icon"
+            />
+          </a>
           <a className="site-menu__link" href="#link1">
             Link1
           </a>
