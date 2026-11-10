@@ -40,9 +40,9 @@ export function ManifestSection() {
           fill
           priority
           sizes="100vw"
-          className="manifest__bg-img object-cover object-center brightness-[1.05] contrast-[1] saturate-[0.55]"
+          className="manifest__bg-img object-cover object-center brightness-[1.12] contrast-[1] saturate-[0.65]"
         />
-        <div className="manifest__bg-wash absolute inset-0 bg-[#fafaf7]/45" />
+        <div className="manifest__bg-wash absolute inset-0 bg-[#fafaf7]/28" />
       </div>
 
       <section
