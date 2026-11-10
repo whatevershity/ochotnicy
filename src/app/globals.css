@@ -537,14 +537,15 @@ body {
     clamp(4.5rem, 10svh, 7.5rem);
 }
 
-/* kontener 1 (txt1): wcięty z lewej, ~pół szerokości, kończy się przed środkiem-prawem */
+/* kontener 1 (txt1): bardziej w prawo / do środka, odrobinę szerszy */
 .dabrow__lead-block {
   --lead-size: clamp(1.35rem, 2.5vw, 2.1rem);
   position: relative;
-  grid-column: 2 / span 6;
+  grid-column: 3 / span 7;
   width: 100%;
-  max-width: 42rem;
+  max-width: 46rem;
   margin-left: 0;
+  justify-self: start;
 }
 
 .dabrow__label {
@@ -574,9 +575,9 @@ body {
   text-wrap: pretty;
 }
 
-/* kontener 2 (txt2): schodek w prawo, węższy, start pod środkiem txt1 */
+/* kontener 2 (txt2): nadal wąski, ale bardziej w lewo / do środka */
 .dabrow__aside {
-  grid-column: 7 / span 5;
+  grid-column: 5 / span 5;
   width: 100%;
   max-width: 28rem;
   margin: 0;
