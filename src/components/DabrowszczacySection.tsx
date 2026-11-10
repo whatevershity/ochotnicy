@@ -40,7 +40,7 @@ export function DabrowszczacySection() {
           src="/brand/mural-no-pasaran.jpg"
           alt="Mural ¡No Pasarán — Za wolność waszą i naszą, Dąbrowszczacy"
           width={1024}
-          height={521}
+          height={430}
           className="dabrow__mural-img"
           sizes="100vw"
           priority={false}
