@@ -510,6 +510,16 @@ body {
   margin: 0 0 0.45rem;
 }
 
+.site-footer a,
+.site-footer a:link,
+.site-footer a:visited,
+.site-footer a:hover,
+.site-footer a:active,
+.site-footer a:focus {
+  color: #ffffff;
+  text-decoration-color: #ffffff;
+}
+
 .site-footer__links a {
   font-family: var(--font-montserrat), "Montserrat", sans-serif;
   font-size: 0.72rem;
@@ -525,6 +535,7 @@ body {
   text-decoration: underline;
   text-underline-offset: 0.22em;
   text-decoration-thickness: 1px;
+  text-decoration-color: #ffffff;
 }
 
 .site-footer__links--compact a {
@@ -543,6 +554,7 @@ body {
 
 .site-footer__links--quiet a:hover {
   opacity: 1;
+  color: #ffffff;
 }
 
 .site-footer__col--quiet .site-footer__col-name {
@@ -1177,6 +1189,7 @@ body {
 
 .news-list__row {
   border-bottom: 1px solid rgba(17, 17, 17, 0.28);
+  scroll-margin-top: 4rem;
 }
 
 .news-list__link {
