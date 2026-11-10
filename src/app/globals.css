@@ -448,6 +448,7 @@ body {
 }
 
 .dabrow__lead-block {
+  --lead-size: clamp(1.45rem, 2.8vw, 2.35rem);
   position: relative;
   grid-column: 1;
   grid-row: 1;
@@ -457,8 +458,10 @@ body {
 .dabrow__label {
   position: absolute;
   left: 0;
-  top: 0.42em;
+  /* środek wysokości liter pierwszej linii leadu */
+  top: calc(var(--lead-size) * 0.55);
   margin: 0;
+  transform: translateY(-50%);
   font-family: var(--font-montserrat), "Montserrat", sans-serif;
   font-size: clamp(0.65rem, 1vw, 0.75rem);
   font-weight: 500;
@@ -474,7 +477,7 @@ body {
   text-indent: 4ch;
   font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   /* dość duży, ale wyraźnie poniżej tytułu hero (max ~5.25rem) */
-  font-size: clamp(1.45rem, 2.8vw, 2.35rem);
+  font-size: var(--lead-size);
   font-weight: 500;
   line-height: 1.3;
   letter-spacing: 0.01em;
