@@ -8,13 +8,18 @@ import {
 
 type Props = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return getPagedAktualnosci().map((p) => ({ slug: p.slug }));
+export const instant = false;
+
+export async function generateStaticParams() {
+  const posts = await getPagedAktualnosci();
+  return posts
+    .filter((p) => !p.fromDb)
+    .map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
-  const post = getAktualnosc(slug);
+  const post = await getAktualnosc(slug);
   if (!post) return { title: "Aktualność" };
   return {
     title: `${post.title} — Ochotnicy Wolności`,
@@ -24,7 +29,7 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function AktualnoscPage({ params }: Props) {
   const { slug } = await params;
-  const post = getAktualnosc(slug);
+  const post = await getAktualnosc(slug);
   if (!post) notFound();
 
   return (

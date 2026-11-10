@@ -11,13 +11,11 @@ export const metadata = {
   description: "Najnowsze działania, upamiętnienia i wydarzenia stowarzyszenia.",
 };
 
-/**
- * Lista chronologiczna w poziomym układzie siatki:
- * tytuł / zdjęcie z przestrzenią wokół / data.
- * Krótkie „artykuły” (listOnly) — treść w wierszu, bez osobnej podstrony.
- */
-export default function AktualnosciPage() {
-  const posts = getAllAktualnosci();
+/** Lista łączy Markdown + bazę — nie da się jej zprerenderować na sztywno. */
+export const instant = false;
+
+export default async function AktualnosciPage() {
+  const posts = await getAllAktualnosci();
 
   return (
     <main className="news-page">
@@ -56,6 +54,10 @@ export default function AktualnosciPage() {
                       height={480}
                       className="news-list__img"
                       sizes="(max-width: 768px) 100px, 120px"
+                      unoptimized={
+                        post.image.startsWith("/api/") ||
+                        post.image.startsWith("http")
+                      }
                     />
                   </div>
                 </div>

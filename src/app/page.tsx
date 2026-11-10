@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { DabrowszczacySection } from "@/components/DabrowszczacySection";
 import { ManifestSection } from "@/components/ManifestSection";
 import { NewsSection } from "@/components/NewsSection";
@@ -11,7 +12,17 @@ export default function Home() {
       <ManifestSection />
       <DabrowszczacySection />
       <SectionThree />
-      <NewsSection />
+      <Suspense
+        fallback={
+          <section className="news" aria-busy="true">
+            <div className="news__inner">
+              <p className="news__empty">Ładowanie aktualności…</p>
+            </div>
+          </section>
+        }
+      >
+        <NewsSection />
+      </Suspense>
       <SiteFooter />
     </main>
   );

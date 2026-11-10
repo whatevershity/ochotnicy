@@ -10,6 +10,7 @@ const NAV = [
   { href: "/kampania", label: "Kampania Łapy precz…" },
   { href: "/#kontakt", label: "Kontakt" },
   { href: "/aktualnosci", label: "Wszystkie aktualności" },
+  { href: "/admin", label: "Dodaj wpis" },
 ] as const;
 
 const MEDIA = [

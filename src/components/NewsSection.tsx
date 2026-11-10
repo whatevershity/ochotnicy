@@ -10,8 +10,8 @@ const HOME_COUNT = 8;
  * Sekcja 4 — aktualności: 8 kart (4 w rzędzie), „Zobacz wszystkie”.
  * Krótkie artykuły listOnly nie idą tu (tylko pełna lista).
  */
-export function NewsSection() {
-  const posts = getPagedAktualnosci().slice(0, HOME_COUNT);
+export async function NewsSection() {
+  const posts = (await getPagedAktualnosci()).slice(0, HOME_COUNT);
 
   return (
     <section
@@ -29,8 +29,8 @@ export function NewsSection() {
 
         {posts.length === 0 ? (
           <p className="news__empty">
-            Brak wpisów. Dodaj plik Markdown w{" "}
-            <code>content/aktualnosci/</code>.
+            Brak wpisów. Dodaj aktualność w panelu{" "}
+            <Link href="/admin">/admin</Link>.
           </p>
         ) : (
           <ul className="news__grid">

@@ -1526,3 +1526,139 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* —— Panel /admin —— */
+.admin-page {
+  min-height: 100svh;
+  background: #f3f3f1;
+}
+
+.admin-page__inner {
+  width: 100%;
+  max-width: 36rem;
+  margin-inline: auto;
+  padding:
+    clamp(2.5rem, 7svh, 4rem)
+    clamp(1.25rem, 4vw, 2rem)
+    clamp(3rem, 8svh, 5rem);
+}
+
+.admin-page__header {
+  margin-bottom: 1.75rem;
+}
+
+.admin-page__title {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-size: clamp(1.5rem, 3vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #111;
+}
+
+.admin-page__lead {
+  margin: 0;
+  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: rgba(17, 17, 17, 0.72);
+}
+
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.admin-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #111;
+}
+
+.admin-form__field input,
+.admin-form__field textarea {
+  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #111;
+  background: #fff;
+  border: 1px solid #111;
+  border-radius: 0;
+  padding: 0.65rem 0.75rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.admin-form__field textarea {
+  resize: vertical;
+  min-height: 6rem;
+  line-height: 1.5;
+}
+
+.admin-form__check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: #111;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+.admin-form__check input {
+  margin-top: 0.2rem;
+}
+
+.admin-form__submit {
+  margin-top: 0.35rem;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  background: #111;
+  border: 1px solid #111;
+  padding: 0.85rem 1.25rem;
+  cursor: pointer;
+}
+
+.admin-form__submit:hover:not(:disabled) {
+  background: #333;
+}
+
+.admin-form__submit:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.admin-form__msg {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.admin-form__msg--error {
+  color: #8a1f1f;
+}
+
+.admin-form__msg--ok {
+  color: #1a4d2e;
+}
+
+.admin-form__msg a {
+  color: inherit;
+}

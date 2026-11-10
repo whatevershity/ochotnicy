@@ -1,25 +1,40 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
+import { sql } from "@/lib/db";
 
 export type Aktualnosc = {
   slug: string;
   title: string;
   date: string; // ISO YYYY-MM-DD
   excerpt: string;
-  image: string; // ścieżka w /public
-  source?: string; // oryginalny URL ze starej strony (import)
+  image: string; // ścieżka w /public lub /api/media/...
+  source?: string;
   kind: "aktualnosc" | "artykul";
-  /** krótkie artykuły — tylko w liście, bez osobnej podstrony */
   listOnly: boolean;
   body: string;
+  /** wpis z formularza /admin (baza), nie z Markdowna */
+  fromDb?: boolean;
 };
 
-/** Układ wiersza na podstronie — cykl jak na szkicu */
 export type AktualnoscLayout = "image-left" | "image-right" | "image-center";
 
 const CONTENT_DIR = path.join(process.cwd(), "content", "aktualnosci");
-const DEFAULT_IMAGE = "/brand/mural-no-pasaran.jpg";
+export const DEFAULT_IMAGE = "/brand/mural-no-pasaran.jpg";
+
+type DbPost = {
+  id: string;
+  slug: string;
+  title: string;
+  date: string;
+  excerpt: string;
+  body: string;
+  kind: string;
+  list_only: boolean;
+  image_url: string | null;
+  image_bytes: Buffer | Uint8Array | null;
+  image_mime: string | null;
+};
 
 function formatDatePl(iso: string): string {
   const d = new Date(`${iso}T12:00:00`);
@@ -31,14 +46,26 @@ function formatDatePl(iso: string): string {
   }).format(d);
 }
 
-export function getAllAktualnosci(): Aktualnosc[] {
+export function slugifyTitle(title: string): string {
+  return title
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/ł/g, "l")
+    .replace(/Ł/g, "l")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 80);
+}
+
+function getFileAktualnosci(): Aktualnosc[] {
   if (!fs.existsSync(CONTENT_DIR)) return [];
 
   const files = fs
     .readdirSync(CONTENT_DIR)
     .filter((f) => f.endsWith(".md") && !f.startsWith("_"));
 
-  const posts = files.map((file) => {
+  return files.map((file) => {
     const slug = file.replace(/\.md$/, "");
     const raw = fs.readFileSync(path.join(CONTENT_DIR, file), "utf8");
     const { data, content } = matter(raw);
@@ -56,28 +83,74 @@ export function getAllAktualnosci(): Aktualnosc[] {
       kind,
       listOnly: Boolean(data.listOnly),
       body: content.trim(),
+      fromDb: false,
     } satisfies Aktualnosc;
   });
-
-  return posts.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 }
 
-/** Wpisy z własną podstroną (bez krótkich listOnly) */
-export function getPagedAktualnosci(): Aktualnosc[] {
-  return getAllAktualnosci().filter((p) => !p.listOnly);
+async function getDbAktualnosci(): Promise<Aktualnosc[]> {
+  try {
+    const rows = await sql<DbPost>(
+      `select id, slug, title, date, excerpt, body, kind, list_only,
+              image_url, image_bytes, image_mime
+       from posts`,
+    );
+    return rows.map((row) => {
+      let image = DEFAULT_IMAGE;
+      if (row.image_bytes) image = `/api/media/${row.id}`;
+      else if (row.image_url) image = row.image_url;
+      return {
+        slug: row.slug,
+        title: row.title,
+        date: row.date,
+        excerpt: row.excerpt,
+        image,
+        kind: row.kind === "artykul" ? "artykul" : "aktualnosc",
+        listOnly: Boolean(row.list_only),
+        body: row.body,
+        fromDb: true,
+      } satisfies Aktualnosc;
+    });
+  } catch {
+    return [];
+  }
 }
 
-export function getAktualnosc(slug: string): Aktualnosc | null {
-  const post = getAllAktualnosci().find((p) => p.slug === slug) ?? null;
+function sortByDateDesc(posts: Aktualnosc[]): Aktualnosc[] {
+  return posts.sort((a, b) =>
+    a.date < b.date ? 1 : a.date > b.date ? -1 : 0,
+  );
+}
+
+/** Markdown + wpisy z formularza; przy tym samym slug wygrywa baza. */
+export async function getAllAktualnosci(): Promise<Aktualnosc[]> {
+  const files = getFileAktualnosci();
+  const db = await getDbAktualnosci();
+  const bySlug = new Map<string, Aktualnosc>();
+  for (const post of files) bySlug.set(post.slug, post);
+  for (const post of db) bySlug.set(post.slug, post);
+  return sortByDateDesc([...bySlug.values()]);
+}
+
+export async function getPagedAktualnosci(): Promise<Aktualnosc[]> {
+  return (await getAllAktualnosci()).filter((p) => !p.listOnly);
+}
+
+export async function getAktualnosc(slug: string): Promise<Aktualnosc | null> {
+  const post = (await getAllAktualnosci()).find((p) => p.slug === slug) ?? null;
   if (post?.listOnly) return null;
   return post;
+}
+
+export async function slugExists(slug: string): Promise<boolean> {
+  const posts = await getAllAktualnosci();
+  return posts.some((p) => p.slug === slug);
 }
 
 export function formatAktualnoscDate(iso: string): string {
   return formatDatePl(iso);
 }
 
-/** Pozioma siatka: naprzemiennie foto L / foto P */
 export function layoutForIndex(index: number): AktualnoscLayout {
   return index % 2 === 0 ? "image-left" : "image-right";
 }
