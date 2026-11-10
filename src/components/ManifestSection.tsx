@@ -26,7 +26,7 @@ export function ManifestSection() {
     <section
       aria-labelledby="manifest-heading"
       className={[
-        "manifest relative isolate grid h-[100svh] w-screen max-w-[100vw] place-items-center overflow-x-clip bg-[#fafaf7]",
+        "manifest relative grid h-[100svh] w-full max-w-[100vw] place-items-center bg-[#fafaf7]",
         animating ? "manifest--anim" : "",
         ready ? "is-ready" : "",
       ]
@@ -62,7 +62,8 @@ export function ManifestSection() {
         </div>
       </nav>
 
-      <div className="manifest__bg absolute inset-0" aria-hidden>
+      {/* Powiększone tło: zahacza o sekcję 2; boków nie rozpychamy (ucięte na main) */}
+      <div className="manifest__bg" aria-hidden>
         <Image
           src="/brand/manifest-bg-march.jpg"
           alt=""

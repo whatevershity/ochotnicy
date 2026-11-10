@@ -131,6 +131,20 @@ body {
 /* —— Manifest section (London Gallery Weekend–inspired) —— */
 .manifest {
   font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  overflow: visible;
+  z-index: 0;
+}
+
+/* Jedno tło: większe, zahacza o sekcję 2; L/R ucięte przez main */
+.manifest__bg {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 0;
+  width: 112%;
+  height: calc(100svh + 34vh);
+  transform: translateX(-50%);
+  pointer-events: none;
 }
 
 .manifest__bg-img {
@@ -453,46 +467,14 @@ body {
   }
 }
 
-/* —— Sekcja 2 „o nas”: kontynuacja hero + układ BB —— */
+/* —— Sekcja 2 „o nas”: układ BB; tło dochodzi z powiększonego hero —— */
 .dabrow {
   --dabrow-side: clamp(3.75rem, 10vw, 7rem);
   position: relative;
-  isolation: isolate;
-  overflow: clip;
+  z-index: 1;
   scroll-margin-top: 2rem;
-  /* ten sam papier co hero — bez szwu koloru */
-  background: #fafaf7;
-}
-
-/* Dół zdjęcia z hero u góry sekcji; znika niesymetrycznie ~ w ⅓ */
-.dabrow__bleed {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.dabrow__bleed-img {
-  object-fit: cover;
-  object-position: center 92%;
-  opacity: 0.2;
-  filter: brightness(1.18) contrast(0.95) saturate(0.4);
-  -webkit-mask-image: linear-gradient(
-    168deg,
-    #000 0%,
-    rgba(0, 0, 0, 0.75) 12%,
-    rgba(0, 0, 0, 0.35) 24%,
-    rgba(0, 0, 0, 0.12) 32%,
-    transparent 40%
-  );
-  mask-image: linear-gradient(
-    168deg,
-    #000 0%,
-    rgba(0, 0, 0, 0.75) 12%,
-    rgba(0, 0, 0, 0.35) 24%,
-    rgba(0, 0, 0, 0.12) 32%,
-    transparent 40%
-  );
+  /* przezroczyste — widać to samo tło co w hero, bez linii-szwu */
+  background: transparent;
 }
 
 .dabrow__inner {
