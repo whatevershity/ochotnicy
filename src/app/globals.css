@@ -176,19 +176,14 @@ body {
 }
 
 .manifest__title {
-  --manifest-title-gap: 55px; /* jedyny regulator: STOWARZYSZENIE ↔ OCHOTNICY */
   margin: 0;
   justify-self: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  row-gap: var(--manifest-title-gap);
   width: 100%;
   max-width: 100%;
   font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   font-size: clamp(2.35rem, 8vw, 5.25rem);
   font-weight: 300;
-  line-height: 0.86; /* blisko wysokości litery, żeby gap ≈ to, co widać */
+  line-height: 1.08;
   letter-spacing: 0.02em;
   text-transform: uppercase;
   text-align: center;
@@ -196,7 +191,8 @@ body {
 }
 
 .manifest__title-line {
-  margin: 0;
+  /* było ~70px → 55px: tylko −15px, bez przebudowy układu */
+  margin-top: calc(0.1em - 15px);
   white-space: nowrap;
 }
 
