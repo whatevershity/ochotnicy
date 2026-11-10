@@ -72,8 +72,8 @@ export function ManifestSection() {
             <a className="site-menu__link" href="#link1">
               Link1
             </a>
-            <a className="site-menu__link" href="#link2">
-              Link2
+            <a className="site-menu__link" href="/kampania">
+              Kampania Łapy precz…
             </a>
           </div>
           <div className="site-menu__right">
