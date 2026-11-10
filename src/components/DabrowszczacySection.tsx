@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const LEAD =
   "W centrum naszego zainteresowania znajdują się Dąbrowszczacy – antyfaszystki i antyfaszyści z Polski, którzy jako ochotniczki i ochotnicy wzięli udział w hiszpańskiej wojnie domowej (1936-1939) walcząc z faszyzmem w obronie Republiki Hiszpańskiej.";
 
@@ -9,6 +11,7 @@ const ASIDE = [
 
 /**
  * Sekcja „o nas” — układ BB; tło zdjęcia dochodzi z powiększonego hero bg.
+ * Na końcu: mural full-bleed, od krawędzi do krawędzi.
  */
 export function DabrowszczacySection() {
   return (
@@ -31,6 +34,18 @@ export function DabrowszczacySection() {
           ))}
         </div>
       </div>
+
+      <figure className="dabrow__mural">
+        <Image
+          src="/brand/mural-no-pasaran.jpg"
+          alt="Mural ¡No Pasarán — Za wolność waszą i naszą, Dąbrowszczacy"
+          width={1024}
+          height={521}
+          className="dabrow__mural-img"
+          sizes="100vw"
+          priority={false}
+        />
+      </figure>
     </section>
   );
 }
