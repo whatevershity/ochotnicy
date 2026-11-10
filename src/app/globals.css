@@ -445,42 +445,74 @@ body {
   }
 }
 
-/* —— Druga sekcja: Dąbrowszczacy (kolumny; hero nietknięty) —— */
+/* —— Sekcja 2 „o nas”: kontynuacja hero + układ BB —— */
 .dabrow {
-  --dabrow-side: clamp(3.75rem, 10vw, 7rem); /* 2× poprzedniego */
+  --dabrow-side: clamp(3.75rem, 10vw, 7rem);
   position: relative;
   isolation: isolate;
   overflow: clip;
   scroll-margin-top: 2rem;
-  /* trochę jaśniejszy granat → lepszy kontrast z jasnym tekstem */
-  background: #123a56;
+  background: #ffffff;
+}
+
+/* Dół zdjęcia z hero u góry sekcji; znika niesymetrycznie ~ w ⅓ */
+.dabrow__bleed {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.dabrow__bleed-img {
+  object-fit: cover;
+  object-position: center 92%;
+  opacity: 0.2;
+  filter: brightness(1.18) contrast(0.95) saturate(0.4);
+  -webkit-mask-image: linear-gradient(
+    168deg,
+    #000 0%,
+    rgba(0, 0, 0, 0.75) 12%,
+    rgba(0, 0, 0, 0.35) 24%,
+    rgba(0, 0, 0, 0.12) 32%,
+    transparent 40%
+  );
+  mask-image: linear-gradient(
+    168deg,
+    #000 0%,
+    rgba(0, 0, 0, 0.75) 12%,
+    rgba(0, 0, 0, 0.35) 24%,
+    rgba(0, 0, 0, 0.12) 32%,
+    transparent 40%
+  );
 }
 
 .dabrow__inner {
+  position: relative;
+  z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  row-gap: clamp(2.75rem, 6vw, 4.25rem);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1rem, 2vw, 1.75rem);
+  /* większy odstęp lead → opis, jak na wzorze BB */
+  row-gap: clamp(3.75rem, 10vw, 7rem);
   width: 100%;
   max-width: 100%;
   margin-inline: auto;
   padding:
     clamp(4.5rem, 10svh, 7.5rem)
     var(--dabrow-side)
-    clamp(4rem, 9svh, 6.5rem);
+    clamp(4.5rem, 10svh, 7.5rem);
 }
 
 .dabrow__lead-block {
   --lead-size: clamp(1.45rem, 2.8vw, 2.35rem);
   position: relative;
-  grid-column: 1;
-  grid-row: 1;
-  max-width: 44rem; /* trochę dłuższy kontener niż 36rem */
+  grid-column: 1 / span 8;
+  max-width: 44rem;
 }
 
 .dabrow__label {
   position: absolute;
   left: 0;
-  /* środek wysokości liter pierwszej linii leadu */
   top: calc(var(--lead-size) * 0.55);
   margin: 0;
   transform: translateY(-50%);
@@ -489,36 +521,36 @@ body {
   font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: lowercase;
-  color: rgba(244, 241, 234, 0.45);
+  color: rgba(24, 24, 24, 0.4);
   line-height: 1;
 }
 
 .dabrow__lead {
   margin: 0;
-  /* akapit ≈ tab; robi też miejsce na „o nas” w pierwszej linii */
   text-indent: 4ch;
   font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  /* dość duży, ale wyraźnie poniżej tytułu hero (max ~5.25rem) */
   font-size: var(--lead-size);
   font-weight: 500;
   line-height: 1.3;
   letter-spacing: 0.01em;
-  color: #f4f1ea;
+  color: #181818;
   text-wrap: pretty;
 }
 
 .dabrow__aside {
+  grid-column: 5 / span 7;
   margin: 0;
-  max-width: 42rem; /* szerszy kontener pod leadem */
+  max-width: 38rem;
+  justify-self: start;
   font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
   font-size: clamp(0.82rem, 1.15vw, 0.92rem);
   line-height: 1.7;
-  color: rgba(244, 241, 234, 0.82);
+  color: var(--ow-text);
 }
 
 .dabrow__aside p {
   margin: 0 0 1.1em;
-  text-indent: 4ch; /* akapit ≈ tab, bez małego napisu */
+  text-indent: 4ch;
   text-wrap: pretty;
 }
 
@@ -529,6 +561,7 @@ body {
 @media (max-width: 860px) {
   .dabrow__lead-block,
   .dabrow__aside {
+    grid-column: 1 / -1;
     max-width: none;
   }
 }

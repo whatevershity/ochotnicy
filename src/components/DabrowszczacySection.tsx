@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const LEAD =
   "W centrum naszego zainteresowania znajdują się Dąbrowszczacy – antyfaszystki i antyfaszyści z Polski, którzy jako ochotniczki i ochotnicy wzięli udział w hiszpańskiej wojnie domowej (1936-1939) walcząc z faszyzmem w obronie Republiki Hiszpańskiej.";
 
@@ -8,8 +10,8 @@ const ASIDE = [
 ] as const;
 
 /**
- * Druga sekcja — lead u góry, opis pod spodem.
- * Nie ruszać hero.
+ * Sekcja „o nas” — kontynuacja hero: dół zdjęcia schodzi z góry (~⅓, niesymetrycznie),
+ * układ jak BB: lead u góry, opis niżej z wcięciem w prawo.
  */
 export function DabrowszczacySection() {
   return (
@@ -18,6 +20,16 @@ export function DabrowszczacySection() {
       aria-labelledby="dabrowszczacy-heading"
       className="dabrow"
     >
+      <div className="dabrow__bleed" aria-hidden>
+        <Image
+          src="/brand/manifest-bg-march.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="dabrow__bleed-img"
+        />
+      </div>
+
       <div className="dabrow__inner">
         <div className="dabrow__lead-block">
           <p className="dabrow__label">o nas</p>
