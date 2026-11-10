@@ -7,10 +7,15 @@ export type Aktualnosc = {
   title: string;
   date: string; // ISO YYYY-MM-DD
   excerpt: string;
+  image: string; // ścieżka w /public
   body: string;
 };
 
+/** Układ wiersza na podstronie — cykl jak na szkicu */
+export type AktualnoscLayout = "image-left" | "image-right" | "image-center";
+
 const CONTENT_DIR = path.join(process.cwd(), "content", "aktualnosci");
+const DEFAULT_IMAGE = "/brand/mural-no-pasaran.jpg";
 
 function formatDatePl(iso: string): string {
   const d = new Date(`${iso}T12:00:00`);
@@ -38,6 +43,7 @@ export function getAllAktualnosci(): Aktualnosc[] {
       title: String(data.title ?? slug),
       date: String(data.date ?? "1970-01-01"),
       excerpt: String(data.excerpt ?? ""),
+      image: String(data.image ?? DEFAULT_IMAGE),
       body: content.trim(),
     } satisfies Aktualnosc;
   });
@@ -51,4 +57,12 @@ export function getAktualnosc(slug: string): Aktualnosc | null {
 
 export function formatAktualnoscDate(iso: string): string {
   return formatDatePl(iso);
+}
+
+/** 0: foto L + tytuł P, 1: tytuł L + foto P, 2: foto na środku */
+export function layoutForIndex(index: number): AktualnoscLayout {
+  const cycle = index % 3;
+  if (cycle === 0) return "image-left";
+  if (cycle === 1) return "image-right";
+  return "image-center";
 }

@@ -10,9 +10,13 @@ Klient może sam dodawać aktualności: **jeden plik Markdown = jedna aktualnoś
    - `title` — tytuł
    - `date` — data w formacie `YYYY-MM-DD` (np. `2025-12-17`)
    - `excerpt` — krótki opis na listę (1–2 zdania)
-3. Pod drugim `---` wpisz treść artykułu (zwykły tekst / Markdown).
-4. Zapisz plik w tym folderze (`content/aktualnosci/`).
-5. Po wdrożeniu / republish strona sama pokaże nowy wpis (najnowsze daty na górze).
+   - `image` — ścieżka do zdjęcia w `public/` (np. `/aktualnosci/moje-zdjecie.jpg`)
+3. Wrzuć zdjęcie do `public/aktualnosci/` (albo użyj istniejącego z `public/brand/`).
+4. Pod drugim `---` wpisz treść artykułu (zwykły tekst / Markdown).
+5. Zapisz plik w tym folderze (`content/aktualnosci/`).
+6. Po wdrożeniu / republish strona sama pokaże nowy wpis (najnowsze daty na górze).
+
+Układ na podstronie `/aktualnosci` idzie w cyklu: zdjęcie lewo → zdjęcie prawo → zdjęcie na środku.
 
 ## Uwagi
 
