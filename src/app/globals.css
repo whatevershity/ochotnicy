@@ -537,13 +537,14 @@ body {
     clamp(4.5rem, 10svh, 7.5rem);
 }
 
+/* kontener 1 (txt1): wcięty z lewej, ~pół szerokości, kończy się przed środkiem-prawem */
 .dabrow__lead-block {
   --lead-size: clamp(1.35rem, 2.5vw, 2.1rem);
   position: relative;
-  grid-column: 1 / span 8;
-  max-width: 44rem;
-  /* cały blok o 1 tab w prawo — nie większy text-indent */
-  margin-left: 4ch;
+  grid-column: 2 / span 6;
+  width: 100%;
+  max-width: 42rem;
+  margin-left: 0;
 }
 
 .dabrow__label {
@@ -563,7 +564,7 @@ body {
 
 .dabrow__lead {
   margin: 0;
-  text-indent: 4ch; /* akapit jak było — przesunięcie jest na bloku */
+  text-indent: 4ch;
   font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   font-size: var(--lead-size);
   font-weight: 500;
@@ -573,10 +574,12 @@ body {
   text-wrap: pretty;
 }
 
+/* kontener 2 (txt2): schodek w prawo, węższy, start pod środkiem txt1 */
 .dabrow__aside {
-  grid-column: 5 / span 7;
+  grid-column: 7 / span 5;
+  width: 100%;
+  max-width: 28rem;
   margin: 0;
-  max-width: 38rem;
   justify-self: start;
   font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
   font-size: clamp(0.95rem, 1.4vw, 1.08rem);
@@ -586,7 +589,7 @@ body {
 
 .dabrow__aside p {
   margin: 0 0 1.1em;
-  text-indent: 0; /* bez akapitów */
+  text-indent: 0;
   text-wrap: pretty;
 }
 
