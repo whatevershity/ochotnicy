@@ -70,8 +70,8 @@ export function ManifestSection() {
                 className="site-menu__home-icon"
               />
             </a>
-            <a className="site-menu__link" href="#link1">
-              Link1
+            <a className="site-menu__link" href="/#aktualnosci">
+              Aktualności
             </a>
             <a className="site-menu__link" href="/kampania">
               Kampania Łapy precz…
