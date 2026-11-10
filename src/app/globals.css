@@ -234,8 +234,8 @@ body {
   }
 
   .manifest__title {
-    letter-spacing: 0.01em;
-    font-size: clamp(2rem, 10vw, 2.85rem);
+    letter-spacing: 0.005em;
+    font-size: clamp(1.7rem, 8.2vw, 2.35rem);
   }
 
   .manifest__title-line {
