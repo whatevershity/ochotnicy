@@ -29,4 +29,5 @@ Aplikacja działa pod [http://localhost:3456](http://localhost:3456).
 
 - `src/app/` — App Router (layout, strona główna, style)
 - `public/` — pliki statyczne
+- `content/aktualnosci/` — aktualności (Markdown); klient dodaje wpisy tu — zobacz `content/aktualnosci/README.md`
 - `tailwind` — Tailwind CSS v4 przez `@import "tailwindcss"` w `globals.css`

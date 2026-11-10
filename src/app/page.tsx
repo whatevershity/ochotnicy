@@ -1,5 +1,6 @@
 import { DabrowszczacySection } from "@/components/DabrowszczacySection";
 import { ManifestSection } from "@/components/ManifestSection";
+import { NewsSection } from "@/components/NewsSection";
 import { SectionThree } from "@/components/SectionThree";
 
 export default function Home() {
@@ -9,6 +10,7 @@ export default function Home() {
       <ManifestSection />
       <DabrowszczacySection />
       <SectionThree />
+      <NewsSection />
     </main>
   );
 }

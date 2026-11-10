@@ -1,0 +1,54 @@
+import fs from "node:fs";
+import path from "node:path";
+import matter from "gray-matter";
+
+export type Aktualnosc = {
+  slug: string;
+  title: string;
+  date: string; // ISO YYYY-MM-DD
+  excerpt: string;
+  body: string;
+};
+
+const CONTENT_DIR = path.join(process.cwd(), "content", "aktualnosci");
+
+function formatDatePl(iso: string): string {
+  const d = new Date(`${iso}T12:00:00`);
+  if (Number.isNaN(d.getTime())) return iso;
+  return new Intl.DateTimeFormat("pl-PL", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(d);
+}
+
+export function getAllAktualnosci(): Aktualnosc[] {
+  if (!fs.existsSync(CONTENT_DIR)) return [];
+
+  const files = fs
+    .readdirSync(CONTENT_DIR)
+    .filter((f) => f.endsWith(".md") && !f.startsWith("_"));
+
+  const posts = files.map((file) => {
+    const slug = file.replace(/\.md$/, "");
+    const raw = fs.readFileSync(path.join(CONTENT_DIR, file), "utf8");
+    const { data, content } = matter(raw);
+    return {
+      slug,
+      title: String(data.title ?? slug),
+      date: String(data.date ?? "1970-01-01"),
+      excerpt: String(data.excerpt ?? ""),
+      body: content.trim(),
+    } satisfies Aktualnosc;
+  });
+
+  return posts.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+}
+
+export function getAktualnosc(slug: string): Aktualnosc | null {
+  return getAllAktualnosci().find((p) => p.slug === slug) ?? null;
+}
+
+export function formatAktualnoscDate(iso: string): string {
+  return formatDatePl(iso);
+}
