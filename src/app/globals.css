@@ -126,6 +126,15 @@ body {
   background-size: 180px 180px;
 }
 
+/* —— Manifest section (szkic 1 → sekcja pod hero) —— */
+.manifest {
+  font-family: Georgia, "Times New Roman", Times, serif;
+}
+
+.manifest__grid {
+  grid-template-columns: 1fr;
+}
+
 /* —— Archive photos behind section copy (static, ~22% opacity) —— */
 .fade-archive {
   z-index: 0;
