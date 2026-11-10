@@ -1,5 +1,6 @@
 import { DabrowszczacySection } from "@/components/DabrowszczacySection";
 import { ManifestSection } from "@/components/ManifestSection";
+import { SectionThree } from "@/components/SectionThree";
 
 export default function Home() {
   return (
@@ -7,6 +8,7 @@ export default function Home() {
       {/* Hero v1 ukryty — plik zostaje w src/components/Hero.tsx */}
       <ManifestSection />
       <DabrowszczacySection />
+      <SectionThree />
     </main>
   );
 }

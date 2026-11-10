@@ -724,3 +724,84 @@ body {
     transition: none !important;
   }
 }
+
+/* —— Sekcja 3: pełne tło archiwalne —— */
+.sec3 {
+  position: relative;
+  z-index: 1;
+  min-height: min(100svh, 52rem);
+  width: 100%;
+  overflow: hidden;
+  background: #050505;
+  color: #f4f1ea;
+}
+
+.sec3__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.sec3__bg-img {
+  object-fit: cover;
+  object-position: 28% center;
+}
+
+.sec3__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  min-height: inherit;
+  width: 100%;
+  max-width: 100%;
+  margin-inline: auto;
+  padding:
+    clamp(4rem, 12svh, 7rem)
+    clamp(1.75rem, 6vw, 5.5rem)
+    clamp(3.5rem, 9svh, 5.5rem);
+}
+
+.sec3__title {
+  margin: 0 0 0.75rem;
+  max-width: 22rem;
+  text-align: right;
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.85rem, 4vw, 3rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  color: #f7f4ee;
+  text-wrap: balance;
+}
+
+.sec3__text {
+  margin: 0;
+  max-width: 22rem;
+  text-align: right;
+  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-size: clamp(0.9rem, 1.3vw, 1.05rem);
+  line-height: 1.65;
+  color: rgba(247, 244, 238, 0.82);
+  text-wrap: pretty;
+}
+
+@media (max-width: 700px) {
+  .sec3__bg-img {
+    object-position: 18% center;
+  }
+
+  .sec3__inner {
+    align-items: stretch;
+    justify-content: flex-end;
+  }
+
+  .sec3__title,
+  .sec3__text {
+    max-width: none;
+    text-align: left;
+  }
+}
