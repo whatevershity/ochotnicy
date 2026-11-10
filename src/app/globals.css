@@ -183,7 +183,7 @@ body {
   font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   font-size: clamp(2.35rem, 8vw, 5.25rem);
   font-weight: 300;
-  line-height: 1.08;
+  line-height: 1;
   letter-spacing: 0.02em;
   text-transform: uppercase;
   text-align: center;
@@ -191,7 +191,7 @@ body {
 }
 
 .manifest__title-line {
-  margin-top: 0.1em;
+  margin-top: 55px; /* odstęp 2 */
   white-space: nowrap;
 }
 
@@ -199,7 +199,7 @@ body {
   display: block;
   width: min(22rem, 62vw);
   height: 0;
-  margin: clamp(2.85rem, 6vw, 4.25rem) 0 clamp(1.85rem, 4vw, 2.75rem);
+  margin: clamp(2.85rem, 6vw, 4.25rem) 0 85px; /* góra = odstęp 3 bez zmian; dół = odstęp 4 */
   border: 0;
   border-top: 1px solid rgba(17, 17, 17, 0.28);
 }
