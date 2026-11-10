@@ -1,33 +1,37 @@
-const BODY = [
-  "W lipcu 1936 roku w Hiszpanii wybuchła wojna domowa. Przeciw Republice stanął bunt generała Franco — starcie faszyzmu z siłami broniącymi demokracji i reform społecznych.",
-  "Na pomoc ruszyli ochotnicy z całego świata. Wśród kilku tysięcy Polaków w Brygadach Międzynarodowych największą jednostką była brygada imienia Jarosława Dąbrowskiego. Od jego nazwiska nazwano ich Dąbrowszczakami.",
-  "Walczyli pod Madrytem, nad Jaramą, pod Guadalajarą, Brunete i nad Ebro. Wielu powtarzało: „Jeśli padnie Madryt, padnie też Warszawa”.",
-  "Byli robotnikami, emigrantami, ludźmi lewicy. Po wojnie większość nie mogła wrócić do Polski — pozbawiono ich obywatelstwa. Ich historia zasługuje na pamięć.",
+const LEAD =
+  "W centrum naszego zainteresowania znajdują się Dąbrowszczacy – antyfaszystki i antyfaszyści z Polski, którzy jako ochotniczki i ochotnicy wzięli udział w hiszpańskiej wojnie domowej (1936-1939) walcząc z faszyzmem w obronie Republiki Hiszpańskiej.";
+
+const LOREM = [
+  "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+  "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+  "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+  "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+  "Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.",
+  "Vestibulum tortor quam, feugiat vitae, ultricies eget, tempor sit amet, ante.",
+  "Donec eu libero sit amet quam egestas semper. Aenean ultricies mi vitae est.",
+  "Mauris placerat eleifend leo. Quisque sit amet est et sapien ullamcorper pharetra.",
 ] as const;
 
+/**
+ * Druga sekcja — lewy górny lead + prawy dolny opis (kolumny).
+ * Nie ruszać hero.
+ */
 export function DabrowszczacySection() {
   return (
     <section
       id="dabrowszczacy"
       aria-labelledby="dabrowszczacy-heading"
-      className="relative bg-[var(--ow-surface)] scroll-mt-8"
+      className="dabrow"
     >
-      <div className="w-full px-[clamp(2rem,7vw,6rem)] py-[clamp(5rem,11svh,8.5rem)]">
-        <div className="mx-auto w-full max-w-4xl">
-          <div className="max-w-[34rem] lg:max-w-[36rem]">
-            <h2
-              id="dabrowszczacy-heading"
-              className="text-balance text-[clamp(1.65rem,3.6vw,2.75rem)] font-semibold uppercase leading-[1.12] tracking-[0.04em] text-[var(--ow-heading)]"
-            >
-              Kim byli Dąbrowszczacy?
-            </h2>
+      <div className="dabrow__inner">
+        <h2 id="dabrowszczacy-heading" className="dabrow__lead">
+          {LEAD}
+        </h2>
 
-            <div className="mt-[clamp(1.35rem,3vw,2rem)] space-y-5 text-pretty text-[clamp(0.95rem,1.35vw,1.08rem)] leading-[1.75] text-[var(--ow-text)]">
-              {BODY.map((paragraph) => (
-                <p key={paragraph.slice(0, 24)}>{paragraph}</p>
-              ))}
-            </div>
-          </div>
+        <div className="dabrow__aside">
+          {LOREM.map((paragraph) => (
+            <p key={paragraph.slice(0, 28)}>{paragraph}</p>
+          ))}
         </div>
       </div>
     </section>
