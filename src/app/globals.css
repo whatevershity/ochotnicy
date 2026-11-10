@@ -183,7 +183,7 @@ body {
   font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   font-size: clamp(2.35rem, 8vw, 5.25rem);
   font-weight: 300;
-  line-height: 1.12;
+  line-height: 1.08;
   letter-spacing: 0.02em;
   text-transform: uppercase;
   text-align: center;
@@ -191,7 +191,7 @@ body {
 }
 
 .manifest__title-line {
-  margin-top: 0.18em;
+  margin-top: 0.1em;
   white-space: nowrap;
 }
 
