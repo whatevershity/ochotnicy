@@ -223,8 +223,8 @@ body {
 }
 
 .manifest__bg-img {
-  /* zdjęcie już przygaszone w pliku — nie ubijamy go drugi raz */
-  opacity: 0.72;
+  /* plik już ma winietę — jak poprzednie tło: prawie pełna widoczność */
+  opacity: 0.92;
   transform: scale(1);
   will-change: transform, opacity;
 }
@@ -296,7 +296,7 @@ body {
     transform: scale(1.14);
   }
   to {
-    opacity: 0.72;
+    opacity: 0.92;
     transform: scale(1);
   }
 }
@@ -428,7 +428,7 @@ body {
   }
 
   .manifest__bg-img {
-    opacity: 0.72;
+    opacity: 0.92;
   }
 
   .site-menu {
