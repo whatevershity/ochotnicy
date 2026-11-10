@@ -55,7 +55,7 @@ export default function AktualnosciPage() {
                       width={720}
                       height={480}
                       className="news-list__img"
-                      sizes="(max-width: 768px) 70vw, 280px"
+                      sizes="(max-width: 768px) 100px, 120px"
                     />
                   </div>
                 </div>
