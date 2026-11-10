@@ -398,6 +398,113 @@ body {
   outline-offset: 4px;
 }
 
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  margin-left: 0.15rem;
+}
+
+.lang-toggle__btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0.1rem 0.15rem;
+  cursor: pointer;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-size: clamp(0.68rem, 1vw, 0.76rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.lang-toggle__btn.is-active,
+.lang-toggle__btn:hover {
+  color: #fff;
+}
+
+.lang-toggle__btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.lang-toggle__sep {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.45);
+  user-select: none;
+}
+
+/* —— Stopka / kontakt —— */
+.site-footer {
+  position: relative;
+  z-index: 1;
+  scroll-margin-top: 3rem;
+  background: #f0eee8;
+  border-top: 1px solid rgba(17, 17, 17, 0.12);
+}
+
+.site-footer__inner {
+  width: 100%;
+  max-width: 52rem;
+  margin-inline: auto;
+  padding:
+    clamp(3rem, 8svh, 4.5rem)
+    clamp(1.75rem, 5vw, 4rem)
+    clamp(3.5rem, 9svh, 5.5rem);
+}
+
+.site-footer__title {
+  margin: 0 0 1.5rem;
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.55rem, 3vw, 2.1rem);
+  font-weight: 500;
+  color: #181818;
+}
+
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: clamp(1.75rem, 4vw, 3rem);
+}
+
+.site-footer__block {
+  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-size: clamp(0.82rem, 1.15vw, 0.92rem);
+  line-height: 1.65;
+  color: var(--ow-text);
+}
+
+.site-footer__block p {
+  margin: 0 0 1em;
+}
+
+.site-footer__block a {
+  color: var(--ow-accent-dark);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.site-footer__label {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif !important;
+  font-size: 0.72rem !important;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #181818 !important;
+}
+
+.site-footer__note {
+  color: rgba(1, 22, 39, 0.62);
+}
+
+@media (max-width: 700px) {
+  .site-footer__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .manifest--anim:not(.is-ready) .site-menu,
 .manifest--anim.is-ready .site-menu {
   transform: translateY(-100%);

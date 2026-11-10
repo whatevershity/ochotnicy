@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { LangToggle } from "@/components/LangToggle";
 
 /**
  * Sekcja centralna — pełny viewport, kompozycja na środku.
@@ -77,9 +78,10 @@ export function ManifestSection() {
             </a>
           </div>
           <div className="site-menu__right">
-            <a className="site-menu__link" href="#link3">
-              Link3
+            <a className="site-menu__link" href="/#kontakt">
+              Kontakt
             </a>
+            <LangToggle />
           </div>
         </nav>
 

@@ -2,6 +2,7 @@ import { DabrowszczacySection } from "@/components/DabrowszczacySection";
 import { ManifestSection } from "@/components/ManifestSection";
 import { NewsSection } from "@/components/NewsSection";
 import { SectionThree } from "@/components/SectionThree";
+import { SiteFooter } from "@/components/SiteFooter";
 
 export default function Home() {
   return (
@@ -11,6 +12,7 @@ export default function Home() {
       <DabrowszczacySection />
       <SectionThree />
       <NewsSection />
+      <SiteFooter />
     </main>
   );
 }
