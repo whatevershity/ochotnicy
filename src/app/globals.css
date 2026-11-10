@@ -141,30 +141,36 @@ body {
   width: 100%;
   max-width: 72rem;
   margin-inline: auto;
+  /* Podniesienie kompozycji — mniej pustki u góry */
+  transform: translateY(calc(-1 * clamp(1.75rem, 6svh, 4rem)));
 }
 
 .manifest__eyebrow {
+  position: relative;
   display: grid;
   place-items: center;
   justify-self: center;
   width: 100%;
-  min-height: 4.5rem;
+  min-height: clamp(5.5rem, 14vw, 7.5rem);
+  margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
 }
 
 .manifest__mark {
-  width: clamp(4rem, 12vw, 6.5rem);
-  height: clamp(4rem, 12vw, 6.5rem);
+  width: clamp(5.25rem, 14vw, 8rem);
+  height: clamp(5.25rem, 14vw, 8rem);
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
+  opacity: 0.58;
 }
 
 .manifest__eyebrow-text {
   margin: 0;
-  max-width: 22rem;
-  font-size: clamp(0.65rem, 1.5vw, 0.72rem);
+  max-width: none;
+  white-space: nowrap;
+  font-size: clamp(0.78rem, 1.55vw + 0.35rem, 1.05rem);
   font-weight: 400;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   text-align: center;
   color: #1a1a1a;
@@ -190,36 +196,41 @@ body {
 }
 
 .manifest__rule {
-  margin: clamp(2.25rem, 5vw, 3.25rem) 0 clamp(2rem, 4.5vw, 2.85rem);
-  font-size: 1.15rem;
-  line-height: 1;
-  text-align: center;
-  color: #111;
+  display: block;
+  width: min(22rem, 62vw);
+  height: 0;
+  margin: clamp(1.65rem, 3.5vw, 2.35rem) 0 clamp(1.55rem, 3.2vw, 2.15rem);
+  border: 0;
+  border-top: 1px solid rgba(17, 17, 17, 0.28);
 }
 
-.manifest__red {
+.manifest__lead {
   margin: 0;
-  max-width: 28rem;
+  max-width: 36rem;
   justify-self: center;
-  font-size: clamp(1.15rem, 2.6vw, 1.45rem);
-  font-style: italic;
+  font-size: clamp(0.98rem, 1.85vw, 1.18rem);
+  font-style: normal;
   font-weight: 400;
-  line-height: 1.4;
-  text-align: center;
-  color: var(--ow-accent);
-}
-
-.manifest__note {
-  margin: clamp(1.75rem, 4vw, 2.5rem) 0 0;
-  max-width: 30rem;
-  justify-self: center;
-  font-size: clamp(0.95rem, 1.6vw, 1.05rem);
-  line-height: 1.65;
+  line-height: 1.55;
   text-align: center;
   color: #1a1a1a;
 }
 
+.manifest__lead-a,
+.manifest__lead-b {
+  display: block;
+}
+
+.manifest__lead-a {
+  color: var(--ow-accent);
+}
+
 @media (max-width: 480px) {
+  .manifest__eyebrow-text {
+    letter-spacing: 0.08em;
+    font-size: clamp(0.7rem, 3.4vw, 0.84rem);
+  }
+
   .manifest__title {
     letter-spacing: 0.01em;
     font-size: clamp(1.85rem, 9.5vw, 2.6rem);
@@ -227,6 +238,11 @@ body {
 
   .manifest__title-line {
     white-space: nowrap;
+  }
+
+  .manifest__lead {
+    max-width: 20.5rem;
+    font-size: clamp(0.92rem, 3.6vw, 1.02rem);
   }
 }
 

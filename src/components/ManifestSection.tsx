@@ -1,13 +1,13 @@
 import Image from "next/image";
 
 /**
- * Sekcja centralna — wszystko na środku (jak London Gallery Weekend).
+ * Sekcja centralna — pełny viewport, kompozycja na środku (lekko podniesiona).
  */
 export function ManifestSection() {
   return (
     <section
       aria-labelledby="manifest-heading"
-      className="manifest relative isolate grid min-h-[100svh] w-full max-w-[100vw] place-items-center overflow-x-clip bg-[#fafaf7]"
+      className="manifest relative isolate grid h-[100svh] w-screen max-w-[100vw] place-items-center overflow-x-clip bg-[#fafaf7]"
     >
       <div className="manifest__bg absolute inset-0" aria-hidden>
         <Image
@@ -21,14 +21,14 @@ export function ManifestSection() {
         <div className="absolute inset-0 bg-[#fafaf7]/72" />
       </div>
 
-      <div className="manifest__grid relative z-10 w-full px-[clamp(1.25rem,5vw,3.5rem)] py-[clamp(6.5rem,16svh,11rem)] sm:py-[clamp(7.5rem,18svh,12rem)]">
-        <div className="manifest__eyebrow relative mb-[clamp(3.25rem,7vw,5rem)]">
+      <div className="manifest__grid relative z-10 w-full px-[clamp(1.25rem,5vw,3.5rem)]">
+        <div className="manifest__eyebrow">
           <Image
             src="/brand/logo-mark.png"
             alt=""
-            width={120}
-            height={120}
-            className="manifest__mark pointer-events-none absolute object-contain opacity-30"
+            width={160}
+            height={160}
+            className="manifest__mark pointer-events-none absolute object-contain"
             aria-hidden
           />
           <p className="manifest__eyebrow-text relative z-10">
@@ -41,17 +41,15 @@ export function ManifestSection() {
           <span className="manifest__title-line block">Ochotnicy Wolności</span>
         </h1>
 
-        <p className="manifest__rule" aria-hidden>
-          —
-        </p>
+        <hr className="manifest__rule" aria-hidden />
 
-        <p className="manifest__red">
-          Działamy na rzecz przywracania pamięci
-        </p>
-
-        <p className="manifest__note">
-          — o osobach, organizacjach i ruchach wykluczonych z dominującej
-          narracji historycznej
+        <p className="manifest__lead">
+          <span className="manifest__lead-a">
+            Działamy na rzecz przywracania pamięci o osobach, organizacjach
+          </span>
+          <span className="manifest__lead-b">
+            i ruchach wykluczonych z dominującej narracji historycznej
+          </span>
         </p>
       </div>
     </section>
