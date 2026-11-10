@@ -43,11 +43,10 @@ export function ManifestSection() {
 
         <hr className="manifest__rule" aria-hidden />
 
-        <p className="manifest__red">
-          Działamy na rzecz przywracania pamięci
-        </p>
-
-        <p className="manifest__note">
+        <p className="manifest__lead">
+          <span className="manifest__lead-red">
+            Działamy na rzecz przywracania pamięci
+          </span>{" "}
           o osobach, organizacjach i ruchach wykluczonych z dominującej
           narracji historycznej
         </p>

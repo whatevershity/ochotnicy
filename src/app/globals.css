@@ -205,27 +205,19 @@ body {
   border-top: 1px solid rgba(17, 17, 17, 0.28);
 }
 
-.manifest__red {
+.manifest__lead {
   margin: 0;
   max-width: 30rem;
   justify-self: center;
-  font-size: clamp(0.9rem, 1.5vw, 1rem); /* jak drugi wers — jeden opis */
-  font-style: normal;
+  font-size: clamp(0.9rem, 1.5vw, 1rem);
   font-weight: 400;
   line-height: 1.6;
   text-align: center;
-  color: var(--ow-accent);
+  color: #1a1a1a;
 }
 
-.manifest__note {
-  margin: 0.55rem 0 0;
-  max-width: 30rem;
-  justify-self: center;
-  font-size: clamp(0.9rem, 1.5vw, 1rem);
-  line-height: 1.6;
-  text-align: center;
-  text-indent: 5ch; /* wcięcie wielkości pięciu liter */
-  color: #1a1a1a;
+.manifest__lead-red {
+  color: var(--ow-accent);
 }
 
 @media (max-width: 480px) {
