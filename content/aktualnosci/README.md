@@ -20,6 +20,12 @@ Część wpisów została zaimportowana ze starej strony (`source` w nagłówku 
 
 Układ na podstronie `/aktualnosci` idzie w cyklu: zdjęcie lewo → zdjęcie prawo → zdjęcie na środku.
 
+### Artykuły (ze starej sekcji /artykuly/)
+
+- `kind: "artykul"` — wyróżnienie różowym odcieniem na liście
+- `listOnly: true` — krótki tekst: treść w samym wierszu listy, **bez** osobnej podstrony
+- `listOnly: false` — dłuższy artykuł z własną stroną `/aktualnosci/slug`
+
 ## Uwagi
 
 - Nie ruszaj plików zaczynających się od `_` (to szablony / instrukcje).

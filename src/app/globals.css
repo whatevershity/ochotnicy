@@ -1066,6 +1066,66 @@ body {
   font-size: 0.65rem;
 }
 
+.news-list__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem 0.65rem;
+}
+
+.news-list__badge {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9a4d63;
+}
+
+/* artykuły z /artykuly/ — odcień różu, wyróżnione */
+.news-list__row--artykul {
+  background: color-mix(in srgb, #e8b4c4 28%, #fafaf7);
+}
+
+.news-list__row--artykul .news-list__title {
+  color: #5c2a3a;
+}
+
+.news-list__row--artykul .news-list__link:hover .news-list__title {
+  color: #9a4d63;
+}
+
+/* krótkie: więcej miejsca w „menu”, treść w wierszu, bez podstrony */
+.news-list__row--inline .news-list__link--static {
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  align-items: start;
+  padding: 1.15rem 0 1.25rem;
+}
+
+.news-list__row--inline.news-list__row--image-right .news-list__link--static {
+  grid-template-columns: minmax(0, 1fr) 3.5rem;
+}
+
+.news-list__row--inline.news-list__row--image-center .news-list__link--static {
+  grid-template-columns: 1fr;
+}
+
+.news-list__inline-body {
+  margin-top: 0.55rem;
+  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: #5a3340;
+}
+
+.news-list__inline-body p {
+  margin: 0 0 0.65em;
+}
+
+.news-list__inline-body p:last-child {
+  margin-bottom: 0;
+}
+
 .news-article__title {
   margin: 0.65rem 0 1.5rem;
   max-width: 40rem;

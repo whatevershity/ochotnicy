@@ -3,13 +3,13 @@ import { notFound } from "next/navigation";
 import {
   formatAktualnoscDate,
   getAktualnosc,
-  getAllAktualnosci,
+  getPagedAktualnosci,
 } from "@/lib/aktualnosci";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return getAllAktualnosci().map((p) => ({ slug: p.slug }));
+  return getPagedAktualnosci().map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: Props) {

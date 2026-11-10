@@ -12,8 +12,8 @@ export const metadata = {
 };
 
 /**
- * Podstrona aktualności — układ jak na szkicu:
- * naprzemiennie foto/tytuł, wiersz ze zdjęciem na środku, grube kreski.
+ * Lista chronologiczna. Krótkie „artykuły” (listOnly) — więcej miejsca,
+ * odcień różu, bez osobnej podstrony; treść w samym wierszu.
  */
 export default function AktualnosciPage() {
   const posts = getAllAktualnosci();
@@ -35,29 +35,66 @@ export default function AktualnosciPage() {
           <ul className="news-list">
             {posts.map((post, index) => {
               const layout = layoutForIndex(index);
+              const isArtykul = post.kind === "artykul";
+              const rowClass = [
+                "news-list__row",
+                `news-list__row--${layout}`,
+                isArtykul ? "news-list__row--artykul" : "",
+                post.listOnly ? "news-list__row--inline" : "",
+              ]
+                .filter(Boolean)
+                .join(" ");
+
+              const media = (
+                <div className="news-list__media">
+                  <Image
+                    src={post.image}
+                    alt=""
+                    width={640}
+                    height={400}
+                    className="news-list__img"
+                    sizes="80px"
+                  />
+                </div>
+              );
+
+              const copy = (
+                <div className="news-list__copy">
+                  <div className="news-list__meta">
+                    <time className="news__date" dateTime={post.date}>
+                      {formatAktualnoscDate(post.date)}
+                    </time>
+                    {isArtykul ? (
+                      <span className="news-list__badge">Artykuł</span>
+                    ) : null}
+                  </div>
+                  <h2 className="news-list__title">{post.title}</h2>
+                  {post.listOnly ? (
+                    <div className="news-list__inline-body">
+                      {post.body.split(/\n\n+/).map((para) => (
+                        <p key={para.slice(0, 40)}>{para}</p>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
+              );
+
               return (
-                <li key={post.slug} className={`news-list__row news-list__row--${layout}`}>
-                  <Link
-                    href={`/aktualnosci/${post.slug}`}
-                    className="news-list__link"
-                  >
-                    <div className="news-list__media">
-                      <Image
-                        src={post.image}
-                        alt=""
-                        width={640}
-                        height={400}
-                        className="news-list__img"
-                        sizes="(max-width: 700px) 90vw, 42vw"
-                      />
+                <li key={post.slug} className={rowClass}>
+                  {post.listOnly ? (
+                    <div className="news-list__link news-list__link--static">
+                      {media}
+                      {copy}
                     </div>
-                    <div className="news-list__copy">
-                      <time className="news__date" dateTime={post.date}>
-                        {formatAktualnoscDate(post.date)}
-                      </time>
-                      <h2 className="news-list__title">{post.title}</h2>
-                    </div>
-                  </Link>
+                  ) : (
+                    <Link
+                      href={`/aktualnosci/${post.slug}`}
+                      className="news-list__link"
+                    >
+                      {media}
+                      {copy}
+                    </Link>
+                  )}
                 </li>
               );
             })}

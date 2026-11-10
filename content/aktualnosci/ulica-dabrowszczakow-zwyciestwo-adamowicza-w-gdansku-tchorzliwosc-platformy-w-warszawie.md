@@ -4,6 +4,8 @@ date: "2021-02-10"
 excerpt: "Wojewódzki Sąd Administracyjny w Gdańsku uchylił wczoraj zarządzenia zastępcze Wojewody Pomorskiego Dariusza Drelicha, zmieniające nazwy siedmiu gdańskich ulic w związku z tzw. ustawą dekomunizacyjną. Wśród przywróconych decyzją sądu patronów są m.in.…"
 image: "/aktualnosci/ulica-dabrowszczakow-zwyciestwo-adamowicza-w-gdansku-tchorzliwosc-platformy-w-warszawie.jpg"
 source: "https://www.ochotnicywolnosci.org/ulica-dabrowszczakow-zwyciestwo-adamowicza-w-gdansku-tchorzliwosc-platformy-w-warszawie/"
+kind: "artykul"
+listOnly: true
 ---
 
 Wojewódzki Sąd Administracyjny w Gdańsku uchylił wczoraj zarządzenia zastępcze Wojewody Pomorskiego Dariusza Drelicha, zmieniające nazwy siedmiu gdańskich ulic w związku z tzw. ustawą dekomunizacyjną. Wśród przywróconych decyzją sądu patronów są m.in. Dąbrowszczacy.

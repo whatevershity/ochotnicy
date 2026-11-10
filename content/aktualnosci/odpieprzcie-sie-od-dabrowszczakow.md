@@ -6,6 +6,8 @@ excerpt: "Domagamy się niedopuszczenia do zmiany nazwy ul. Dąbrowszczaków w W
 Pod naszym listem otwartym podpis złożyło do tej pory kilkadziesiąt osób ze świata nauki, w tym autorytety z…"
 image: "/aktualnosci/odpieprzcie-sie-od-dabrowszczakow.jpg"
 source: "https://www.ochotnicywolnosci.org/odpieprzcie-sie-od-dabrowszczakow/"
+kind: "artykul"
+listOnly: true
 ---
 
 Domagamy się niedopuszczenia do zmiany nazwy ul. Dąbrowszczaków w Warszawie, by pamięć o polskich antyfaszystach i antyfaszystkach nie została wytarta z mapy miasta.

@@ -1,17 +1,17 @@
 import Link from "next/link";
 import {
   formatAktualnoscDate,
-  getAllAktualnosci,
+  getPagedAktualnosci,
 } from "@/lib/aktualnosci";
 
 const HOME_COUNT = 8;
 
 /**
  * Sekcja 4 — aktualności: 8 kart (4 w rzędzie), „Zobacz wszystkie”.
- * Treść z content/aktualnosci/*.md — klient dodaje pliki sam.
+ * Krótkie artykuły listOnly nie idą tu (tylko pełna lista).
  */
 export function NewsSection() {
-  const posts = getAllAktualnosci().slice(0, HOME_COUNT);
+  const posts = getPagedAktualnosci().slice(0, HOME_COUNT);
 
   return (
     <section

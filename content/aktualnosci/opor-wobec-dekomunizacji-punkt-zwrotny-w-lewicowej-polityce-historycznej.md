@@ -4,6 +4,8 @@ date: "2021-02-10"
 excerpt: "Pod koniec maja Wojewódzki Sąd Administracyjny w Warszawie wydał orzeczenia przywracające „zdekomunizowanych” patronów warszawskich ulic. Jeśli wyroki się uprawomocnią, to już wkrótce na swoje miejsce powrócą nazwy takie, jak m.in. Dąbrowszczaków, Armii Ludowej, Związku Walki…"
 image: "/aktualnosci/opor-wobec-dekomunizacji-punkt-zwrotny-w-lewicowej-polityce-historycznej.jpg"
 source: "https://www.ochotnicywolnosci.org/opor-wobec-dekomunizacji-punkt-zwrotny-w-lewicowej-polityce-historycznej/"
+kind: "artykul"
+listOnly: false
 ---
 
 Pod koniec maja Wojewódzki Sąd Administracyjny w Warszawie wydał orzeczenia przywracające „zdekomunizowanych” patronów warszawskich ulic. Jeśli wyroki się uprawomocnią, to już wkrótce na swoje miejsce powrócą nazwy takie, jak m.in. Dąbrowszczaków, Armii Ludowej, Związku Walki Młodych czy Tołwińskiego. To nie pierwsze tego typu rozstrzygnięcia – wcześniej podobne wyroki zapadły w Gdańsku i Olsztynie. Formalny sukces to jednak nie jedyne osiągnięcie trwającej od kilku lat batalii przeciwko „dekomunizacji” przestrzeni publicznej.

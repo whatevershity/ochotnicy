@@ -9,6 +9,9 @@ export type Aktualnosc = {
   excerpt: string;
   image: string; // ścieżka w /public
   source?: string; // oryginalny URL ze starej strony (import)
+  kind: "aktualnosc" | "artykul";
+  /** krótkie artykuły — tylko w liście, bez osobnej podstrony */
+  listOnly: boolean;
   body: string;
 };
 
@@ -39,6 +42,10 @@ export function getAllAktualnosci(): Aktualnosc[] {
     const slug = file.replace(/\.md$/, "");
     const raw = fs.readFileSync(path.join(CONTENT_DIR, file), "utf8");
     const { data, content } = matter(raw);
+    const kind =
+      data.kind === "artykul" || data.kind === "artykuł"
+        ? "artykul"
+        : "aktualnosc";
     return {
       slug,
       title: String(data.title ?? slug),
@@ -46,6 +53,8 @@ export function getAllAktualnosci(): Aktualnosc[] {
       excerpt: String(data.excerpt ?? ""),
       image: String(data.image ?? DEFAULT_IMAGE),
       source: data.source ? String(data.source) : undefined,
+      kind,
+      listOnly: Boolean(data.listOnly),
       body: content.trim(),
     } satisfies Aktualnosc;
   });
@@ -53,8 +62,15 @@ export function getAllAktualnosci(): Aktualnosc[] {
   return posts.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 }
 
+/** Wpisy z własną podstroną (bez krótkich listOnly) */
+export function getPagedAktualnosci(): Aktualnosc[] {
+  return getAllAktualnosci().filter((p) => !p.listOnly);
+}
+
 export function getAktualnosc(slug: string): Aktualnosc | null {
-  return getAllAktualnosci().find((p) => p.slug === slug) ?? null;
+  const post = getAllAktualnosci().find((p) => p.slug === slug) ?? null;
+  if (post?.listOnly) return null;
+  return post;
 }
 
 export function formatAktualnoscDate(iso: string): string {
