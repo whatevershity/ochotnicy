@@ -223,6 +223,7 @@ body {
   font-size: clamp(0.9rem, 1.5vw, 1rem);
   line-height: 1.6;
   text-align: center;
+  text-indent: 5ch; /* wcięcie wielkości pięciu liter */
   color: #1a1a1a;
 }
 
