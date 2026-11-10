@@ -44,11 +44,12 @@ export function ManifestSection() {
         <hr className="manifest__rule" aria-hidden />
 
         <p className="manifest__lead">
+          Naszym celem jest{" "}
           <span className="manifest__lead-red">
-            Działamy na rzecz przywracania pamięci
-          </span>{" "}
-          o osobach, organizacjach i ruchach wykluczonych z dominującej
-          narracji historycznej
+            przywracanie pamięci o ludziach, organizacjach i ruchach
+          </span>
+          , które zostały pominięte lub wyparte z głównego nurtu narracji
+          historycznej.
         </p>
       </div>
     </section>
