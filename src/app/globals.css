@@ -245,7 +245,7 @@ body {
   justify-content: space-between;
   gap: 1.5rem;
   min-height: 0;
-  padding: 0.38rem clamp(1.875rem, 5vw, 3.5rem);
+  padding: 0.38rem clamp(3.75rem, 10vw, 7rem);
   background: var(--ow-accent);
   color: #fff;
   transform: translateY(0);
@@ -423,8 +423,25 @@ body {
 
 /* —— Druga sekcja: Dąbrowszczacy (kolumny; hero nietknięty) —— */
 .dabrow {
-  background: #fff;
+  --dabrow-side: clamp(3.75rem, 10vw, 7rem); /* 2× poprzedniego */
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
   scroll-margin-top: 2rem;
+  /* granit: ciemna baza + drobne ziarno */
+  background-color: #3a3b3d;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.07) 0 0.6px, transparent 1.1px),
+    radial-gradient(circle at 68% 42%, rgba(0, 0, 0, 0.22) 0 0.7px, transparent 1.2px),
+    radial-gradient(circle at 40% 78%, rgba(255, 255, 255, 0.05) 0 0.5px, transparent 1px),
+    radial-gradient(circle at 86% 12%, rgba(0, 0, 0, 0.18) 0 0.8px, transparent 1.3px),
+    linear-gradient(155deg, #2e2f31 0%, #45464a 48%, #35363a 100%);
+  background-size:
+    7px 7px,
+    9px 9px,
+    6px 6px,
+    11px 11px,
+    auto;
 }
 
 .dabrow__inner {
@@ -433,13 +450,12 @@ body {
   grid-template-rows: auto 1fr;
   column-gap: clamp(2rem, 5vw, 4.5rem);
   row-gap: clamp(2.5rem, 6vw, 4rem);
-  /* te same boczne marginesy co menu → treść w linii z Link1/Link2 */
   width: 100%;
   max-width: 100%;
   margin-inline: auto;
   padding:
     clamp(4.5rem, 10svh, 7.5rem)
-    clamp(1.875rem, 5vw, 3.5rem)
+    var(--dabrow-side)
     clamp(4rem, 9svh, 6.5rem);
 }
 
@@ -454,17 +470,27 @@ body {
   font-weight: 400;
   line-height: 1.28;
   letter-spacing: 0.01em;
-  color: #181818;
+  color: #fff;
   text-wrap: pretty;
 }
 
-.dabrow__aside {
+/* Papierowa apla: rozmiar = treść + padding z każdej strony */
+.dabrow__plaque {
   grid-column: 2;
   grid-row: 2;
   align-self: end;
-  margin: 0;
-  max-width: 28rem;
   justify-self: end;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: min(28rem, 100%);
+  padding: clamp(1.15rem, 2.4vw, 1.85rem);
+  background-color: var(--ow-paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.55 0 0 0 0 0.52 0 0 0 0 0.45 0 0 0 0.45 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+.dabrow__aside {
+  margin: 0;
   font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
   font-size: clamp(0.82rem, 1.15vw, 0.92rem);
   line-height: 1.65;
@@ -479,12 +505,16 @@ body {
   }
 
   .dabrow__lead,
-  .dabrow__aside {
+  .dabrow__plaque {
     grid-column: 1;
     grid-row: auto;
     max-width: none;
     justify-self: stretch;
     align-self: start;
+  }
+
+  .dabrow__plaque {
+    width: 100%;
   }
 }
 

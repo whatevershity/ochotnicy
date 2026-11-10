@@ -20,7 +20,9 @@ export function DabrowszczacySection() {
           {LEAD}
         </h2>
 
-        <p className="dabrow__aside">{LOREM}</p>
+        <div className="dabrow__plaque">
+          <p className="dabrow__aside">{LOREM}</p>
+        </div>
       </div>
     </section>
   );
