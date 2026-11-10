@@ -207,12 +207,12 @@ body {
 
 .manifest__red {
   margin: 0;
-  max-width: 28rem;
+  max-width: 30rem;
   justify-self: center;
-  font-size: clamp(1.05rem, 2.2vw, 1.28rem);
+  font-size: clamp(0.9rem, 1.5vw, 1rem); /* jak drugi wers — jeden opis */
   font-style: normal;
   font-weight: 400;
-  line-height: 1.45;
+  line-height: 1.6;
   text-align: center;
   color: var(--ow-accent);
 }
