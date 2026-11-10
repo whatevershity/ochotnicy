@@ -61,7 +61,7 @@ export function ManifestSection() {
         <div className="manifest__bg-wash absolute inset-0 bg-[#fafaf7]/72" />
       </div>
 
-      <div className="manifest__grid relative z-10 w-full px-[clamp(1.25rem,5vw,3.5rem)]">
+      <div className="manifest__grid relative z-10 w-full px-[clamp(1.875rem,5vw,3.5rem)]">
         <div className="manifest__eyebrow manifest__reveal manifest__reveal--eyebrow">
           <Image
             src="/brand/logo-mark.png"
