@@ -80,7 +80,11 @@ export default function AktualnosciPage() {
               );
 
               return (
-                <li key={post.slug} className={rowClass}>
+                <li
+                  key={post.slug}
+                  id={post.slug}
+                  className={rowClass}
+                >
                   {post.listOnly ? (
                     <div className="news-list__link news-list__link--static">
                       {media}
