@@ -142,8 +142,6 @@ body {
   width: 100%;
   max-width: 72rem;
   margin-inline: auto;
-  /* Podniesienie kompozycji — mniej pustki u góry */
-  transform: translateY(calc(-1 * clamp(1.75rem, 6svh, 4rem)));
 }
 
 .manifest__eyebrow {
@@ -152,15 +150,15 @@ body {
   place-items: center;
   justify-self: center;
   width: 100%;
-  min-height: clamp(5.5rem, 14vw, 7.5rem);
-  margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+  min-height: clamp(6.5rem, 16vw, 9rem);
+  margin-bottom: clamp(3.25rem, 7vw, 5rem);
 }
 
 .manifest__mark {
   width: clamp(5.25rem, 14vw, 8rem);
   height: clamp(5.25rem, 14vw, 8rem);
   left: 50%;
-  top: 50%;
+  top: 42%;
   transform: translate(-50%, -50%);
   opacity: 0.58;
 }
@@ -185,7 +183,7 @@ body {
   font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   font-size: clamp(2.35rem, 8vw, 5.25rem);
   font-weight: 300;
-  line-height: 0.98;
+  line-height: 1.12;
   letter-spacing: 0.02em;
   text-transform: uppercase;
   text-align: center;
@@ -193,7 +191,7 @@ body {
 }
 
 .manifest__title-line {
-  margin-top: 0.06em;
+  margin-top: 0.18em;
   white-space: nowrap;
 }
 
@@ -201,7 +199,7 @@ body {
   display: block;
   width: min(22rem, 62vw);
   height: 0;
-  margin: clamp(1.65rem, 3.5vw, 2.35rem) 0 clamp(1.55rem, 3.2vw, 2.15rem);
+  margin: clamp(2.85rem, 6vw, 4.25rem) 0;
   border: 0;
   border-top: 1px solid rgba(17, 17, 17, 0.28);
 }
@@ -213,17 +211,17 @@ body {
   font-size: clamp(1.05rem, 2.2vw, 1.28rem);
   font-style: normal;
   font-weight: 400;
-  line-height: 1.4;
+  line-height: 1.45;
   text-align: center;
   color: var(--ow-accent);
 }
 
 .manifest__note {
-  margin: 0.35rem 0 0;
+  margin: 0.55rem 0 0;
   max-width: 30rem;
   justify-self: center;
   font-size: clamp(0.9rem, 1.5vw, 1rem);
-  line-height: 1.55;
+  line-height: 1.6;
   text-align: center;
   color: #1a1a1a;
 }
