@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { Caveat, Libre_Baskerville, Montserrat } from "next/font/google";
+import {
+  Caveat,
+  Cormorant_Garamond,
+  Libre_Baskerville,
+  Montserrat,
+} from "next/font/google";
 import "./globals.css";
 
 const montserrat = Montserrat({
@@ -24,6 +29,15 @@ const baskerville = Libre_Baskerville({
   display: "swap",
 });
 
+/* Najbliższy darmowy odpowiednik Garamond Premier Pro Display (Adobe) */
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
+  subsets: ["latin", "latin-ext"],
+  weight: ["300", "400", "500", "600"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "Stowarzyszenie Ochotnicy Wolności",
   description:
@@ -34,7 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pl"
-      className={`${montserrat.variable} ${caveat.variable} ${baskerville.variable} h-full antialiased`}
+      className={`${montserrat.variable} ${caveat.variable} ${baskerville.variable} ${cormorant.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-white font-sans text-[var(--ow-text)]">
         {children}

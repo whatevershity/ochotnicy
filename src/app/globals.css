@@ -51,6 +51,7 @@
   --font-sans: var(--font-montserrat);
   --font-script: var(--font-caveat);
   --font-serif: var(--font-baskerville);
+  --font-display: var(--font-cormorant);
 }
 
 html {
@@ -181,17 +182,18 @@ body {
   justify-self: center;
   width: 100%;
   max-width: 100%;
-  font-size: clamp(2.1rem, 7vw, 4.75rem);
-  font-weight: 400;
-  line-height: 1.08;
-  letter-spacing: 0.03em;
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2.35rem, 8vw, 5.25rem);
+  font-weight: 300;
+  line-height: 0.98;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   text-align: center;
-  color: #111;
+  color: #181818;
 }
 
 .manifest__title-line {
-  margin-top: 0.12em;
+  margin-top: 0.06em;
   white-space: nowrap;
 }
 
@@ -204,25 +206,26 @@ body {
   border-top: 1px solid rgba(17, 17, 17, 0.28);
 }
 
-.manifest__lead {
+.manifest__red {
   margin: 0;
-  max-width: 36rem;
+  max-width: 28rem;
   justify-self: center;
-  font-size: clamp(0.98rem, 1.85vw, 1.18rem);
+  font-size: clamp(1.05rem, 2.2vw, 1.28rem);
   font-style: normal;
   font-weight: 400;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--ow-accent);
+}
+
+.manifest__note {
+  margin: 0.35rem 0 0;
+  max-width: 30rem;
+  justify-self: center;
+  font-size: clamp(0.9rem, 1.5vw, 1rem);
   line-height: 1.55;
   text-align: center;
   color: #1a1a1a;
-}
-
-.manifest__lead-a,
-.manifest__lead-b {
-  display: block;
-}
-
-.manifest__lead-a {
-  color: var(--ow-accent);
 }
 
 @media (max-width: 480px) {
@@ -233,16 +236,11 @@ body {
 
   .manifest__title {
     letter-spacing: 0.01em;
-    font-size: clamp(1.85rem, 9.5vw, 2.6rem);
+    font-size: clamp(2rem, 10vw, 2.85rem);
   }
 
   .manifest__title-line {
     white-space: nowrap;
-  }
-
-  .manifest__lead {
-    max-width: 20.5rem;
-    font-size: clamp(0.92rem, 3.6vw, 1.02rem);
   }
 }
 
