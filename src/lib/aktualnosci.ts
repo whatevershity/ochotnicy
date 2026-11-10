@@ -8,6 +8,7 @@ export type Aktualnosc = {
   date: string; // ISO YYYY-MM-DD
   excerpt: string;
   image: string; // ścieżka w /public
+  source?: string; // oryginalny URL ze starej strony (import)
   body: string;
 };
 
@@ -44,6 +45,7 @@ export function getAllAktualnosci(): Aktualnosc[] {
       date: String(data.date ?? "1970-01-01"),
       excerpt: String(data.excerpt ?? ""),
       image: String(data.image ?? DEFAULT_IMAGE),
+      source: data.source ? String(data.source) : undefined,
       body: content.trim(),
     } satisfies Aktualnosc;
   });

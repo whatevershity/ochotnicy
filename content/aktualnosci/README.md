@@ -2,6 +2,8 @@
 
 Klient może sam dodawać aktualności: **jeden plik Markdown = jedna aktualność**.
 
+Część wpisów została zaimportowana ze starej strony (`source` w nagłówku = oryginalny URL). Nie zmyślamy treści — tylko to, co było na ochotnicywolnosci.org.
+
 ## Kroki
 
 1. Skopiuj plik `_SZABLON.md` i nazwij go po angielsku/slugiem, np. `spotkanie-w-urzedzie.md`  
