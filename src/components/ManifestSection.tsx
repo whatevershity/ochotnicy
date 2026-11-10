@@ -16,7 +16,7 @@ export function ManifestSection() {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center opacity-[0.2] brightness-[1.18] contrast-[0.95] saturate-[0.4]"
+          className="object-cover object-center opacity-[0.44] brightness-[1.18] contrast-[0.95] saturate-[0.4]"
         />
         <div className="absolute inset-0 bg-[#fafaf7]/66" />
       </div>
