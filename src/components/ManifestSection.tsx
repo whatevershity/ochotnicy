@@ -91,9 +91,8 @@ export function ManifestSection() {
         />
 
         <p className="manifest__lead manifest__reveal manifest__reveal--lead">
-          Naszym celem jest{" "}
           <span className="manifest__lead-red">
-            przywracanie pamięci o ludziach, organizacjach i ruchach
+            Przywracamy pamięć o osobach, organizacjach i ruchach
           </span>
           , które zostały pominięte lub wyparte z głównego nurtu narracji
           historycznej.
