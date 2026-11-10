@@ -2,7 +2,7 @@
 title: "Współpraca z Departamentem Sprawiedliwości Katalonii"
 date: "2023-11-19"
 excerpt: "Przedstawiciel naszego stowarzyszenia Jeremi Galdamez odbył spotkanie w Departamencie Sprawiedliwości Katalonii z przedstawicielami wydziału Pamięci Demokratycznej: dyrektorem Alfonsem Aragonesesem oraz Jordim Martim Ruedą."
-image: "/aktualnosci/wspolpraca-z-departamentem-sprawiedliwosci-katalonii.png"
+image: "/aktualnosci/wspolpraca-z-departamentem-sprawiedliwosci-katalonii.jpg"
 source: "https://www.ochotnicywolnosci.org/wspolpraca-z-departamentem-sprawiedliwosci-katalonii/"
 ---
 

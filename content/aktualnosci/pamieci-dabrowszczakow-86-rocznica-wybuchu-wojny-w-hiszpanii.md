@@ -2,7 +2,7 @@
 title: "Pamięci Dąbrowszczaków – 86. rocznica wybuchu wojny w Hiszpanii"
 date: "2022-07-02"
 excerpt: "W 86. rocznicę wybuchu hiszpańskiej wojny domowej upamiętnimy Dąbrowszczaków – antyfaszystki i antyfaszystów z Polski, którzy pod hasłem „za wolność Waszą i naszą” walczyli w obronie II Republiki Hiszpańskiej i klasy pracującej, z przestrogą, że „jeśli dziś padnie Madryt,…"
-image: "/aktualnosci/pamieci-dabrowszczakow-86-rocznica-wybuchu-wojny-w-hiszpanii.png"
+image: "/aktualnosci/pamieci-dabrowszczakow-86-rocznica-wybuchu-wojny-w-hiszpanii.jpg"
 source: "https://www.ochotnicywolnosci.org/pamieci-dabrowszczakow-86-rocznica-wybuchu-wojny-w-hiszpanii/"
 ---
 

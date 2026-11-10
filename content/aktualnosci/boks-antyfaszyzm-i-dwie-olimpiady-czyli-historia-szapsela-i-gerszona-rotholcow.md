@@ -2,7 +2,7 @@
 title: "Boks, antyfaszyzm i dwie olimpiady, czyli historia Szapsela i Gerszona Rotholców."
 date: "2022-11-18"
 excerpt: "W ramach festiwalu Miasteczka Poznań odbędzie się spotkanie z Jeremim Galdamezem ze Stowarzyszenia Ochotnicy Wolności, który przedstawi historię pt. “Boks, antyfaszyzm i dwie olimpiady, czyli historia Szapsela i Gerszona Rotholców” o dwóch braciach Rotholcach, żydowskich…"
-image: "/aktualnosci/boks-antyfaszyzm-i-dwie-olimpiady-czyli-historia-szapsela-i-gerszona-rotholcow.png"
+image: "/aktualnosci/boks-antyfaszyzm-i-dwie-olimpiady-czyli-historia-szapsela-i-gerszona-rotholcow.jpg"
 source: "https://www.ochotnicywolnosci.org/boks-antyfaszyzm-i-dwie-olimpiady-czyli-historia-szapsela-i-gerszona-rotholcow/"
 ---
 

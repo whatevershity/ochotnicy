@@ -2,7 +2,7 @@
 title: "“Dramat Brygad Międzynarodowych” | pokaz filmu"
 date: "2023-06-29"
 excerpt: "Gdy w 1936 roku wybucha w Hiszpanii wojna domowa, przybywają do niej tysiące ochotników i ochotniczek z całego świata, żeby bronić demokratycznej republiki przed zbuntowaną generalicją utożsamianą z siłami faszystowskimi…"
-image: "/aktualnosci/dramat-brygad-miedzynarodowych-pokaz-filmu.png"
+image: "/aktualnosci/dramat-brygad-miedzynarodowych-pokaz-filmu.jpg"
 source: "https://www.ochotnicywolnosci.org/dramat-brygad-miedzynarodowych-pokaz-filmu/"
 ---
 

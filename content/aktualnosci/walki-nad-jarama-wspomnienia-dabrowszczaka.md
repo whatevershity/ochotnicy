@@ -4,7 +4,7 @@ date: "2023-02-13"
 excerpt: "Wspomnienia Dąbrowszczaka Jana Bernarda dotyczące walk polskiego batalionu im. Jarosława Dąbrowskiego nad rzeką Jarama w lutym 1937 roku.
 
 “Było to 8 lutego 1937. Z rana przeprowadziliśmy manewry polowe za Argandą w obecności generała…”"
-image: "/aktualnosci/walki-nad-jarama-wspomnienia-dabrowszczaka.png"
+image: "/aktualnosci/walki-nad-jarama-wspomnienia-dabrowszczaka.jpg"
 source: "https://www.ochotnicywolnosci.org/walki-nad-jarama-wspomnienia-dabrowszczaka/"
 ---
 

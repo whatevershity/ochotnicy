@@ -2,7 +2,7 @@
 title: "Pamięć i polityka historyczna w Hiszpanii – Rozmowa"
 date: "2022-07-08"
 excerpt: "Społeczna i polityczna pamięć wokół hiszpańskiej wojny domowej 1936-1939 i nieomal czterdziestu lat frankistowskiej dyktatury, a także wytwarzana wokół nich polityka historyczna stanowi dziś przedmiot sporu w hiszpańskim społeczeństwie i dyskusji politycznych jak nigdy wcześniej…"
-image: "/aktualnosci/pamiec-i-polityka-historyczna-w-hiszpanii-rozmowa.png"
+image: "/aktualnosci/pamiec-i-polityka-historyczna-w-hiszpanii-rozmowa.jpg"
 source: "https://www.ochotnicywolnosci.org/pamiec-i-polityka-historyczna-w-hiszpanii-rozmowa/"
 ---
 

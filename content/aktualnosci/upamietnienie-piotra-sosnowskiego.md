@@ -2,7 +2,7 @@
 title: "Upamiętnienie Piotra Sosnowskiego"
 date: "2023-11-19"
 excerpt: "19 listopada 2023 w miejscu pamięci bitwy nad Ebro Les Camposines w prowincji Tarragona odbyła się coroczna uroczystość odsłonięcia kolejnych tablic z nazwiskami hiszpańskich żołnierzy i interbrygadzistów poległych w tej bitwie."
-image: "/aktualnosci/upamietnienie-piotra-sosnowskiego.png"
+image: "/aktualnosci/upamietnienie-piotra-sosnowskiego.jpg"
 source: "https://www.ochotnicywolnosci.org/upamietnienie-piotra-sosnowskiego/"
 ---
 

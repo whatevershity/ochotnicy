@@ -2,7 +2,7 @@
 title: "Pamięci Dąbrowszczaków"
 date: "2023-06-29"
 excerpt: "W przededniu 87. rocznicy wybuchu hiszpańskiej wojny domowej upamiętnimy Dąbrowszczaków – antyfaszystki i antyfaszystów z Polski, którzy pod hasłem „za wolność Waszą i naszą” walczyli w obronie II Republiki Hiszpańskiej i klasy pracującej, z przestrogą, że „jeśli dziś padnie…"
-image: "/aktualnosci/pamieci-dabrowszczakow.png"
+image: "/aktualnosci/pamieci-dabrowszczakow.jpg"
 source: "https://www.ochotnicywolnosci.org/pamieci-dabrowszczakow/"
 ---
 
