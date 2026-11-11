@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { connection } from "next/server";
 import { headers } from "next/headers";
 import { getIdentity } from "../../../cursor/identity";
 import { AdminPostForm } from "@/components/AdminPostForm";
@@ -8,9 +9,11 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
+/** Panel wymaga identity / headers — nie prerenderuj. */
 export const instant = false;
 
 export default async function AdminPage() {
+  await connection();
   const headerList = await headers();
   const identity = await getIdentity(headerList);
 

@@ -23,9 +23,10 @@ export async function GET(
     return new Response("Not found", { status: 404 });
   }
 
-  const bytes = Buffer.isBuffer(row.image_bytes)
-    ? row.image_bytes
-    : Buffer.from(row.image_bytes);
+  const raw = row.image_bytes;
+  const bytes = new Uint8Array(
+    Buffer.isBuffer(raw) ? raw : Buffer.from(raw),
+  );
 
   return new Response(bytes, {
     headers: {

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import {
   formatAktualnoscDate,
@@ -12,12 +13,11 @@ export const instant = false;
 
 export async function generateStaticParams() {
   const posts = await getPagedAktualnosci();
-  return posts
-    .filter((p) => !p.fromDb)
-    .map((p) => ({ slug: p.slug }));
+  return posts.filter((p) => !p.fromDb).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: Props) {
+  await connection();
   const { slug } = await params;
   const post = await getAktualnosc(slug);
   if (!post) return { title: "Aktualność" };
@@ -28,6 +28,7 @@ export async function generateMetadata({ params }: Props) {
 }
 
 export default async function AktualnoscPage({ params }: Props) {
+  await connection();
   const { slug } = await params;
   const post = await getAktualnosc(slug);
   if (!post) notFound();

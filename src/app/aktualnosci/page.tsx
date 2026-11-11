@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { connection } from "next/server";
 import {
   formatAktualnoscDate,
   getAllAktualnosci,
@@ -11,10 +12,10 @@ export const metadata = {
   description: "Najnowsze działania, upamiętnienia i wydarzenia stowarzyszenia.",
 };
 
-/** Lista łączy Markdown + bazę — nie da się jej zprerenderować na sztywno. */
 export const instant = false;
 
 export default async function AktualnosciPage() {
+  await connection();
   const posts = await getAllAktualnosci();
 
   return (

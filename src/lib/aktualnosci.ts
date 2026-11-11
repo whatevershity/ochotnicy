@@ -89,6 +89,13 @@ function getFileAktualnosci(): Aktualnosc[] {
 }
 
 async function getDbAktualnosci(): Promise<Aktualnosc[]> {
+  // Przy `next build` bez DATABASE_URL nie odpalaj PGlite (Date.now → błąd prerenderu).
+  if (
+    !process.env.DATABASE_URL?.trim() &&
+    process.env.NEXT_PHASE === "phase-production-build"
+  ) {
+    return [];
+  }
   try {
     const rows = await sql<DbPost>(
       `select id, slug, title, date, excerpt, body, kind, list_only,
