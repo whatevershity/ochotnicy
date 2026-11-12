@@ -60,17 +60,12 @@ function NewsCard({ post }: { post: Aktualnosc }) {
         <h3 className="news__card-title">
           <Link href={`/aktualnosci/${post.slug}`}>{post.title}</Link>
         </h3>
-        <p className="news__excerpt">
-          {post.excerpt}
-          {more ? (
-            <>
-              {" "}
-              <Link href={`/aktualnosci/${post.slug}`} className="news__more-inline">
-                czytaj dalej
-              </Link>
-            </>
-          ) : null}
-        </p>
+        <p className="news__excerpt">{post.excerpt}</p>
+        {more ? (
+          <Link href={`/aktualnosci/${post.slug}`} className="news__more-inline">
+            czytaj dalej
+          </Link>
+        ) : null}
       </article>
     </li>
   );
