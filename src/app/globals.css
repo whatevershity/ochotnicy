@@ -887,7 +887,7 @@ body {
   white-space: normal;
 }
 
-/* Sekcja 3: granatowe tło + karta (tytuł, tekst, obrys) — wersja „reka” w versions */
+/* Sekcja 3: granatowe tło + szersza karta (tytuł L, tekst, obrys R) */
 .historia {
   --lead-size: clamp(1.2rem, 2.15vw, 1.85rem);
   --historia-shadow-1: 0 1px 0 color-mix(in srgb, var(--ow-navy) 4%, transparent);
@@ -896,11 +896,11 @@ body {
   z-index: 1;
   width: 100%;
   margin-top: clamp(4.5rem, 10vw, 7.5rem);
-  /* miejsce na wystającą głowę i stopę */
+  /* miejsce na wystającą głowę (góra) i stopę (dół) */
   padding:
-    calc(3.25 * var(--lead-size))
+    calc(4 * var(--lead-size))
     clamp(1.25rem, 4vw, 2.5rem)
-    calc(3 * var(--lead-size));
+    calc(3.5 * var(--lead-size));
   overflow: visible;
   background: var(--ow-navy);
 }
@@ -911,44 +911,23 @@ body {
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
+  /* wrażenie przesuwania jak na starej stronie */
+  background-image: url("/brand/historia/tlo-granat.jpg");
+  background-size: cover;
+  background-position: center 35%;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
 }
 
 .historia__bg-img {
-  object-fit: cover;
-  object-position: center 35%;
-  /* fixed = wrażenie przesuwania przy scrollu (jak na starej stronie) */
-  /* na iOS i tak często pada do scroll — to OK */
-  transform: scale(1.04);
-  filter: grayscale(0.15) contrast(1.05);
-}
-
-@supports (background-attachment: fixed) {
-  .historia__bg {
-    background-image: url("/brand/historia/tlo-granat.jpg");
-    background-size: cover;
-    background-position: center 35%;
-    background-attachment: fixed;
-    background-repeat: no-repeat;
-  }
-
-  .historia__bg-img {
-    display: none;
-  }
+  display: none;
 }
 
 .historia__bg-shade {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--ow-navy) 78%, transparent) 0%,
-      color-mix(in srgb, var(--ow-navy) 68%, transparent) 45%,
-      color-mix(in srgb, var(--ow-navy) 82%, transparent) 100%
-    ),
-    color-mix(in srgb, var(--ow-navy) 35%, transparent);
-  mix-blend-mode: normal;
+  background: color-mix(in srgb, var(--ow-navy) 62%, transparent);
 }
 
 .historia__inner {
@@ -957,7 +936,7 @@ body {
   display: flex;
   justify-content: center;
   width: 100%;
-  max-width: 72rem;
+  max-width: 78rem;
   margin-inline: auto;
   overflow: visible;
 }
@@ -968,13 +947,14 @@ body {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  /* szerszy kontener opisu */
-  width: min(100%, 46rem);
+  /* wyraźnie szerszy kontener tekstu */
+  width: min(100%, 54rem);
   max-width: 100%;
   margin: 0;
+  /* góra krótsza — głowa obrysu wychodzi ponad kartę */
   padding:
-    clamp(1.5rem, 3vw, 2.15rem)
-    clamp(2rem, 4.5vw, 3.4rem)
+    clamp(1.15rem, 2.4vw, 1.55rem)
+    clamp(2.25rem, 5vw, 3.75rem)
     clamp(1.85rem, 3.4vw, 2.55rem);
   background: #fff;
   border: 1px solid color-mix(in srgb, var(--ow-navy) 10%, transparent);
@@ -989,8 +969,8 @@ body {
   z-index: 1;
   margin: 0 0 clamp(1.5rem, 3.2vw, 2.15rem);
   width: 100%;
-  max-width: min(100%, 18ch);
-  padding-right: 28%;
+  max-width: none;
+  padding-right: min(42%, 16rem);
   font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   font-size: clamp(1.85rem, 3.6vw, 2.65rem);
   font-weight: 500;
@@ -1007,22 +987,23 @@ body {
   position: relative;
   z-index: 1;
   padding: 0;
+  padding-right: min(34%, 13rem);
   min-width: 0;
   width: 100%;
   overflow: visible;
 }
 
-/* Obrys na całej karcie — głowa, ręka i stopa wystają; biel + kreska + cień */
+/* Obrys PO PRAWEJ — głowa / ręka / stopa wystają poza kartę */
 .historia__obrys-wrap {
   position: absolute;
   z-index: 0;
-  /* po prawej jak w wersji reka — ręka wystaje w prawo */
-  left: 48%;
-  top: 50%;
-  transform: translate(-12%, -50%);
+  left: auto;
+  right: -7%;
+  top: 48%;
+  transform: translate(0, -50%);
   display: grid;
   justify-items: start;
-  height: calc(100% + (8 * var(--lead-size)));
+  height: calc(100% + (10 * var(--lead-size)));
   width: auto;
   pointer-events: none;
   filter:
@@ -1131,13 +1112,21 @@ body {
     padding-inline: clamp(1rem, 4vw, 1.35rem);
   }
 
+  .historia__bg {
+    background-attachment: scroll;
+  }
+
   .historia__card {
     width: 100%;
     padding-inline: clamp(1.15rem, 4vw, 1.75rem);
   }
 
   .historia__title {
-    max-width: none;
+    padding-right: 36%;
+  }
+
+  .historia__copy {
+    padding-right: 28%;
   }
 
   .historia__label {
@@ -1148,9 +1137,8 @@ body {
   }
 
   .historia__obrys-wrap {
-    left: 42%;
-    transform: translate(-18%, -50%);
-    height: calc(100% + (7 * var(--lead-size)));
+    right: -4%;
+    height: calc(100% + (8 * var(--lead-size)));
   }
 
   .historia__obrys--stroke {
