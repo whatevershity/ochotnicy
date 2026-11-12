@@ -1021,11 +1021,15 @@ body {
 }
 
 .historia__obrys--fill {
+  z-index: 0;
   opacity: 1;
 }
 
+/* kreska ciemna (nie biała) — PNG ma słabe alpha, bez tego ginie na bieli */
 .historia__obrys--stroke {
-  opacity: 0.5;
+  z-index: 1;
+  opacity: 1;
+  filter: brightness(0);
 }
 
 .historia__lead-block {
@@ -1130,9 +1134,6 @@ body {
     transform: translate(-16%, calc(-50% - 10px));
   }
 
-  .historia__obrys--stroke {
-    opacity: 0.42;
-  }
 }
 
 /* —— Archive photos behind section copy (static, ~22% opacity) —— */
