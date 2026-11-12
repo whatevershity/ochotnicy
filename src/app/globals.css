@@ -902,7 +902,7 @@ body {
 .historia__stage {
   display: grid;
   grid-template-columns: 15rem 34rem;
-  column-gap: calc(0.85rem + 6px);
+  column-gap: calc(0.85rem + 16px);
   align-items: stretch;
   width: max-content;
   max-width: 100%;
@@ -959,7 +959,7 @@ body {
   top: 50%;
   transform: translate(-20%, calc(-50% - 3px));
   /* to samo miejsce; tylko trochę większy (+5px) */
-  height: calc(100% + 2.5rem + 15px);
+  height: calc(100% + 2.5rem + 25px);
   width: auto;
   max-width: none;
   object-fit: contain;
