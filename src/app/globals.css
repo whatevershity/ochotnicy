@@ -968,8 +968,8 @@ body {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  /* trochę szerszy kontener opisu — łatwiej zmieścić obrys */
-  width: min(100%, 40.5rem);
+  /* szerszy kontener opisu */
+  width: min(100%, 46rem);
   max-width: 100%;
   margin: 0;
   padding:
