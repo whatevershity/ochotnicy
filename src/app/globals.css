@@ -895,13 +895,14 @@ body {
   width: 100%;
   max-width: none;
   margin-top: clamp(2rem, 5vw, 3.5rem);
+  padding-block: 2px;
   overflow: visible;
 }
 
 .historia__stage {
   display: grid;
   grid-template-columns: 15rem 34rem;
-  column-gap: 0.85rem;
+  column-gap: calc(0.85rem + 2px);
   align-items: stretch;
   width: max-content;
   max-width: 100%;
@@ -914,7 +915,7 @@ body {
   padding: 0;
   display: grid;
   grid-template-rows: repeat(4, minmax(0, 1fr));
-  gap: 0.35rem;
+  gap: calc(0.35rem + 2px);
   height: 100%;
   min-height: 0;
   align-self: stretch;
@@ -957,7 +958,8 @@ body {
   left: 42%;
   top: 50%;
   transform: translate(-20%, calc(-50% - 3px));
-  height: calc(100% + 2.5rem);
+  /* to samo miejsce; tylko trochę większy (+5px) */
+  height: calc(100% + 2.5rem + 5px);
   width: auto;
   max-width: none;
   object-fit: contain;
