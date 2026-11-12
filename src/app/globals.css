@@ -844,24 +844,16 @@ body {
   margin-bottom: 0;
 }
 
-/* Blok media: mapa zahacza o zdjęcie; zdjęcie w lewo; podpis obok z prawej */
-.dabrow__media {
-  position: relative;
-  grid-column: 1 / -1;
-  width: 100%;
-  margin-top: clamp(0.5rem, 2vw, 1.25rem);
-}
-
+/* Mapa pod tekstem sekcji 2 — lekko zahacza o górę zdjęcia (jak Texas na zielonym) */
 .dabrow__map {
   pointer-events: none;
-  position: absolute;
+  position: relative;
   z-index: 2;
-  /* pod tekstem aside, lekko zahacza o lewą krawędź zdjęcia */
-  left: clamp(1rem, 5vw, 4rem);
-  top: -18%;
-  bottom: auto;
-  width: min(46vw, 26rem);
-  opacity: 0.38;
+  grid-column: 2 / span 5;
+  width: min(100%, 22rem);
+  margin: -4.5rem 0 -6.5rem;
+  justify-self: start;
+  opacity: 0.34;
 }
 
 .dabrow__map-img {
@@ -873,14 +865,14 @@ body {
 .dabrow__photo {
   position: relative;
   z-index: 1;
+  grid-column: 1 / span 9;
   display: grid;
-  grid-template-columns: minmax(0, min(58vw, 42rem)) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
   column-gap: 0.75rem;
   margin: 0;
   width: 100%;
-  max-width: none;
-  justify-content: start;
+  max-width: min(58vw, 42rem);
   justify-self: start;
 }
 
@@ -953,7 +945,8 @@ body {
 @media (max-width: 860px) {
   .dabrow__lead-block,
   .dabrow__aside,
-  .dabrow__media,
+  .dabrow__map,
+  .dabrow__photo,
   .dabrow__who {
     grid-column: 1 / -1;
     max-width: none;
@@ -962,13 +955,13 @@ body {
 
   .dabrow__map {
     width: min(70vw, 18rem);
-    opacity: 0.32;
-    left: 0;
-    top: -12%;
+    opacity: 0.3;
+    margin: 0.5rem 0 -3.5rem;
   }
 
   .dabrow__photo {
     grid-template-columns: minmax(0, 1fr) auto;
+    max-width: none;
   }
 
   .dabrow__label,
