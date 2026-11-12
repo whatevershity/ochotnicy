@@ -1,7 +1,9 @@
 import Image from "next/image";
 
-const LEAD =
-  "W centrum naszego zainteresowania znajdują się Dąbrowszczacy – antyfaszystki i antyfaszyści z Polski, którzy jako ochotniczki i ochotnicy wzięli udział w hiszpańskiej wojnie domowej (1936-1939) walcząc z faszyzmem w obronie Republiki Hiszpańskiej.";
+const LEAD_BEFORE =
+  "W centrum naszego zainteresowania znajdują się ";
+const LEAD_AFTER =
+  " – antyfaszystki i antyfaszyści z Polski, którzy jako ochotniczki i ochotnicy wzięli udział w hiszpańskiej wojnie domowej (1936-1939) walcząc z faszyzmem w obronie Republiki Hiszpańskiej.";
 
 const ASIDE = [
   "Nasza działalność rozpoczęła się w 2015 roku od inicjatywy „Łapy precz od ul. Dąbrowszczaków”, której celem było powstrzymanie zmiany nazwy ulicy w ramach tzw. dekomunizacji. Organizowaliśmy protesty, debaty, pokazy filmowe, wydarzenia rocznicowe, zbiórki podpisów oraz działania na rzecz przywracania pamięci o Dąbrowszczakach, współpracując również z organizacjami zagranicznymi.",
@@ -19,8 +21,8 @@ const HISTORIA_BODY = [
 ] as const;
 
 /**
- * Sekcja 2: „o nas” + opis; zdjęcie onas z podpisem muzealnym obok;
- * pod zdjęciem: „historia” + kim byli Dąbrowszczacy.
+ * Sekcja 2: „o nas” + oznaczenie Dąbrowszczacy (hover → link do #historia);
+ * zdjęcie onas z podpisem; pod zdjęciem: historia.
  */
 export function DabrowszczacySection() {
   return (
@@ -33,7 +35,15 @@ export function DabrowszczacySection() {
         <div className="dabrow__lead-block">
           <p className="dabrow__label">o nas</p>
           <h2 id="dabrowszczacy-heading" className="dabrow__lead">
-            {LEAD}
+            {LEAD_BEFORE}
+            <span className="dabrow__mark">
+              <span className="dabrow__mark-pin" aria-hidden="true" />
+              <span className="dabrow__mark-word">Dąbrowszczacy</span>
+              <a href="#historia" className="dabrow__mark-hint">
+                Kim byli Dąbrowszczacy?
+              </a>
+            </span>
+            {LEAD_AFTER}
           </h2>
         </div>
 

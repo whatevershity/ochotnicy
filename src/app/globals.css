@@ -759,7 +759,7 @@ body {
   }
 }
 
-/* —— Sekcja 2: opis + obrys Hiszpanii; zdjęcie pod tekstem; kim byli… —— */
+/* —— Sekcja 2: o nas + oznaczenie; zdjęcie; historia —— */
 .dabrow {
   --dabrow-side: clamp(3.75rem, 10vw, 7rem);
   position: relative;
@@ -821,6 +821,82 @@ body {
   letter-spacing: 0.01em;
   color: #181818;
   text-wrap: pretty;
+}
+
+/* Oznaczenie jak na mapie: inverted vs. niebieski pin → jasne tło + navy */
+.dabrow__mark {
+  position: relative;
+  display: inline-block;
+  vertical-align: baseline;
+  margin: 0 0.05em;
+  padding-top: 0.55em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.dabrow__mark-pin {
+  position: absolute;
+  left: 50%;
+  top: 0.08em;
+  width: 0;
+  height: 0;
+  border-left: 0.32em solid transparent;
+  border-right: 0.32em solid transparent;
+  border-top: 0.42em solid var(--ow-navy);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.dabrow__mark-word {
+  display: inline-block;
+  padding: 0.12em 0.38em 0.18em;
+  background: #fff;
+  color: var(--ow-navy);
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-size: 1.05em;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ow-navy) 18%, transparent);
+}
+
+.dabrow__mark-hint {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 0.35rem);
+  z-index: 3;
+  width: max-content;
+  max-width: 11rem;
+  margin: 0;
+  padding: 0;
+  transform: translateX(-50%);
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  line-height: 1.4;
+  color: rgba(24, 24, 24, 0.48);
+  text-decoration: none;
+  text-align: center;
+  white-space: normal;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.18s ease, visibility 0.18s ease;
+}
+
+.dabrow__mark:hover .dabrow__mark-hint,
+.dabrow__mark:focus-within .dabrow__mark-hint {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.dabrow__mark-hint:hover,
+.dabrow__mark-hint:focus-visible {
+  color: var(--ow-navy);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 .dabrow__aside {
