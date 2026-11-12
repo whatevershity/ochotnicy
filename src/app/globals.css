@@ -769,23 +769,6 @@ body {
   overflow: clip;
 }
 
-.dabrow__map {
-  pointer-events: none;
-  position: absolute;
-  z-index: 0;
-  /* nachodzi na tekst „o nas” / aside — watermark */
-  top: 6%;
-  left: 4%;
-  width: min(58vw, 34rem);
-  opacity: 0.11;
-}
-
-.dabrow__map-img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
 .dabrow__inner {
   position: relative;
   z-index: 1;
@@ -861,14 +844,47 @@ body {
   margin-bottom: 0;
 }
 
-/* większe zdjęcie; podpis w prawym dolnym rogu kadru */
+/* Blok media: mapa zahacza o zdjęcie; zdjęcie w lewo; podpis obok z prawej */
+.dabrow__media {
+  position: relative;
+  grid-column: 1 / -1;
+  width: 100%;
+  margin-top: clamp(0.5rem, 2vw, 1.25rem);
+}
+
+.dabrow__map {
+  pointer-events: none;
+  position: absolute;
+  z-index: 2;
+  /* pod tekstem aside, lekko zahacza o lewą krawędź zdjęcia */
+  left: clamp(0.5rem, 4vw, 3rem);
+  bottom: clamp(2.5rem, 8vw, 5.5rem);
+  width: min(38vw, 22rem);
+  opacity: 0.22;
+}
+
+.dabrow__map-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .dabrow__photo {
   position: relative;
-  grid-column: 2 / span 10;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, min(58vw, 42rem)) auto;
+  align-items: end;
+  column-gap: 0.75rem;
   margin: 0;
   width: 100%;
-  max-width: 56rem;
-  justify-self: center;
+  max-width: none;
+  justify-content: start;
+  justify-self: start;
+}
+
+.dabrow__photo-frame {
+  min-width: 0;
 }
 
 .dabrow__photo-img {
@@ -880,35 +896,39 @@ body {
 }
 
 .dabrow__photo-cap {
-  position: absolute;
-  right: 0.65rem;
-  bottom: 0.55rem;
-  margin: 0;
-  padding: 0.15rem 0.35rem;
+  position: static;
+  margin: 0 0 0.15rem;
+  padding: 0;
+  max-width: 7.5rem;
   font-family: var(--font-montserrat), "Montserrat", sans-serif;
   font-size: 0.62rem;
   font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: lowercase;
-  color: rgba(255, 255, 255, 0.92);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
-  background: transparent;
+  line-height: 1.35;
+  color: rgba(24, 24, 24, 0.5);
+  text-shadow: none;
+  white-space: nowrap;
 }
 
 @media (max-width: 860px) {
   .dabrow__lead-block,
   .dabrow__aside,
-  .dabrow__photo {
+  .dabrow__media {
     grid-column: 1 / -1;
     max-width: none;
     margin-left: 0;
   }
 
   .dabrow__map {
-    width: min(88vw, 24rem);
-    opacity: 0.1;
-    top: 3%;
-    left: -6%;
+    width: min(62vw, 16rem);
+    opacity: 0.18;
+    left: 0;
+    bottom: 4.5rem;
+  }
+
+  .dabrow__photo {
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 
   .dabrow__label {

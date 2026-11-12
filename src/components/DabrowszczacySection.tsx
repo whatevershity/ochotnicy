@@ -10,9 +10,8 @@ const ASIDE = [
 ] as const;
 
 /**
- * Sekcja 2: „o nas” jak wcześniej + opis + obrys Hiszpanii;
- * większe zdjęcie muralu z podpisem w prawym dolnym rogu kadru.
- * Blok „kim byli…” — czeka na nowy tekst.
+ * Sekcja 2: „o nas” + tekst; mapa Hiszpanii niżej, lekko zahacza o zdjęcie;
+ * mural asymetrycznie w lewo, podpis obok zdjęcia z prawej na dole.
  */
 export function DabrowszczacySection() {
   return (
@@ -21,15 +20,6 @@ export function DabrowszczacySection() {
       aria-labelledby="dabrowszczacy-heading"
       className="dabrow"
     >
-      <div className="dabrow__map" aria-hidden>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/brand/spain-outline.svg"
-          alt=""
-          className="dabrow__map-img"
-        />
-      </div>
-
       <div className="dabrow__inner">
         <div className="dabrow__lead-block">
           <p className="dabrow__label">o nas</p>
@@ -44,20 +34,33 @@ export function DabrowszczacySection() {
           ))}
         </div>
 
-        <figure className="dabrow__photo">
-          <Image
-            src="/brand/mural-no-pasaran.jpg"
-            alt="Mural ¡No Pasarán — Za wolność waszą i naszą, Dąbrowszczacy"
-            width={1536}
-            height={862}
-            className="dabrow__photo-img"
-            sizes="(max-width: 900px) 94vw, 72vw"
-            priority={false}
-          />
-          <figcaption className="dabrow__photo-cap">
-            lorem ipsum, 2025
-          </figcaption>
-        </figure>
+        <div className="dabrow__media">
+          <div className="dabrow__map" aria-hidden>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/spain-outline.png"
+              alt=""
+              className="dabrow__map-img"
+            />
+          </div>
+
+          <figure className="dabrow__photo">
+            <div className="dabrow__photo-frame">
+              <Image
+                src="/brand/mural-no-pasaran.jpg"
+                alt="Mural ¡No Pasarán — Za wolność waszą i naszą, Dąbrowszczacy"
+                width={1536}
+                height={862}
+                className="dabrow__photo-img"
+                sizes="(max-width: 900px) 88vw, 58vw"
+                priority={false}
+              />
+            </div>
+            <figcaption className="dabrow__photo-cap">
+              lorem ipsum, 2025
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
   );
