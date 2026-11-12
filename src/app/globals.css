@@ -958,18 +958,17 @@ body {
 .historia__obrys {
   position: absolute;
   z-index: 0;
-  /* dokładnie wysokość tekstu o Dąbrowszczakach */
-  top: 0;
-  bottom: 0;
-  left: 12%;
-  height: 100%;
+  /* duży obrys — wyraźnie ponad blok tekstu */
+  top: -18%;
+  left: -8%;
+  height: 136%;
   width: auto;
-  max-width: 70%;
+  max-width: none;
   object-fit: contain;
   object-position: center center;
   pointer-events: none;
   user-select: none;
-  opacity: 0.46;
+  opacity: 0.42;
 }
 
 .historia__lead-block {
@@ -1072,9 +1071,10 @@ body {
   }
 
   .historia__obrys {
-    left: 8%;
-    max-width: 72%;
-    opacity: 0.4;
+    top: -12%;
+    left: -6%;
+    height: 124%;
+    opacity: 0.38;
   }
 }
 
