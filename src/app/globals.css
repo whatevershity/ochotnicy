@@ -960,7 +960,7 @@ body {
   top: 50%;
   transform: translate(-20%, calc(-50% - 3px));
   /* ten sam środek; większy, by głowa wystawała ~2 duże litery */
-  height: calc(100% + (4 * var(--lead-size)));
+  height: calc(100% + (8 * var(--lead-size)));
   width: auto;
   max-width: none;
   object-fit: contain;
