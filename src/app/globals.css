@@ -931,25 +931,24 @@ body {
 
 .historia__stage {
   display: grid;
-  grid-template-columns: minmax(5.75rem, 7.25rem) minmax(0, 1fr);
-  column-gap: clamp(1.25rem, 3.5vw, 2.75rem);
-  align-items: stretch;
+  grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr);
+  column-gap: clamp(1.5rem, 4vw, 3.25rem);
+  align-items: start;
 }
 
 .historia__photos {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-rows: repeat(4, minmax(0, 1fr));
-  gap: 0.4rem;
-  align-self: stretch;
-  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  width: 100%;
 }
 
 .historia__photo {
   position: relative;
-  min-height: 0;
+  width: 100%;
   overflow: hidden;
   background: #1a1a1a;
 }
@@ -957,9 +956,9 @@ body {
 .historia__photo-img {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
+  height: auto;
+  object-fit: contain;
+  object-position: center top;
   filter: grayscale(1) contrast(1.06) brightness(0.96);
 }
 
@@ -981,23 +980,24 @@ body {
 .historia__obrys {
   position: absolute;
   z-index: 0;
-  left: 42%;
-  top: 50%;
-  transform: translate(-20%, -50%);
-  height: calc(100% + clamp(2.5rem, 6vw, 4.5rem));
+  left: 18%;
+  top: 28%;
+  transform: translateY(-42%);
+  height: calc(100% + clamp(3rem, 7vw, 5.5rem));
   width: auto;
-  max-width: none;
+  max-width: min(90%, 28rem);
   object-fit: contain;
+  object-position: center top;
   pointer-events: none;
   user-select: none;
-  opacity: 0.5;
+  opacity: 0.52;
 }
 
 .historia__copy-inner {
   position: relative;
   z-index: 1;
-  margin-left: clamp(1.25rem, 4vw, 3.5rem);
-  max-width: 38rem;
+  margin-left: clamp(2.5rem, 8vw, 6.5rem);
+  max-width: 36rem;
 }
 
 .historia__lead-block {
@@ -1010,7 +1010,7 @@ body {
 
 .historia__label {
   float: left;
-  margin: 0 0.55em 0 0;
+  margin: 0 2ch 0 0;
   height: calc(var(--lead-size) * var(--lead-lh));
   display: flex;
   align-items: center;
@@ -1079,12 +1079,12 @@ body {
   }
 
   .historia__stage {
-    grid-template-columns: minmax(4.75rem, 6rem) minmax(0, 1fr);
-    column-gap: 1rem;
+    grid-template-columns: minmax(7.5rem, 10rem) minmax(0, 1fr);
+    column-gap: 1.1rem;
   }
 
   .historia__copy-inner {
-    margin-left: 0.75rem;
+    margin-left: 1.25rem;
   }
 
   .historia__label {
@@ -1095,8 +1095,9 @@ body {
   }
 
   .historia__obrys {
-    left: 55%;
-    opacity: 0.35;
+    left: 8%;
+    top: 22%;
+    opacity: 0.38;
   }
 }
 

@@ -28,19 +28,21 @@ const HISTORIA_BODY = [
 const HISTORIA_PHOTOS = [
   {
     src: "/brand/historia/historia-1.jpg",
-    alt: "Trzech Dąbrowszczaków z uniesionymi pięściami",
+    alt: "Golenie w polowym obozie",
+    width: 1000,
+    height: 1343,
   },
   {
     src: "/brand/historia/historia-2.jpg",
-    alt: "Trzy ochotniczki w czapkach wojskowych",
+    alt: "Ochotnik w kurtce polowej",
+    width: 1000,
+    height: 1323,
   },
   {
     src: "/brand/historia/historia-3.jpg",
-    alt: "Golenie w polowym obozie",
-  },
-  {
-    src: "/brand/historia/historia-4.jpg",
-    alt: "Ochotnik w kurtce polowej",
+    alt: "Trzy ochotniczki w czapkach wojskowych",
+    width: 1000,
+    height: 747,
   },
 ] as const;
 
@@ -110,10 +112,10 @@ export function DabrowszczacySection() {
                   <Image
                     src={photo.src}
                     alt={photo.alt}
-                    width={720}
-                    height={720}
+                    width={photo.width}
+                    height={photo.height}
                     className="historia__photo-img"
-                    sizes="120px"
+                    sizes="(max-width: 860px) 28vw, 14rem"
                   />
                 </li>
               ))}
