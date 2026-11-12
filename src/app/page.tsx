@@ -2,7 +2,6 @@ import { Suspense } from "react";
 import { DabrowszczacySection } from "@/components/DabrowszczacySection";
 import { ManifestSection } from "@/components/ManifestSection";
 import { NewsSection } from "@/components/NewsSection";
-import { SectionThree } from "@/components/SectionThree";
 import { SiteFooter } from "@/components/SiteFooter";
 
 export default function Home() {
@@ -11,7 +10,6 @@ export default function Home() {
       {/* Hero v1 ukryty — plik zostaje w src/components/Hero.tsx */}
       <ManifestSection />
       <DabrowszczacySection />
-      <SectionThree />
       <Suspense
         fallback={
           <section className="news" aria-busy="true">

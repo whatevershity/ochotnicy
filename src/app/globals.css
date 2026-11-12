@@ -1379,7 +1379,20 @@ body {
   color: var(--ow-accent-dark);
 }
 
-.news__title,
+.news__title {
+  margin: 0;
+  width: 100%;
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.85rem, 3.6vw, 2.65rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  color: var(--ow-heading);
+  text-align: left;
+  text-wrap: balance;
+}
+
 .news-page__title {
   margin: 0;
   font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;

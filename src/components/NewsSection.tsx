@@ -21,9 +21,8 @@ export async function NewsSection() {
     >
       <div className="news__inner">
         <header className="news__header">
-          <p className="news__eyebrow">Aktualności</p>
           <h2 id="aktualnosci-heading" className="news__title">
-            Co u nas słychać
+            Zobacz, co robimy!
           </h2>
         </header>
 
