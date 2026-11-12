@@ -887,7 +887,7 @@ body {
   white-space: normal;
 }
 
-/* Sekcja 3: tytuł + klisza pod zdjęciami; warianty w versions */
+/* Sekcja 3: karta z oddechem + czerwony akcent u góry */
 .historia {
   --lead-size: clamp(1.2rem, 2.15vw, 1.85rem);
   grid-column: 1 / -1;
@@ -896,15 +896,38 @@ body {
   align-items: center;
   width: 100%;
   max-width: none;
-  margin-top: clamp(1.15rem, 3.2vw, 2.25rem);
-  padding-block: calc(3 * var(--lead-size) + 0.35rem);
-  padding-top: calc(2 * var(--lead-size) + 0.2rem);
+  /* większy odstęp od sekcji 2 */
+  margin-top: clamp(4.5rem, 10vw, 7.5rem);
+  padding-block: 0;
+  overflow: visible;
+}
+
+.historia__card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: max-content;
+  max-width: 100%;
+  margin: 0;
+  /* oddech wewnątrz; tytuł bliżej góry; dół na wystający obrys */
+  padding:
+    clamp(1.35rem, 2.8vw, 1.85rem)
+    clamp(2rem, 4.5vw, 3.25rem)
+    calc(2.25rem + 3 * var(--lead-size));
+  background: #fff;
+  border: 1px solid color-mix(in srgb, var(--ow-navy) 10%, transparent);
+  border-top: 3px solid var(--ow-accent);
+  border-radius: 0.9rem;
+  box-shadow:
+    0 1px 0 color-mix(in srgb, var(--ow-navy) 4%, transparent),
+    0 14px 36px rgba(1, 22, 39, 0.06);
   overflow: visible;
 }
 
 .historia__title {
-  margin: 0 0 clamp(1.35rem, 3vw, 1.85rem);
-  max-width: min(100%, 42rem);
+  margin: 0 0 clamp(1.75rem, 3.5vw, 2.5rem);
+  width: 100%;
+  max-width: none;
   font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   font-size: clamp(1.85rem, 3.6vw, 2.65rem);
   font-weight: 500;
@@ -918,112 +941,13 @@ body {
 
 .historia__stage {
   display: grid;
-  grid-template-columns: max-content 34rem;
+  grid-template-columns: 15rem 34rem;
   column-gap: calc(0.85rem + 21px);
   align-items: stretch;
   width: max-content;
   max-width: 100%;
+  margin-inline: auto;
   overflow: visible;
-}
-
-/* Sepiowa, lekko poszarpana klisza — zdjęcia 15rem bez zmian */
-.historia__film {
-  --film: #5a3f2a;
-  --film-deep: #3d2a1c;
-  --film-edge: #c9a87a;
-  position: relative;
-  z-index: 0;
-  align-self: stretch;
-  width: 15rem;
-  box-sizing: content-box;
-  padding: 0.42rem 0.78rem;
-  isolation: isolate;
-}
-
-.historia__film::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: -0.2rem -0.12rem -0.28rem;
-  background-color: var(--film-deep);
-  background-image:
-    radial-gradient(
-      circle closest-side,
-      #fafaf7 62%,
-      transparent 64%
-    ),
-    radial-gradient(
-      circle closest-side,
-      #fafaf7 62%,
-      transparent 64%
-    ),
-    linear-gradient(
-      165deg,
-      color-mix(in srgb, var(--film-edge) 35%, var(--film)) 0%,
-      var(--film) 28%,
-      var(--film-deep) 62%,
-      color-mix(in srgb, #2a1c12 70%, var(--film)) 100%
-    );
-  background-size:
-    0.34rem 1.05rem,
-    0.34rem 1.05rem,
-    auto;
-  background-position:
-    0.16rem 0.28rem,
-    calc(100% - 0.16rem) 0.28rem,
-    0 0;
-  background-repeat: repeat-y, repeat-y, no-repeat;
-  box-shadow:
-    inset 0 0 18px rgba(20, 10, 4, 0.35),
-    inset 0 1px 0 color-mix(in srgb, var(--film-edge) 28%, transparent);
-  /* poszarpane krawędzie */
-  clip-path: polygon(
-    0% 1.2%,
-    1.5% 0%,
-    8% 0.6%,
-    14% 0%,
-    22% 0.8%,
-    31% 0.1%,
-    42% 0.7%,
-    55% 0%,
-    67% 0.5%,
-    78% 0%,
-    88% 0.7%,
-    96% 0.2%,
-    100% 1.5%,
-    99.2% 7%,
-    100% 14%,
-    98.8% 22%,
-    100% 31%,
-    99% 42%,
-    100% 53%,
-    98.7% 64%,
-    100% 74%,
-    99.2% 84%,
-    100% 92%,
-    98.5% 98%,
-    96% 100%,
-    88% 99.2%,
-    76% 100%,
-    64% 99.1%,
-    52% 100%,
-    40% 99.3%,
-    28% 100%,
-    16% 99%,
-    7% 100%,
-    1.2% 98.2%,
-    0% 92%,
-    1% 82%,
-    0% 71%,
-    1.2% 60%,
-    0% 48%,
-    1% 36%,
-    0% 24%,
-    1.3% 12%,
-    0% 5%
-  );
-  filter: sepia(0.45) contrast(1.06) saturate(0.9);
-  pointer-events: none;
 }
 
 .historia__photos {
@@ -1036,8 +960,7 @@ body {
   width: 15rem;
   height: 100%;
   min-height: 0;
-  position: relative;
-  z-index: 1;
+  align-self: stretch;
 }
 
 .historia__photo {
@@ -1176,19 +1099,19 @@ body {
     text-indent: 0;
   }
 
+  .historia__card {
+    width: 100%;
+    padding-inline: clamp(1.15rem, 4vw, 1.75rem);
+  }
+
   .historia__stage {
-    grid-template-columns: max-content minmax(0, 1fr);
+    grid-template-columns: minmax(9rem, 11rem) minmax(0, 1fr);
     column-gap: 0.75rem;
     width: 100%;
   }
 
-  .historia__film {
-    width: min(11rem, 32vw);
-    padding-inline: 0.55rem;
-  }
-
   .historia__photos {
-    width: min(11rem, 32vw);
+    width: auto;
   }
 
   .historia__label {
