@@ -19,7 +19,7 @@ const HISTORIA_BODY = [
 ] as const;
 
 /**
- * Sekcja 2: o nas + zdjęcie; sekcja 3: historia (granatowe tło + karta: tytuł, tekst, obrys).
+ * Sekcja 2: o nas + zdjęcie; sekcja 3: historia (granatowe tło + zwykły tekst).
  */
 export function DabrowszczacySection() {
   return (
@@ -63,52 +63,20 @@ export function DabrowszczacySection() {
 
       <div className="historia" id="historia">
         <div className="historia__bg" aria-hidden="true">
-          <Image
-            src="/brand/historia/tlo-granat.jpg"
-            alt=""
-            fill
-            className="historia__bg-img"
-            sizes="100vw"
-            priority={false}
-          />
           <div className="historia__bg-shade" />
         </div>
 
         <div className="historia__inner">
-          <div className="historia__card">
-            <div className="historia__obrys-wrap" aria-hidden="true">
-              <Image
-                src="/brand/historia/obrys-fill.png"
-                alt=""
-                width={1280}
-                height={1600}
-                className="historia__obrys historia__obrys--fill"
-                sizes="(max-width: 900px) 70vw, 32vw"
-              />
-              <Image
-                src="/brand/historia/obrys.png"
-                alt=""
-                width={1280}
-                height={1600}
-                className="historia__obrys historia__obrys--stroke"
-                sizes="(max-width: 900px) 70vw, 32vw"
-              />
-            </div>
-
+          <article className="historia__panel">
+            <p className="historia__label">Historia</p>
             <h2 className="historia__title">Kim byli Dąbrowszczacy?</h2>
-
-            <div className="historia__copy">
-              <div className="historia__lead-block">
-                <p className="historia__label">HISTORIA</p>
-                <h3 className="historia__lead">{HISTORIA_LEAD}</h3>
-              </div>
-              <div className="historia__body">
-                {HISTORIA_BODY.map((paragraph) => (
-                  <p key={paragraph.slice(0, 40)}>{paragraph}</p>
-                ))}
-              </div>
+            <p className="historia__lead">{HISTORIA_LEAD}</p>
+            <div className="historia__body">
+              {HISTORIA_BODY.map((paragraph) => (
+                <p key={paragraph.slice(0, 40)}>{paragraph}</p>
+              ))}
             </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>
