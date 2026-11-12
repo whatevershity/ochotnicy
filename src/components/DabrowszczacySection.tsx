@@ -1,20 +1,13 @@
 import Image from "next/image";
 
-const LEAD_BEFORE =
-  "W centrum naszego zainteresowania znajdują się ";
-const LEAD_AFTER =
-  " – antyfaszystki i antyfaszyści z Polski, którzy jako ochotniczki i ochotnicy wzięli udział w hiszpańskiej wojnie domowej (1936-1939) walcząc z faszyzmem w obronie Republiki Hiszpańskiej.";
+const LEAD =
+  "W centrum naszego zainteresowania znajdują się Dąbrowszczacy – antyfaszystki i antyfaszyści z Polski, którzy jako ochotniczki i ochotnicy wzięli udział w hiszpańskiej wojnie domowej (1936-1939) walcząc z faszyzmem w obronie Republiki Hiszpańskiej.";
 
-const ASIDE_AFTER_CAMPAIGN =
-  ", której celem było powstrzymanie zmiany nazwy ulicy w ramach tzw. dekomunizacji. Organizowaliśmy protesty, debaty, pokazy filmowe, wydarzenia rocznicowe, zbiórki podpisów oraz działania na rzecz przywracania pamięci o Dąbrowszczakach, współpracując również z organizacjami zagranicznymi.";
-
-const ASIDE_P2_BEFORE =
-  "W 2017 roku powołaliśmy Stowarzyszenie Ochotnicy Wolności, poszerzając zakres naszej działalności. Realizowaliśmy m.in. ";
-const ASIDE_P2_AFTER =
-  " wydawnicze, komiks o Dąbrowszczakach, publikację pamiętników polskich ochotników, mural w Warszawie oraz międzynarodowe projekty badawcze.";
-
-const ASIDE_P3 =
-  "Pamięć o ochotnikach Brygad Międzynarodowych, ich odwadze i wartościach, pozostaje dla nas szczególnie ważna wobec narastającego nacjonalizmu, uprzedzeń i nierówności. Wierzymy, że historia Dąbrowszczaków i ich walki „za wolność waszą i naszą” zasługuje na pamięć i pielęgnowanie.";
+const ASIDE = [
+  "Nasza działalność rozpoczęła się w 2015 roku od inicjatywy „Łapy precz od ul. Dąbrowszczaków”, której celem było powstrzymanie zmiany nazwy ulicy w ramach tzw. dekomunizacji. Organizowaliśmy protesty, debaty, pokazy filmowe, wydarzenia rocznicowe, zbiórki podpisów oraz działania na rzecz przywracania pamięci o Dąbrowszczakach, współpracując również z organizacjami zagranicznymi.",
+  "W 2017 roku powołaliśmy Stowarzyszenie Ochotnicy Wolności, poszerzając zakres naszej działalności. Realizowaliśmy m.in. projekty wydawnicze, komiks o Dąbrowszczakach, publikację pamiętników polskich ochotników, mural w Warszawie oraz międzynarodowe projekty badawcze.",
+  "Pamięć o ochotnikach Brygad Międzynarodowych, ich odwadze i wartościach, pozostaje dla nas szczególnie ważna wobec narastającego nacjonalizmu, uprzedzeń i nierówności. Wierzymy, że historia Dąbrowszczaków i ich walki „za wolność waszą i naszą” zasługuje na pamięć i pielęgnowanie.",
+] as const;
 
 const HISTORIA_LEAD =
   "Dąbrowszczacy to polskie ochotniczki i ochotnicy, którzy w latach 1936–1939 wzięli udział w hiszpańskiej wojnie domowej. Po wybuchu buntu faszystowskich generałów przeciwko Republice Hiszpańskiej do Hiszpanii przybyły dziesiątki tysięcy antyfaszystów z całego świata. Wśród nich znalazło się około 5 tysięcy osób z Polski – jedna z najliczniejszych grup narodowych w Brygadach Międzynarodowych.";
@@ -28,21 +21,27 @@ const HISTORIA_BODY = [
 const HISTORIA_PHOTOS = [
   {
     src: "/brand/historia/historia-1.jpg",
-    alt: "Golenie w polowym obozie",
-    width: 1000,
-    height: 1343,
+    alt: "Grupa Dąbrowszczaków w terenie",
+    width: 684,
+    height: 457,
   },
   {
     src: "/brand/historia/historia-2.jpg",
-    alt: "Ochotnik w kurtce polowej",
-    width: 1000,
-    height: 1323,
+    alt: "Uroczystość przy fladze batalionu",
+    width: 1200,
+    height: 1212,
   },
   {
     src: "/brand/historia/historia-3.jpg",
-    alt: "Trzy ochotniczki w czapkach wojskowych",
-    width: 1000,
-    height: 747,
+    alt: "Trzech Dąbrowszczaków z uniesionymi pięściami",
+    width: 1200,
+    height: 1046,
+  },
+  {
+    src: "/brand/historia/historia-4.jpg",
+    alt: "Grupa ochotników na tle wzgórza",
+    width: 1080,
+    height: 941,
   },
 ] as const;
 
@@ -60,30 +59,14 @@ export function DabrowszczacySection() {
         <div className="dabrow__lead-block">
           <p className="dabrow__label">o nas</p>
           <h2 id="dabrowszczacy-heading" className="dabrow__lead">
-            {LEAD_BEFORE}
-            <a href="#historia" className="dabrow__hl">
-              Dąbrowszczacy
-            </a>
-            {LEAD_AFTER}
+            {LEAD}
           </h2>
         </div>
 
         <div className="dabrow__aside">
-          <p>
-            Nasza działalność rozpoczęła się w 2015 roku od inicjatywy{" "}
-            <a href="/kampania" className="dabrow__hl">
-              „Łapy precz od ul. Dąbrowszczaków”
-            </a>
-            {ASIDE_AFTER_CAMPAIGN}
-          </p>
-          <p>
-            {ASIDE_P2_BEFORE}
-            <a href="/projekty" className="dabrow__hl">
-              projekty
-            </a>
-            {ASIDE_P2_AFTER}
-          </p>
-          <p>{ASIDE_P3}</p>
+          {ASIDE.map((paragraph) => (
+            <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+          ))}
         </div>
 
         <figure className="dabrow__photo">
@@ -115,7 +98,7 @@ export function DabrowszczacySection() {
                     width={photo.width}
                     height={photo.height}
                     className="historia__photo-img"
-                    sizes="(max-width: 860px) 28vw, 14rem"
+                    sizes="(max-width: 860px) 36vw, 17rem"
                   />
                 </li>
               ))}
