@@ -833,6 +833,7 @@ body {
 }
 
 .dabrow__hl {
+  display: inline-block;
   color: var(--ow-bg);
   background: color-mix(in srgb, var(--hl-ink, #181818) 50%, transparent);
   font-size: 0.88em;
