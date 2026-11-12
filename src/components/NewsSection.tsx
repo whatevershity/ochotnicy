@@ -6,7 +6,8 @@ import {
   type Aktualnosc,
 } from "@/lib/aktualnosci";
 
-const HOME_COUNT = 8;
+/** 7 aktualności + 1 stały artykuł = 8 kart (2 rzędy × 4), jak wcześniej. */
+const HOME_COUNT = 7;
 
 /** Stały baner artykułu — zawsze w 3. kolumnie pierwszego rzędu. */
 const PINNED_ARTICLE = {
