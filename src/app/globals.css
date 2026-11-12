@@ -996,26 +996,31 @@ body {
   overflow: visible;
 }
 
-.historia__obrys {
+/* Cień na wrapperze (pełna siła jak karta) — opacity tylko na samym PNG */
+.historia__obrys-wrap {
   position: absolute;
   z-index: 0;
   left: 42%;
   top: 50%;
-  /* wyśrodkowany: ręka i stopa wystają tak samo poza kartę */
   transform: translate(-20%, -50%);
   height: calc(100% + (6 * var(--lead-size)));
+  width: auto;
+  pointer-events: none;
+  filter:
+    drop-shadow(0 1px 0 color-mix(in srgb, var(--ow-navy) 4%, transparent))
+    drop-shadow(0 14px 36px rgba(1, 22, 39, 0.06));
+}
+
+.historia__obrys {
+  display: block;
+  height: 100%;
   width: auto;
   max-width: none;
   max-height: none;
   object-fit: contain;
   object-position: center;
-  pointer-events: none;
   user-select: none;
   opacity: 0.5;
-  /* ten sam cień co karta — na rękę i stopę */
-  filter:
-    drop-shadow(0 1px 0 color-mix(in srgb, var(--ow-navy) 4%, transparent))
-    drop-shadow(0 14px 18px rgba(1, 22, 39, 0.06));
 }
 
 .historia__copy-inner {
@@ -1126,8 +1131,11 @@ body {
     margin: 0 0 0.65rem;
   }
 
-  .historia__obrys {
+  .historia__obrys-wrap {
     left: 48%;
+  }
+
+  .historia__obrys {
     opacity: 0.42;
   }
 }
