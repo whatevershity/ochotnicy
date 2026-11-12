@@ -912,11 +912,11 @@ body {
   width: max-content;
   max-width: 100%;
   margin: 0;
-  /* oddech symetryczny — ręka i stopa obrysu wychodzą poza kartę */
+  /* dół karty krótszy — stopa obrysu wystaje (obrys bez zmian) */
   padding:
     clamp(1.35rem, 2.8vw, 1.85rem)
     clamp(2rem, 4.5vw, 3.25rem)
-    clamp(1.35rem, 2.8vw, 1.85rem);
+    0.55rem;
   background: #fff;
   border: 1px solid color-mix(in srgb, var(--ow-navy) 10%, transparent);
   border-top: 3px solid var(--ow-accent);
