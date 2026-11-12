@@ -9,9 +9,18 @@ const ASIDE = [
   "Pamięć o ochotnikach Brygad Międzynarodowych, ich odwadze i wartościach, pozostaje dla nas szczególnie ważna wobec narastającego nacjonalizmu, uprzedzeń i nierówności. Wierzymy, że historia Dąbrowszczaków i ich walki „za wolność waszą i naszą” zasługuje na pamięć i pielęgnowanie.",
 ] as const;
 
+const HISTORIA_LEAD =
+  "Dąbrowszczacy to polskie ochotniczki i ochotnicy, którzy w latach 1936–1939 wzięli udział w hiszpańskiej wojnie domowej. Po wybuchu buntu faszystowskich generałów przeciwko Republice Hiszpańskiej do Hiszpanii przybyły dziesiątki tysięcy antyfaszystów z całego świata. Wśród nich znalazło się około 5 tysięcy osób z Polski – jedna z najliczniejszych grup narodowych w Brygadach Międzynarodowych.";
+
+const HISTORIA_BODY = [
+  "Polscy ochotnicy utworzyli własny batalion, a później XIII Brygadę Międzynarodową imienia Jarosława Dąbrowskiego. Od nazwiska patrona zaczęto ich nazywać Dąbrowszczakami. Walczyli w niemal wszystkich najważniejszych bitwach wojny – pod Madrytem, nad Jaramą, pod Brunete czy nad Ebro. Wierzyli, że jeśli padnie Madryt, padnie też Warszawa, i że ich walka jest walką „za wolność waszą i naszą”.",
+  "W szeregach Brygad Międzynarodowych znaleźli się ludzie o różnych poglądach – komuniści, socjaliści, anarchiści, demokraci i inni. Łączyła ich przede wszystkim chęć obrony Republiki przed faszyzmem. Wielu z nich nie mogło później wrócić do Polski, bo władze pozbawiły ich obywatelstwa za udział w wojnie w Hiszpanii.",
+  "Dziś Stowarzyszenie Ochotnicy Wolności przypomina ich historię i postawy, uznając, że pamięć o tych antyfaszystowskich ochotnikach zasługuje na to, by była pielęgnowana i przywracana.",
+] as const;
+
 /**
- * Sekcja 2: „o nas” + opis; mapa pod tekstem, lekko zahacza o górę zdjęcia;
- * mural w lewo, podpis obok; „kim byli…” pod spodem.
+ * Sekcja 2: „o nas” + opis; mapa zahacza o zdjęcie; mural w lewo.
+ * Pod zdjęciem: „historia” + kim byli Dąbrowszczacy.
  */
 export function DabrowszczacySection() {
   return (
@@ -34,7 +43,6 @@ export function DabrowszczacySection() {
           ))}
         </div>
 
-        {/* Mapa pod tekstem aside — zahacza tylko o górę zdjęcia */}
         <div className="dabrow__map" aria-hidden>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -61,9 +69,17 @@ export function DabrowszczacySection() {
           </figcaption>
         </figure>
 
-        <div className="dabrow__who">
-          <p className="dabrow__who-label">kim byli dąbrowszczacy</p>
-          <p className="dabrow__who-text">{LEAD}</p>
+        <div className="historia" id="historia">
+          <p className="historia__eyebrow">historia</p>
+          <h3 className="historia__title">Kim byli Dąbrowszczacy?</h3>
+          <div className="historia__lead-block">
+            <p className="historia__lead">{HISTORIA_LEAD}</p>
+          </div>
+          <div className="historia__body">
+            {HISTORIA_BODY.map((paragraph) => (
+              <p key={paragraph.slice(0, 40)}>{paragraph}</p>
+            ))}
+          </div>
         </div>
       </div>
     </section>
