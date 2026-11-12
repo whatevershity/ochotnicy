@@ -889,13 +889,15 @@ body {
 
 /* Sekcja 3: zdjęcia + tekst + obrys — jedna wysokość, cały blok na środku */
 .historia {
+  --lead-size: clamp(1.2rem, 2.15vw, 1.85rem);
   grid-column: 1 / -1;
   display: flex;
   justify-content: center;
   width: 100%;
   max-width: none;
   margin-top: clamp(2rem, 5vw, 3.5rem);
-  padding-block: 2px;
+  /* miejsce na wystający obrys — main ma overflow-x-clip i ucinał stopę */
+  padding-block: calc(3 * var(--lead-size) + 0.35rem);
   overflow: visible;
 }
 
@@ -959,11 +961,13 @@ body {
   left: 42%;
   top: 50%;
   transform: translate(-20%, calc(-50% - 3px));
-  /* ten sam środek; większy, by głowa wystawała ~2 duże litery */
-  height: calc(100% + (8 * var(--lead-size)));
+  /* −1 litera vs poprzednio; miejsce bez zmian */
+  height: calc(100% + (6 * var(--lead-size)));
   width: auto;
   max-width: none;
+  max-height: none;
   object-fit: contain;
+  object-position: center;
   pointer-events: none;
   user-select: none;
   opacity: 0.5;
