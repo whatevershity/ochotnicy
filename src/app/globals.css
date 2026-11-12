@@ -823,115 +823,67 @@ body {
   text-wrap: pretty;
 }
 
-/* Oznaczenie jak na mapie: inverted vs. niebieski pin → jasne tło + navy */
-.dabrow__mark {
+/* Text highlight: ciemne tło + biały napis; hover → opis nad słowem */
+.dabrow__hl {
   position: relative;
-  display: inline-block;
-  vertical-align: baseline;
-  margin: 0 0.05em;
-  padding-top: 0.55em;
-  line-height: 1;
-  white-space: nowrap;
+  display: inline;
 }
 
-.dabrow__mark--long {
-  white-space: normal;
-  max-width: 100%;
+.dabrow__hl-text {
+  color: #fff;
+  background: var(--ow-accent-deep);
+  padding: 0.05em 0.22em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-color 0.18s ease;
 }
 
-.dabrow__mark-pin {
+.dabrow__hl:hover .dabrow__hl-text,
+.dabrow__hl:focus-within .dabrow__hl-text {
+  background: color-mix(in srgb, var(--ow-accent-deep) 82%, #000);
+}
+
+.dabrow__hl-tip {
   position: absolute;
-  left: 50%;
-  top: 0.08em;
-  width: 0;
-  height: 0;
-  border-left: 0.32em solid transparent;
-  border-right: 0.32em solid transparent;
-  border-top: 0.42em solid var(--ow-navy);
-  transform: translateX(-50%);
-  pointer-events: none;
-  transition: border-top-color 0.2s ease;
-}
-
-.dabrow__mark-word {
-  display: inline-block;
-  padding: 0.12em 0.38em 0.18em;
-  background: #fff;
-  color: var(--ow-navy);
-  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  font-size: 1.05em;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  line-height: 1.15;
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ow-navy) 18%, transparent);
-  transition:
-    color 0.2s ease,
-    background-color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.dabrow__mark--long .dabrow__mark-word {
-  white-space: normal;
-  font-size: 1em;
-  line-height: 1.25;
-}
-
-.dabrow__mark:hover .dabrow__mark-word,
-.dabrow__mark:focus-within .dabrow__mark-word {
-  color: color-mix(in srgb, var(--ow-navy) 82%, var(--ow-accent));
-  background: color-mix(in srgb, #fff 92%, var(--ow-navy));
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ow-navy) 32%, transparent);
-}
-
-.dabrow__mark:hover .dabrow__mark-pin,
-.dabrow__mark:focus-within .dabrow__mark-pin {
-  border-top-color: color-mix(in srgb, var(--ow-navy) 75%, var(--ow-accent));
-}
-
-.dabrow__mark-hint {
-  position: absolute;
-  left: 50%;
-  top: calc(100% + 0.35rem);
-  z-index: 3;
+  left: 0;
+  bottom: calc(100% + 0.2rem);
+  z-index: 4;
   width: max-content;
-  max-width: 12rem;
+  max-width: min(14rem, 70vw);
   margin: 0;
-  padding: 0;
-  transform: translateX(-50%);
+  padding: 0.28em 0.45em;
+  background: rgba(255, 255, 255, 0.94);
   font-family: var(--font-montserrat), "Montserrat", sans-serif;
   font-size: 0.6rem;
   font-weight: 500;
   letter-spacing: 0.03em;
-  line-height: 1.4;
-  color: rgba(24, 24, 24, 0.48);
+  line-height: 1.35;
+  color: rgba(24, 24, 24, 0.62);
+  text-align: left;
   text-decoration: none;
-  text-decoration-color: transparent;
-  text-underline-offset: 0.18em;
-  text-decoration-thickness: 1px;
-  text-align: center;
   white-space: normal;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
   transition:
-    opacity 0.2s ease,
-    visibility 0.2s ease,
-    color 0.2s ease,
-    text-decoration-color 0.2s ease;
+    opacity 0.16s ease,
+    visibility 0.16s ease,
+    color 0.16s ease;
 }
 
-.dabrow__mark:hover .dabrow__mark-hint,
-.dabrow__mark:focus-within .dabrow__mark-hint {
+.dabrow__hl:hover .dabrow__hl-tip,
+.dabrow__hl:focus-within .dabrow__hl-tip {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
 }
 
-.dabrow__mark-hint:hover,
-.dabrow__mark-hint:focus-visible {
-  color: color-mix(in srgb, var(--ow-navy) 70%, rgba(24, 24, 24, 0.55));
+.dabrow__hl-tip:hover,
+.dabrow__hl-tip:focus-visible {
+  color: rgba(24, 24, 24, 0.88);
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--ow-navy) 45%, transparent);
+  text-underline-offset: 0.14em;
+  text-decoration-color: rgba(24, 24, 24, 0.28);
 }
 
 .dabrow__aside {
@@ -955,18 +907,18 @@ body {
   margin-bottom: 0;
 }
 
-/* Zdjęcie jak na wzorze (~połowa szerokości), podpis muzealny obok */
+/* Duże zdjęcie + podpis muzealny obok */
 .dabrow__photo {
   position: relative;
   z-index: 1;
-  grid-column: 1 / span 8;
+  grid-column: 1 / -1;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(6.5rem, 9.5rem);
   align-items: end;
   column-gap: 0.85rem;
   margin: 0;
   width: 100%;
-  max-width: min(52vw, 34rem);
+  max-width: min(92vw, 68rem);
   justify-self: start;
 }
 
@@ -1072,7 +1024,7 @@ body {
 
   .dabrow__photo {
     grid-template-columns: minmax(0, 1fr) minmax(5.5rem, 8rem);
-    max-width: min(88vw, 28rem);
+    max-width: none;
   }
 
   .dabrow__label {

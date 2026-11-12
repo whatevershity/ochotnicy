@@ -26,8 +26,8 @@ const HISTORIA_BODY = [
 ] as const;
 
 /**
- * Sekcja 2: „o nas” + oznaczenia (Dąbrowszczacy → #historia,
- * „Łapy precz…” → /kampania, projekty → /projekty); zdjęcie; historia.
+ * Sekcja 2: highlighty w tekście (hover → opis linku nad słowem);
+ * duże zdjęcie onas; pod zdjęciem: historia.
  */
 export function DabrowszczacySection() {
   return (
@@ -41,12 +41,11 @@ export function DabrowszczacySection() {
           <p className="dabrow__label">o nas</p>
           <h2 id="dabrowszczacy-heading" className="dabrow__lead">
             {LEAD_BEFORE}
-            <span className="dabrow__mark">
-              <span className="dabrow__mark-pin" aria-hidden="true" />
-              <span className="dabrow__mark-word">Dąbrowszczacy</span>
-              <a href="#historia" className="dabrow__mark-hint">
+            <span className="dabrow__hl">
+              <a href="#historia" className="dabrow__hl-tip">
                 Kim byli Dąbrowszczacy?
               </a>
+              <span className="dabrow__hl-text">Dąbrowszczacy</span>
             </span>
             {LEAD_AFTER}
           </h2>
@@ -55,25 +54,23 @@ export function DabrowszczacySection() {
         <div className="dabrow__aside">
           <p>
             Nasza działalność rozpoczęła się w 2015 roku od inicjatywy{" "}
-            <span className="dabrow__mark dabrow__mark--long">
-              <span className="dabrow__mark-pin" aria-hidden="true" />
-              <span className="dabrow__mark-word">
-                „Łapy precz od ul. Dąbrowszczaków”
-              </span>
-              <a href="/kampania" className="dabrow__mark-hint">
+            <span className="dabrow__hl">
+              <a href="/kampania" className="dabrow__hl-tip">
                 przeczytaj o kampanii
               </a>
+              <span className="dabrow__hl-text">
+                „Łapy precz od ul. Dąbrowszczaków”
+              </span>
             </span>
             {ASIDE_AFTER_CAMPAIGN}
           </p>
           <p>
             {ASIDE_P2_BEFORE}
-            <span className="dabrow__mark">
-              <span className="dabrow__mark-pin" aria-hidden="true" />
-              <span className="dabrow__mark-word">projekty</span>
-              <a href="/projekty" className="dabrow__mark-hint">
+            <span className="dabrow__hl">
+              <a href="/projekty" className="dabrow__hl-tip">
                 obejrzyj nasze projekty!
               </a>
+              <span className="dabrow__hl-text">projekty</span>
             </span>
             {ASIDE_P2_AFTER}
           </p>
@@ -88,7 +85,7 @@ export function DabrowszczacySection() {
               width={1600}
               height={1200}
               className="dabrow__photo-img"
-              sizes="(max-width: 900px) 72vw, 38vw"
+              sizes="(max-width: 900px) 94vw, 78vw"
               priority={false}
             />
           </div>
