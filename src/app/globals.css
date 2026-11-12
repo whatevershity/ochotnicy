@@ -928,20 +928,19 @@ body {
 
 .historia__lead-block {
   --lead-size: clamp(1.2rem, 2.15vw, 1.85rem);
-  --label-gap: 9.5ch;
-  position: relative;
+  --lead-lh: 1.3;
+  display: flow-root;
   width: 100%;
-  max-width: calc(46rem - var(--label-gap));
-  margin: 0 0 0 calc(var(--label-gap) * -1);
+  margin: 0;
   justify-self: start;
 }
 
 .historia__label {
-  position: absolute;
-  left: 0;
-  top: calc(var(--lead-size) * 0.55);
-  margin: 0;
-  transform: translateY(-50%);
+  float: left;
+  margin: 0 0.55em 0 0;
+  height: calc(var(--lead-size) * var(--lead-lh));
+  display: flex;
+  align-items: center;
   font-family: var(--font-montserrat), "Montserrat", sans-serif;
   font-size: clamp(0.65rem, 1vw, 0.75rem);
   font-weight: 500;
@@ -953,11 +952,11 @@ body {
 
 .historia__lead {
   margin: 0;
-  text-indent: var(--label-gap);
+  text-indent: 0;
   font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   font-size: var(--lead-size);
   font-weight: 500;
-  line-height: 1.3;
+  line-height: var(--lead-lh);
   letter-spacing: 0.01em;
   color: #181818;
   text-wrap: pretty;
@@ -1006,21 +1005,11 @@ body {
     text-indent: 0;
   }
 
-  .historia__lead-block {
-    margin-left: 0;
-    max-width: none;
-  }
-
   .historia__label {
-    position: static;
-    transform: none;
+    float: none;
     display: block;
-    width: auto;
-    margin-bottom: 0.65rem;
-  }
-
-  .historia__lead {
-    text-indent: 0;
+    height: auto;
+    margin: 0 0 0.65rem;
   }
 }
 
