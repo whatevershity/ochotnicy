@@ -931,10 +931,15 @@ body {
 }
 
 .historia__panel {
-  width: min(100%, 42rem);
+  width: min(100%, 44rem);
   margin: 0;
-  padding: 0;
-  background: transparent;
+  padding:
+    clamp(1.75rem, 3.5vw, 2.5rem)
+    clamp(1.75rem, 3.5vw, 2.75rem);
+  background: color-mix(in srgb, var(--ow-navy) 78%, #000);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.35rem;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
   color: #fff;
 }
 
@@ -969,7 +974,7 @@ body {
   font-weight: 500;
   line-height: 1.35;
   letter-spacing: 0.01em;
-  color: rgba(255, 255, 255, 0.92);
+  color: rgba(255, 255, 255, 0.94);
   text-wrap: pretty;
 }
 
@@ -977,7 +982,7 @@ body {
   font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
   font-size: clamp(0.9rem, 1.25vw, 1rem);
   line-height: 1.75;
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(255, 255, 255, 0.86);
 }
 
 .historia__body p {
