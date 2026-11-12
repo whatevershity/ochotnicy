@@ -15,16 +15,26 @@ const PINNED_ARTICLE = {
   kind: "Artykuł",
   title: "Dąbrowszczacy to dopiero początek",
   excerpt:
-    "– Dąbrowszczaków zostaje! – takie było hasło młodych ludzi, którzy mimo zimna zorganizowali akcję na ulicach warszawskiej Pragi. W pobliżu Bazaru Różyckiego zbierali podpisy pod petycją i rozdawali ulotki. Osobom gotowych ich wysłuchać wyjaśniali, że walczą o utrzymanie nazwy ulicy Dąbrowszczaków.",
+    "– Dąbrowszczaków zostaje! – takie było hasło młodych ludzi, którzy mimo zimna zorganizowali akcję na ulicach warszawskiej Pragi. W pobliżu Bazaru Różyckiego zbierali podpisy pod petycją i rozdawali ulotki.",
   image: "/aktualnosci/dabrowszczacy-to-dopiero-poczatek.jpg",
   href: "https://www.tygodnikprzeglad.pl/dabrowszczacy-dopiero-poczatek/",
-  linkLabel: "Przeczytaj artykuł na tygodnikprzeglad.pl",
+  linkLabel: "tygodnikprzeglad.pl",
 } as const;
 
 /** 0-based index w siatce 4 kolumn: 3. kolumna = 2 */
 const PINNED_SLOT = 2;
 
+function hasContinuation(post: Aktualnosc): boolean {
+  const body = post.body.replace(/\s+/g, " ").trim();
+  const excerpt = post.excerpt.replace(/\s+/g, " ").trim();
+  if (!body) return false;
+  if (/…|\.\.\.\s*$/.test(excerpt)) return true;
+  return body.length > excerpt.length + 24;
+}
+
 function NewsCard({ post }: { post: Aktualnosc }) {
+  const more = hasContinuation(post);
+
   return (
     <li className="news__card">
       <article className="news__card-inner">
@@ -51,7 +61,17 @@ function NewsCard({ post }: { post: Aktualnosc }) {
         <h3 className="news__card-title">
           <Link href={`/aktualnosci/${post.slug}`}>{post.title}</Link>
         </h3>
-        <p className="news__excerpt">{post.excerpt}</p>
+        <p className="news__excerpt">
+          {post.excerpt}
+          {more ? (
+            <>
+              {" "}
+              <Link href={`/aktualnosci/${post.slug}`} className="news__more-inline">
+                czytaj dalej
+              </Link>
+            </>
+          ) : null}
+        </p>
       </article>
     </li>
   );
