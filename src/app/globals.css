@@ -1016,9 +1016,10 @@ body {
 .historia__obrys-wrap {
   position: absolute;
   z-index: 0;
-  right: -4%;
+  /* po prawej jak w wersji reka — ręka wystaje w prawo */
+  left: 48%;
   top: 50%;
-  transform: translate(8%, -50%);
+  transform: translate(-12%, -50%);
   display: grid;
   justify-items: start;
   height: calc(100% + (8 * var(--lead-size)));
@@ -1147,8 +1148,8 @@ body {
   }
 
   .historia__obrys-wrap {
-    right: -2%;
-    transform: translate(4%, -50%);
+    left: 42%;
+    transform: translate(-18%, -50%);
     height: calc(100% + (7 * var(--lead-size)));
   }
 
