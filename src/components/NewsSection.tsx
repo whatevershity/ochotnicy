@@ -62,7 +62,9 @@ function NewsCard({ post }: { post: Aktualnosc }) {
  * stały artykuł wstawiony w 3. kolumnie pierwszego rzędu.
  */
 export async function NewsSection() {
-  const posts = (await getPagedAktualnosci()).slice(0, HOME_COUNT);
+  const posts = (await getPagedAktualnosci())
+    .filter((p) => p.slug !== "wpis-z-panelu")
+    .slice(0, HOME_COUNT);
   const before = posts.slice(0, PINNED_SLOT);
   const after = posts.slice(PINNED_SLOT);
 
