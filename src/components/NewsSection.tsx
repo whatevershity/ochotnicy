@@ -12,7 +12,6 @@ const HOME_COUNT = 7;
 /** Stały baner artykułu — zawsze w 3. kolumnie pierwszego rzędu. */
 const PINNED_ARTICLE = {
   id: "dabrowszczacy-to-dopiero-poczatek",
-  kind: "Artykuł",
   title: "Dąbrowszczacy to dopiero początek",
   excerpt:
     "– Dąbrowszczaków zostaje! – takie było hasło młodych ludzi, którzy mimo zimna zorganizowali akcję na ulicach warszawskiej Pragi. W pobliżu Bazaru Różyckiego zbierali podpisy pod petycją i rozdawali ulotki.",
@@ -114,7 +113,6 @@ export async function NewsSection() {
 
             <li className="news__card news__card--feature news__card--pinned">
               <article className="news__card-inner">
-                <p className="news__kind">{PINNED_ARTICLE.kind}</p>
                 <a
                   href={PINNED_ARTICLE.href}
                   className="news__thumb"
@@ -142,6 +140,7 @@ export async function NewsSection() {
                 </h3>
                 <p className="news__excerpt">{PINNED_ARTICLE.excerpt}</p>
                 <p className="news__ext">
+                  <span className="news__ext-label">Przeczytaj artykuł na:</span>{" "}
                   <a
                     href={PINNED_ARTICLE.href}
                     className="news__ext-link"
