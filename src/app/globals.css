@@ -892,13 +892,27 @@ body {
   --lead-size: clamp(1.2rem, 2.15vw, 1.85rem);
   grid-column: 1 / -1;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
   width: 100%;
   max-width: none;
   margin-top: clamp(2rem, 5vw, 3.5rem);
   /* miejsce na wystający obrys — main ma overflow-x-clip i ucinał stopę */
   padding-block: calc(3 * var(--lead-size) + 0.35rem);
   overflow: visible;
+}
+
+.historia__title {
+  margin: 0 0 clamp(1.35rem, 3vw, 2rem);
+  max-width: 34rem;
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  color: var(--ow-heading);
+  text-align: center;
+  text-wrap: balance;
 }
 
 .historia__stage {
