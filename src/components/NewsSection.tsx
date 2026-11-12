@@ -5,22 +5,29 @@ import {
   getPagedAktualnosci,
 } from "@/lib/aktualnosci";
 
-const HOME_COUNT = 2;
+/** Stałe banery (nie z rotacji aktualności) — zawsze na początku rzędu. */
+const PINNED_BANNERS = [
+  {
+    id: "dabrowszczacy-to-dopiero-poczatek",
+    kind: "Artykuł",
+    title: "Dąbrowszczacy to dopiero początek",
+    excerpt:
+      "– Dąbrowszczaków zostaje! – takie było hasło młodych ludzi, którzy mimo zimna zorganizowali akcję na ulicach warszawskiej Pragi. W pobliżu Bazaru Różyckiego zbierali podpisy pod petycją i rozdawali ulotki. Osobom gotowych ich wysłuchać wyjaśniali, że walczą o utrzymanie nazwy ulicy Dąbrowszczaków.",
+    image: "/aktualnosci/dabrowszczacy-to-dopiero-poczatek.jpg",
+    href: "https://www.tygodnikprzeglad.pl/dabrowszczacy-dopiero-poczatek/",
+    linkLabel: "Przeczytaj artykuł na tygodnikprzeglad.pl",
+  },
+] as const;
 
-const FEATURED_ARTICLE = {
-  title: "Dąbrowszczacy to dopiero początek",
-  excerpt:
-    "– Dąbrowszczaków zostaje! – takie było hasło młodych ludzi, którzy mimo zimna zorganizowali akcję na ulicach warszawskiej Pragi. W pobliżu Bazaru Różyckiego zbierali podpisy pod petycją i rozdawali ulotki. Osobom gotowych ich wysłuchać wyjaśniali, że walczą o utrzymanie nazwy ulicy Dąbrowszczaków.",
-  image: "/aktualnosci/dabrowszczacy-to-dopiero-poczatek.jpg",
-  href: "https://www.tygodnikprzeglad.pl/dabrowszczacy-dopiero-poczatek/",
-  linkLabel: "Przeczytaj artykuł na tygodnikprzeglad.pl",
-} as const;
+const ROW_SLOTS = 3;
 
 /**
- * Sekcja 4 — aktualności: 1 rząd × 3 kolumny; pierwsza karta = wyróżniony artykuł.
+ * Sekcja 4 — aktualności: 1 rząd × 3 kolumny.
+ * Stałe banery zajmują pierwsze miejsca; resztę uzupełniają aktualności.
  */
 export async function NewsSection() {
-  const posts = (await getPagedAktualnosci()).slice(0, HOME_COUNT);
+  const feedSlots = Math.max(0, ROW_SLOTS - PINNED_BANNERS.length);
+  const posts = (await getPagedAktualnosci()).slice(0, feedSlots);
 
   return (
     <section
@@ -36,47 +43,52 @@ export async function NewsSection() {
         </header>
 
         <ul className="news__grid">
-          <li className="news__card news__card--feature">
-            <article className="news__card-inner">
-              <p className="news__kind">Artykuł</p>
-              <a
-                href={FEATURED_ARTICLE.href}
-                className="news__thumb"
-                tabIndex={-1}
-                aria-hidden
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Image
-                  src={FEATURED_ARTICLE.image}
-                  alt=""
-                  fill
-                  className="news__thumb-img"
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                />
-              </a>
-              <h3 className="news__card-title">
+          {PINNED_BANNERS.map((banner) => (
+            <li
+              key={banner.id}
+              className="news__card news__card--feature news__card--pinned"
+            >
+              <article className="news__card-inner">
+                <p className="news__kind">{banner.kind}</p>
                 <a
-                  href={FEATURED_ARTICLE.href}
+                  href={banner.href}
+                  className="news__thumb"
+                  tabIndex={-1}
+                  aria-hidden
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {FEATURED_ARTICLE.title}
+                  <Image
+                    src={banner.image}
+                    alt=""
+                    fill
+                    className="news__thumb-img"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  />
                 </a>
-              </h3>
-              <p className="news__excerpt">{FEATURED_ARTICLE.excerpt}</p>
-              <p className="news__ext">
-                <a
-                  href={FEATURED_ARTICLE.href}
-                  className="news__ext-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {FEATURED_ARTICLE.linkLabel}
-                </a>
-              </p>
-            </article>
-          </li>
+                <h3 className="news__card-title">
+                  <a
+                    href={banner.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {banner.title}
+                  </a>
+                </h3>
+                <p className="news__excerpt">{banner.excerpt}</p>
+                <p className="news__ext">
+                  <a
+                    href={banner.href}
+                    className="news__ext-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {banner.linkLabel}
+                  </a>
+                </p>
+              </article>
+            </li>
+          ))}
 
           {posts.map((post) => (
             <li key={post.slug} className="news__card">
