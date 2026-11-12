@@ -85,11 +85,9 @@ export function DabrowszczacySection() {
         </figure>
 
         <div className="historia" id="historia">
-          <div className="historia__head">
-            <h2 className="historia__name">HISTORIA</h2>
-          </div>
           <div className="historia__lead-block">
-            <p className="historia__lead">{HISTORIA_LEAD}</p>
+            <p className="historia__label">HISTORIA</p>
+            <h2 className="historia__lead">{HISTORIA_LEAD}</h2>
           </div>
           <div className="historia__body">
             {HISTORIA_BODY.map((paragraph) => (
