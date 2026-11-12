@@ -890,15 +890,18 @@ body {
 /* Sekcja 3: karta z oddechem + czerwony akcent u góry */
 .historia {
   --lead-size: clamp(1.2rem, 2.15vw, 1.85rem);
+  --historia-shadow-1: 0 1px 0 color-mix(in srgb, var(--ow-navy) 4%, transparent);
+  --historia-shadow-2: 0 14px 36px rgba(1, 22, 39, 0.06);
   grid-column: 1 / -1;
   display: flex;
   flex-direction: column;
   align-items: center;
   width: 100%;
   max-width: none;
-  /* większy odstęp od sekcji 2 */
+  /* większy odstęp od sekcji 2; dół na wystającą stopę obrysu */
   margin-top: clamp(4.5rem, 10vw, 7.5rem);
   padding-block: 0;
+  padding-bottom: calc(2.5 * var(--lead-size));
   overflow: visible;
 }
 
@@ -909,18 +912,16 @@ body {
   width: max-content;
   max-width: 100%;
   margin: 0;
-  /* oddech wewnątrz; tytuł bliżej góry; dół na wystający obrys */
+  /* oddech symetryczny — ręka i stopa obrysu wychodzą poza kartę */
   padding:
     clamp(1.35rem, 2.8vw, 1.85rem)
     clamp(2rem, 4.5vw, 3.25rem)
-    calc(2.25rem + 3 * var(--lead-size));
+    clamp(1.35rem, 2.8vw, 1.85rem);
   background: #fff;
   border: 1px solid color-mix(in srgb, var(--ow-navy) 10%, transparent);
   border-top: 3px solid var(--ow-accent);
   border-radius: 0.9rem;
-  box-shadow:
-    0 1px 0 color-mix(in srgb, var(--ow-navy) 4%, transparent),
-    0 14px 36px rgba(1, 22, 39, 0.06);
+  box-shadow: var(--historia-shadow-1), var(--historia-shadow-2);
   overflow: visible;
 }
 
@@ -1000,8 +1001,8 @@ body {
   z-index: 0;
   left: 42%;
   top: 50%;
-  transform: translate(-20%, calc(-50% - 10px));
-  /* −1 litera vs poprzednio; tylko +7px w górę, bez zmiany wielkości */
+  /* wyśrodkowany: ręka i stopa wystają tak samo poza kartę */
+  transform: translate(-20%, -50%);
   height: calc(100% + (6 * var(--lead-size)));
   width: auto;
   max-width: none;
@@ -1011,6 +1012,10 @@ body {
   pointer-events: none;
   user-select: none;
   opacity: 0.5;
+  /* ten sam cień co karta — na rękę i stopę */
+  filter:
+    drop-shadow(0 1px 0 color-mix(in srgb, var(--ow-navy) 4%, transparent))
+    drop-shadow(0 14px 18px rgba(1, 22, 39, 0.06));
 }
 
 .historia__copy-inner {
