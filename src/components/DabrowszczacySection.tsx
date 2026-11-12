@@ -10,8 +10,8 @@ const ASIDE = [
 ] as const;
 
 /**
- * Sekcja 2: „o nas” + tekst; mapa Hiszpanii niżej, lekko zahacza o zdjęcie;
- * mural asymetrycznie w lewo, podpis obok zdjęcia z prawej na dole.
+ * Sekcja 2: „o nas” + opis; mapa Hiszpanii zahacza o zdjęcie;
+ * mural w lewo, podpis obok; pod zdjęciem „kim byli dąbrowszczacy”.
  */
 export function DabrowszczacySection() {
   return (
@@ -60,6 +60,11 @@ export function DabrowszczacySection() {
               lorem ipsum, 2025
             </figcaption>
           </figure>
+        </div>
+
+        <div className="dabrow__who">
+          <p className="dabrow__who-label">kim byli dąbrowszczacy</p>
+          <p className="dabrow__who-text">{LEAD}</p>
         </div>
       </div>
     </section>
