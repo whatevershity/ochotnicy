@@ -915,39 +915,40 @@ body {
   white-space: normal;
 }
 
-/* Pod zdjęciem: sekcja historia / Dąbrowszczacy */
+/* Pod zdjęciem: sekcja 3 — nagłówek jak „o nas” + lead, słowo HISTORIA */
 .historia {
   grid-column: 3 / span 8;
   width: 100%;
   max-width: 46rem;
   justify-self: start;
   margin-top: clamp(1rem, 3vw, 2rem);
+  display: grid;
+  gap: clamp(2rem, 5vw, 3.5rem);
 }
 
-.historia__eyebrow {
-  margin: 0 0 clamp(1.25rem, 3vw, 2rem);
-  text-align: center;
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
-  font-size: clamp(0.65rem, 1vw, 0.75rem);
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: lowercase;
-  color: rgba(24, 24, 24, 0.4);
+.historia__head {
+  --lead-size: clamp(1.2rem, 2.15vw, 1.85rem);
+  position: relative;
+  width: 100%;
+  max-width: calc(46rem - 4ch);
+  margin-left: -4ch;
+  justify-self: start;
 }
 
-.historia__title {
-  margin: 0 0 clamp(1.25rem, 3vw, 1.75rem);
+.historia__name {
+  margin: 0;
+  text-indent: 4ch;
   font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+  font-size: var(--lead-size);
   font-weight: 500;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: #181818;
-  text-wrap: balance;
 }
 
 .historia__lead-block {
-  margin: 0 0 clamp(1.5rem, 3.5vw, 2.25rem);
+  margin: 0;
 }
 
 .historia__lead {
@@ -1001,6 +1002,15 @@ body {
   }
 
   .dabrow__lead {
+    text-indent: 0;
+  }
+
+  .historia__head {
+    margin-left: 0;
+    max-width: none;
+  }
+
+  .historia__name {
     text-indent: 0;
   }
 }
