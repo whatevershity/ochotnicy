@@ -887,22 +887,25 @@ body {
   white-space: normal;
 }
 
-/* Sekcja 3: zdjęcia | tekst | obrys — 3 elementy, równo */
+/* Sekcja 3: kontener = zdjęcia + tekst + obrys, na środku */
 .historia {
   grid-column: 1 / -1;
   width: 100%;
-  max-width: none;
-  justify-self: stretch;
+  max-width: min(100%, 56rem);
+  justify-self: center;
   margin-top: clamp(2rem, 5vw, 3.5rem);
+  margin-inline: auto;
   overflow: visible;
 }
 
 .historia__stage {
   display: grid;
   /* szersze zdjęcia; mały odstęp od tekstu (kilka px+) */
-  grid-template-columns: minmax(12.5rem, 15.5rem) minmax(0, 1fr);
+  grid-template-columns: minmax(12.5rem, 15.5rem) minmax(0, 38rem);
   column-gap: 0.85rem;
   align-items: stretch;
+  width: 100%;
+  margin-inline: auto;
   overflow: visible;
 }
 
