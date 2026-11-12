@@ -851,7 +851,8 @@ body {
   z-index: 2;
   grid-column: 2 / span 5;
   width: min(100%, 22rem);
-  margin: -4.5rem 0 -6.5rem;
+  /* mocniej w dół — lekko nachodzi na górę zdjęcia */
+  margin: -2rem 0 -9.5rem;
   justify-self: start;
   opacity: 0.34;
 }
@@ -956,7 +957,7 @@ body {
   .dabrow__map {
     width: min(70vw, 18rem);
     opacity: 0.3;
-    margin: 0.5rem 0 -3.5rem;
+    margin: 0 0 -5.5rem;
   }
 
   .dabrow__photo {
