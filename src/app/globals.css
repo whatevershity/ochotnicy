@@ -766,7 +766,7 @@ body {
   z-index: 1;
   scroll-margin-top: 2rem;
   background: transparent;
-  overflow: clip;
+  overflow: visible;
 }
 
 .dabrow__inner {
@@ -894,6 +894,8 @@ body {
   max-width: 54rem;
   justify-self: start;
   margin-top: clamp(2rem, 5vw, 3.5rem);
+  /* miejsce na obrys dłuższy niż tekst */
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
 }
 
 .historia__stage {
@@ -965,10 +967,10 @@ body {
 .historia__obrys {
   position: absolute;
   z-index: 0;
-  /* duży obrys — wyraźnie ponad blok tekstu */
-  top: -18%;
-  left: -8%;
-  height: 136%;
+  /* dłuższy niż tekst — wystaje u góry i dołu */
+  top: -28%;
+  left: -6%;
+  height: 156%;
   width: auto;
   max-width: none;
   object-fit: contain;
