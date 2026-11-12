@@ -22,26 +22,26 @@ const HISTORIA_PHOTOS = [
   {
     src: "/brand/historia/historia-1.jpg",
     alt: "Grupa Dąbrowszczaków w terenie",
-    width: 684,
-    height: 457,
+    width: 900,
+    height: 900,
   },
   {
     src: "/brand/historia/historia-2.jpg",
     alt: "Uroczystość przy fladze batalionu",
-    width: 1200,
-    height: 1212,
+    width: 900,
+    height: 900,
   },
   {
     src: "/brand/historia/historia-3.jpg",
     alt: "Trzech Dąbrowszczaków z uniesionymi pięściami",
-    width: 1200,
-    height: 1046,
+    width: 900,
+    height: 900,
   },
   {
     src: "/brand/historia/historia-4.jpg",
     alt: "Grupa ochotników na tle wzgórza",
-    width: 1080,
-    height: 941,
+    width: 900,
+    height: 900,
   },
 ] as const;
 
