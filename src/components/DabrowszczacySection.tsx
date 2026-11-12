@@ -26,8 +26,8 @@ const HISTORIA_BODY = [
 ] as const;
 
 /**
- * Sekcja 2: highlighty w tekście (hover → opis linku nad słowem);
- * duże zdjęcie onas; pod zdjęciem: historia.
+ * Sekcja 2: inverted text highlights as plain links;
+ * zdjęcie onas; pod zdjęciem: historia.
  */
 export function DabrowszczacySection() {
   return (
@@ -41,12 +41,9 @@ export function DabrowszczacySection() {
           <p className="dabrow__label">o nas</p>
           <h2 id="dabrowszczacy-heading" className="dabrow__lead">
             {LEAD_BEFORE}
-            <span className="dabrow__hl">
-              <a href="#historia" className="dabrow__hl-tip">
-                Kim byli Dąbrowszczacy?
-              </a>
-              <span className="dabrow__hl-text">Dąbrowszczacy</span>
-            </span>
+            <a href="#historia" className="dabrow__hl">
+              Dąbrowszczacy
+            </a>
             {LEAD_AFTER}
           </h2>
         </div>
@@ -54,24 +51,16 @@ export function DabrowszczacySection() {
         <div className="dabrow__aside">
           <p>
             Nasza działalność rozpoczęła się w 2015 roku od inicjatywy{" "}
-            <span className="dabrow__hl">
-              <a href="/kampania" className="dabrow__hl-tip">
-                przeczytaj o kampanii
-              </a>
-              <span className="dabrow__hl-text">
-                „Łapy precz od ul. Dąbrowszczaków”
-              </span>
-            </span>
+            <a href="/kampania" className="dabrow__hl">
+              „Łapy precz od ul. Dąbrowszczaków”
+            </a>
             {ASIDE_AFTER_CAMPAIGN}
           </p>
           <p>
             {ASIDE_P2_BEFORE}
-            <span className="dabrow__hl">
-              <a href="/projekty" className="dabrow__hl-tip">
-                obejrzyj nasze projekty!
-              </a>
-              <span className="dabrow__hl-text">projekty</span>
-            </span>
+            <a href="/projekty" className="dabrow__hl">
+              projekty
+            </a>
             {ASIDE_P2_AFTER}
           </p>
           <p>{ASIDE_P3}</p>

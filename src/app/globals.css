@@ -823,67 +823,24 @@ body {
   text-wrap: pretty;
 }
 
-/* Text highlight: ciemne tło + biały napis; hover → opis nad słowem */
+/* Inverted highlight: tło = kolor liter, litery = kolor tła; trochę mniejsze */
 .dabrow__hl {
-  position: relative;
-  display: inline;
-}
-
-.dabrow__hl-text {
   color: #fff;
-  background: var(--ow-accent-deep);
-  padding: 0.05em 0.22em;
+  background: #181818;
+  font-size: 0.88em;
+  font-weight: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  text-decoration: none;
+  padding: 0.02em 0.14em;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
-  transition: background-color 0.18s ease;
+  transition: opacity 0.15s ease;
 }
 
-.dabrow__hl:hover .dabrow__hl-text,
-.dabrow__hl:focus-within .dabrow__hl-text {
-  background: color-mix(in srgb, var(--ow-accent-deep) 82%, #000);
-}
-
-.dabrow__hl-tip {
-  position: absolute;
-  left: 0;
-  bottom: calc(100% + 0.2rem);
-  z-index: 4;
-  width: max-content;
-  max-width: min(14rem, 70vw);
-  margin: 0;
-  padding: 0.28em 0.45em;
-  background: rgba(255, 255, 255, 0.94);
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
-  font-size: 0.6rem;
-  font-weight: 500;
-  letter-spacing: 0.03em;
-  line-height: 1.35;
-  color: rgba(24, 24, 24, 0.62);
-  text-align: left;
-  text-decoration: none;
-  white-space: normal;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition:
-    opacity 0.16s ease,
-    visibility 0.16s ease,
-    color 0.16s ease;
-}
-
-.dabrow__hl:hover .dabrow__hl-tip,
-.dabrow__hl:focus-within .dabrow__hl-tip {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-}
-
-.dabrow__hl-tip:hover,
-.dabrow__hl-tip:focus-visible {
-  color: rgba(24, 24, 24, 0.88);
-  text-decoration: underline;
-  text-underline-offset: 0.14em;
-  text-decoration-color: rgba(24, 24, 24, 0.28);
+.dabrow__hl:hover,
+.dabrow__hl:focus-visible {
+  opacity: 0.78;
 }
 
 .dabrow__aside {
