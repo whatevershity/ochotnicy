@@ -1,10 +1,28 @@
+import { requireIdentity } from "../../../../../cursor/identity";
 import {
   checkAdminPassword,
   clearAdminCookie,
   makeAdminCookie,
+  rateLimit,
 } from "@/lib/admin-auth";
 
 export async function POST(request: Request) {
+  const identity = await requireIdentity(request);
+  if (identity instanceof Response) return identity;
+  if (identity.kind !== "person") {
+    return Response.json({ error: "Niedozwolone." }, { status: 403 });
+  }
+
+  const ip =
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    "unknown";
+  if (!rateLimit(`admin-login:${identity.sub}:${ip}`, 8, 15 * 60 * 1000)) {
+    return Response.json(
+      { error: "Za dużo prób. Spróbuj za chwilę." },
+      { status: 429 },
+    );
+  }
+
   let body: { password?: string } = {};
   try {
     body = (await request.json()) as { password?: string };
@@ -18,14 +36,16 @@ export async function POST(request: Request) {
     { ok: true },
     {
       headers: {
-        "set-cookie": makeAdminCookie(),
+        "set-cookie": makeAdminCookie(identity.sub),
         "cache-control": "private, no-store",
       },
     },
   );
 }
 
-export async function DELETE() {
+export async function DELETE(request: Request) {
+  const identity = await requireIdentity(request);
+  if (identity instanceof Response) return identity;
   return new Response(null, {
     status: 204,
     headers: { "set-cookie": clearAdminCookie() },

@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { requireIdentity } from "../../../../cursor/identity";
-import { isAdminRequest } from "@/lib/admin-auth";
+import { isAdminRequest, rateLimit } from "@/lib/admin-auth";
 import {
   DEFAULT_IMAGE,
   slugExists,
@@ -44,13 +44,26 @@ function sniffImageMime(buf: Buffer): string | null {
 export async function POST(request: Request) {
   const identity = await requireIdentity(request);
   if (identity instanceof Response) return identity;
-  if (identity.kind === "key") {
+  if (identity.kind !== "person") {
     return Response.json({ error: "Niedozwolone." }, { status: 403 });
   }
-  if (!isAdminRequest(request)) {
+  // Preview nie zapisuje do wspólnej bazy produkcyjnej.
+  if (identity.stage === "preview") {
+    return Response.json(
+      { error: "Zapis z podglądu jest wyłączony." },
+      { status: 403 },
+    );
+  }
+  if (!isAdminRequest(request, identity.sub)) {
     return Response.json(
       { error: "Wymagane hasło administratora." },
       { status: 401 },
+    );
+  }
+  if (!rateLimit(`post:${identity.sub}`, 20, 60 * 60 * 1000)) {
+    return Response.json(
+      { error: "Za dużo wpisów na godzinę. Spróbuj później." },
+      { status: 429 },
     );
   }
 

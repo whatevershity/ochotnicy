@@ -5,7 +5,9 @@ import { getIdentity } from "../../../cursor/identity";
 import { AdminPostForm } from "@/components/AdminPostForm";
 import {
   adminPasswordConfigured,
+  adminWritesAllowed,
   isAdminCookieHeader,
+  isHostedApp,
 } from "@/lib/admin-auth";
 
 export const metadata = {
@@ -36,13 +38,30 @@ export default async function AdminPage() {
     );
   }
 
+  if (!adminWritesAllowed()) {
+    return (
+      <main className="admin-page">
+        <div className="admin-page__inner">
+          <h1 className="admin-page__title">Dodaj aktualność</h1>
+          <p className="admin-page__lead">
+            Panel jest wyłączony: brak skonfigurowanego hasła administratora.
+          </p>
+          <p className="news-page__back">
+            <Link href="/">← Strona główna</Link>
+          </p>
+        </div>
+      </main>
+    );
+  }
+
   const jar = await cookies();
   const cookieHeader = jar
     .getAll()
     .map((c) => `${c.name}=${encodeURIComponent(c.value)}`)
     .join("; ");
   const needsPassword =
-    adminPasswordConfigured() && !isAdminCookieHeader(cookieHeader || null);
+    (adminPasswordConfigured() || isHostedApp()) &&
+    !isAdminCookieHeader(cookieHeader || null, viewer.sub);
 
   return (
     <main className="admin-page">
