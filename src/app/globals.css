@@ -1345,7 +1345,7 @@ body {
   }
 }
 
-/* —— Sekcja 4: aktualności — 1 rząd, 3 kolumny —— */
+/* —— Sekcja 4: aktualności — 1. rząd 3 kol., dalej 4 jak wcześniej —— */
 .news {
   position: relative;
   z-index: 1;
@@ -1402,13 +1402,22 @@ body {
   color: #181818;
 }
 
+.news__row,
 .news__grid {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(1rem, 2vw, 1.5rem) clamp(1rem, 2.2vw, 1.65rem);
+}
+
+.news__row--lead {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: clamp(1rem, 2vw, 1.5rem);
+}
+
+.news__grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .news__card {
@@ -1428,7 +1437,32 @@ body {
 .news__card--feature .news__card-inner {
   border-top: none;
   padding: clamp(0.9rem, 1.6vw, 1.15rem);
-  background: color-mix(in srgb, var(--ow-navy) 33%, transparent);
+  background: var(--ow-navy);
+}
+
+.news__card--feature .news__kind {
+  color: color-mix(in srgb, #fff 72%, var(--ow-navy));
+}
+
+.news__card--feature .news__card-title,
+.news__card--feature .news__card-title a {
+  color: #fff;
+}
+
+.news__card--feature .news__card-title a:hover {
+  color: var(--ow-accent-light);
+}
+
+.news__card--feature .news__excerpt {
+  color: color-mix(in srgb, #fff 82%, var(--ow-navy));
+}
+
+.news__card--feature .news__ext-link {
+  color: #fff;
+}
+
+.news__card--feature .news__ext-link:hover {
+  color: var(--ow-accent-light);
 }
 
 .news__kind {
@@ -1438,7 +1472,6 @@ body {
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: color-mix(in srgb, var(--ow-navy) 72%, #fff);
 }
 
 .news__ext {
@@ -1910,12 +1943,14 @@ body {
 }
 
 @media (max-width: 1024px) {
+  .news__row--lead,
   .news__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 560px) {
+  .news__row--lead,
   .news__grid {
     grid-template-columns: 1fr;
   }
