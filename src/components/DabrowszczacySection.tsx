@@ -105,16 +105,16 @@ export function DabrowszczacySection() {
             </ul>
 
             <div className="historia__copy">
-              <Image
-                src="/brand/historia/obrys.png"
-                alt=""
-                width={1280}
-                height={1600}
-                className="historia__obrys"
-                aria-hidden="true"
-                sizes="(max-width: 900px) 70vw, 28vw"
-              />
               <div className="historia__copy-inner">
+                <Image
+                  src="/brand/historia/obrys.png"
+                  alt=""
+                  width={1280}
+                  height={1600}
+                  className="historia__obrys"
+                  aria-hidden="true"
+                  sizes="(max-width: 900px) 60vw, 22rem"
+                />
                 <div className="historia__lead-block">
                   <p className="historia__label">HISTORIA</p>
                   <h2 className="historia__lead">{HISTORIA_LEAD}</h2>
