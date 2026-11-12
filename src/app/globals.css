@@ -883,7 +883,7 @@ body {
   column-gap: 0.85rem;
   margin: 0;
   width: 100%;
-  max-width: min(82vw, 56rem);
+  max-width: min(82vw, 920px);
   justify-self: start;
 }
 
