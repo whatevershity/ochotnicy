@@ -960,8 +960,8 @@ body {
   z-index: 0;
   left: 42%;
   top: 50%;
-  transform: translate(-20%, calc(-50% - 3px));
-  /* −1 litera vs poprzednio; miejsce bez zmian */
+  transform: translate(-20%, calc(-50% - 10px));
+  /* −1 litera vs poprzednio; tylko +7px w górę, bez zmiany wielkości */
   height: calc(100% + (6 * var(--lead-size)));
   width: auto;
   max-width: none;
