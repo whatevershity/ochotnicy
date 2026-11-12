@@ -85,7 +85,7 @@ export function DabrowszczacySection() {
               width={1600}
               height={1200}
               className="dabrow__photo-img"
-              sizes="(max-width: 900px) 94vw, 78vw"
+              sizes="(max-width: 900px) 90vw, 72vw"
               priority={false}
             />
           </div>
