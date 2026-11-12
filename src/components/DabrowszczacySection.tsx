@@ -19,8 +19,8 @@ const HISTORIA_BODY = [
 ] as const;
 
 /**
- * Sekcja 2: „o nas” + opis; mapa zahacza o zdjęcie; mural w lewo.
- * Pod zdjęciem: „historia” + kim byli Dąbrowszczacy.
+ * Sekcja 2: „o nas” + opis; zdjęcie onas z podpisem muzealnym obok;
+ * pod zdjęciem: „historia” + kim byli Dąbrowszczacy.
  */
 export function DabrowszczacySection() {
   return (
@@ -43,29 +43,21 @@ export function DabrowszczacySection() {
           ))}
         </div>
 
-        <div className="dabrow__map" aria-hidden>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/brand/spain-outline.png"
-            alt=""
-            className="dabrow__map-img"
-          />
-        </div>
-
         <figure className="dabrow__photo">
           <div className="dabrow__photo-frame">
             <Image
-              src="/brand/mural-no-pasaran.jpg"
-              alt="Mural ¡No Pasarán — Za wolność waszą i naszą, Dąbrowszczacy"
-              width={1536}
-              height={862}
+              src="/brand/onas.jpg"
+              alt="Odsłonięcie muralu — flaga republikańska i race na dachu"
+              width={1600}
+              height={1200}
               className="dabrow__photo-img"
-              sizes="(max-width: 900px) 88vw, 58vw"
+              sizes="(max-width: 900px) 72vw, 38vw"
               priority={false}
             />
           </div>
           <figcaption className="dabrow__photo-cap">
-            lorem ipsum, 2025
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+            eiusmod tempor. Odsłonięcie muralu, Warszawa 2025.
           </figcaption>
         </figure>
 
