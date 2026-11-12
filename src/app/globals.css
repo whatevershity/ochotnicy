@@ -947,15 +947,14 @@ body {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  /* wyraźnie szerszy kontener tekstu */
-  width: min(100%, 54rem);
+  /* szerszy kontener = szerszy tekst; obrys bez zmian względem reka */
+  width: min(100%, 58rem);
   max-width: 100%;
   margin: 0;
-  /* krótsze góra/dół — głowa i stopa wychodzą poza kartę; oddech pod tekstem zostaje */
   padding:
-    0.85rem
+    clamp(1.35rem, 2.8vw, 1.85rem)
     clamp(2.25rem, 5vw, 3.75rem)
-    clamp(1.35rem, 2.8vw, 1.85rem);
+    clamp(1.85rem, 3.4vw, 2.55rem);
   background: #fff;
   border: 1px solid color-mix(in srgb, var(--ow-navy) 10%, transparent);
   border-top: 3px solid var(--ow-accent);
@@ -970,7 +969,6 @@ body {
   margin: 0 0 clamp(1.5rem, 3.2vw, 2.15rem);
   width: 100%;
   max-width: none;
-  padding-right: min(42%, 16rem);
   font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   font-size: clamp(1.85rem, 3.6vw, 2.65rem);
   font-weight: 500;
@@ -987,23 +985,21 @@ body {
   position: relative;
   z-index: 1;
   padding: 0;
-  padding-right: min(34%, 13rem);
   min-width: 0;
   width: 100%;
   overflow: visible;
 }
 
-/* Obrys PO PRAWEJ — głowa / ręka / stopa wystają poza kartę */
+/* Obrys jak w reka — po prawej, bez kombinowania */
 .historia__obrys-wrap {
   position: absolute;
   z-index: 0;
-  left: auto;
-  right: -7%;
+  left: 42%;
   top: 50%;
-  transform: translate(0, -50%);
+  transform: translate(-20%, -50%);
   display: grid;
   justify-items: start;
-  height: calc(100% + (11 * var(--lead-size)));
+  height: calc(100% + (6 * var(--lead-size)));
   width: auto;
   pointer-events: none;
   filter:
@@ -1121,14 +1117,6 @@ body {
     padding-inline: clamp(1.15rem, 4vw, 1.75rem);
   }
 
-  .historia__title {
-    padding-right: 36%;
-  }
-
-  .historia__copy {
-    padding-right: 28%;
-  }
-
   .historia__label {
     float: none;
     display: block;
@@ -1137,8 +1125,7 @@ body {
   }
 
   .historia__obrys-wrap {
-    right: -4%;
-    height: calc(100% + (8 * var(--lead-size)));
+    left: 48%;
   }
 
   .historia__obrys--stroke {
