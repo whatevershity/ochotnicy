@@ -8,19 +8,20 @@ import {
 
 const HOME_COUNT = 8;
 
-/** Stałe banery — zawsze w pierwszym rzędzie, nie znikają z rotacji. */
-const PINNED_BANNERS = [
-  {
-    id: "dabrowszczacy-to-dopiero-poczatek",
-    kind: "Artykuł",
-    title: "Dąbrowszczacy to dopiero początek",
-    excerpt:
-      "– Dąbrowszczaków zostaje! – takie było hasło młodych ludzi, którzy mimo zimna zorganizowali akcję na ulicach warszawskiej Pragi. W pobliżu Bazaru Różyckiego zbierali podpisy pod petycją i rozdawali ulotki. Osobom gotowych ich wysłuchać wyjaśniali, że walczą o utrzymanie nazwy ulicy Dąbrowszczaków.",
-    image: "/aktualnosci/dabrowszczacy-to-dopiero-poczatek.jpg",
-    href: "https://www.tygodnikprzeglad.pl/dabrowszczacy-dopiero-poczatek/",
-    linkLabel: "Przeczytaj artykuł na tygodnikprzeglad.pl",
-  },
-] as const;
+/** Stały baner artykułu — zawsze w 3. kolumnie pierwszego rzędu. */
+const PINNED_ARTICLE = {
+  id: "dabrowszczacy-to-dopiero-poczatek",
+  kind: "Artykuł",
+  title: "Dąbrowszczacy to dopiero początek",
+  excerpt:
+    "– Dąbrowszczaków zostaje! – takie było hasło młodych ludzi, którzy mimo zimna zorganizowali akcję na ulicach warszawskiej Pragi. W pobliżu Bazaru Różyckiego zbierali podpisy pod petycją i rozdawali ulotki. Osobom gotowych ich wysłuchać wyjaśniali, że walczą o utrzymanie nazwy ulicy Dąbrowszczaków.",
+  image: "/aktualnosci/dabrowszczacy-to-dopiero-poczatek.jpg",
+  href: "https://www.tygodnikprzeglad.pl/dabrowszczacy-dopiero-poczatek/",
+  linkLabel: "Przeczytaj artykuł na tygodnikprzeglad.pl",
+} as const;
+
+/** 0-based index w siatce 4 kolumn: 3. kolumna = 2 */
+const PINNED_SLOT = 2;
 
 function NewsCard({ post }: { post: Aktualnosc }) {
   return (
@@ -56,13 +57,13 @@ function NewsCard({ post }: { post: Aktualnosc }) {
 }
 
 /**
- * Sekcja 4 — aktualności jak wcześniej (8 kart, 4 w rzędzie),
- * plus stałe banery w pierwszym rzędzie (3 kolumny).
+ * Sekcja 4 — 8 aktualności w siatce 4 kolumn;
+ * stały artykuł wstawiony w 3. kolumnie pierwszego rzędu.
  */
 export async function NewsSection() {
   const posts = (await getPagedAktualnosci()).slice(0, HOME_COUNT);
-  const firstRowNews = posts.slice(0, Math.max(0, 3 - PINNED_BANNERS.length));
-  const restNews = posts.slice(firstRowNews.length);
+  const before = posts.slice(0, PINNED_SLOT);
+  const after = posts.slice(PINNED_SLOT);
 
   return (
     <section
@@ -77,73 +78,63 @@ export async function NewsSection() {
           </h2>
         </header>
 
-        {posts.length === 0 && PINNED_BANNERS.length === 0 ? (
+        {posts.length === 0 ? (
           <p className="news__empty">
             Brak wpisów. Dodaj aktualność w panelu{" "}
             <Link href="/admin">/admin</Link>.
           </p>
         ) : (
-          <>
-            <ul className="news__row news__row--lead">
-              {PINNED_BANNERS.map((banner) => (
-                <li
-                  key={banner.id}
-                  className="news__card news__card--feature news__card--pinned"
-                >
-                  <article className="news__card-inner">
-                    <p className="news__kind">{banner.kind}</p>
-                    <a
-                      href={banner.href}
-                      className="news__thumb"
-                      tabIndex={-1}
-                      aria-hidden
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <Image
-                        src={banner.image}
-                        alt=""
-                        fill
-                        className="news__thumb-img"
-                        sizes="(max-width: 640px) 100vw, 33vw"
-                      />
-                    </a>
-                    <h3 className="news__card-title">
-                      <a
-                        href={banner.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {banner.title}
-                      </a>
-                    </h3>
-                    <p className="news__excerpt">{banner.excerpt}</p>
-                    <p className="news__ext">
-                      <a
-                        href={banner.href}
-                        className="news__ext-link"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {banner.linkLabel}
-                      </a>
-                    </p>
-                  </article>
-                </li>
-              ))}
-              {firstRowNews.map((post) => (
-                <NewsCard key={post.slug} post={post} />
-              ))}
-            </ul>
+          <ul className="news__grid">
+            {before.map((post) => (
+              <NewsCard key={post.slug} post={post} />
+            ))}
 
-            {restNews.length > 0 ? (
-              <ul className="news__grid">
-                {restNews.map((post) => (
-                  <NewsCard key={post.slug} post={post} />
-                ))}
-              </ul>
-            ) : null}
-          </>
+            <li className="news__card news__card--feature news__card--pinned">
+              <article className="news__card-inner">
+                <p className="news__kind">{PINNED_ARTICLE.kind}</p>
+                <a
+                  href={PINNED_ARTICLE.href}
+                  className="news__thumb"
+                  tabIndex={-1}
+                  aria-hidden
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Image
+                    src={PINNED_ARTICLE.image}
+                    alt=""
+                    fill
+                    className="news__thumb-img"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  />
+                </a>
+                <h3 className="news__card-title">
+                  <a
+                    href={PINNED_ARTICLE.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {PINNED_ARTICLE.title}
+                  </a>
+                </h3>
+                <p className="news__excerpt">{PINNED_ARTICLE.excerpt}</p>
+                <p className="news__ext">
+                  <a
+                    href={PINNED_ARTICLE.href}
+                    className="news__ext-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {PINNED_ARTICLE.linkLabel}
+                  </a>
+                </p>
+              </article>
+            </li>
+
+            {after.map((post) => (
+              <NewsCard key={post.slug} post={post} />
+            ))}
+          </ul>
         )}
 
         <p className="news__more">
