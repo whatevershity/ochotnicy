@@ -18,8 +18,28 @@ const HISTORIA_BODY = [
   "Dziś Stowarzyszenie Ochotnicy Wolności przypomina ich historię i postawy, uznając, że pamięć o tych antyfaszystowskich ochotnikach zasługuje na to, by była pielęgnowana i przywracana.",
 ] as const;
 
+const HISTORIA_PHOTOS = [
+  {
+    src: "/brand/historia/historia-1.jpg",
+    alt: "Grupa Dąbrowszczaków w terenie",
+  },
+  {
+    src: "/brand/historia/historia-2.jpg",
+    alt: "Uroczystość przy fladze batalionu",
+  },
+  {
+    src: "/brand/historia/historia-3.jpg",
+    alt: "Trzech Dąbrowszczaków z uniesionymi pięściami",
+  },
+  {
+    src: "/brand/historia/historia-4.jpg",
+    alt: "Grupa ochotników na tle wzgórza",
+  },
+] as const;
+
 /**
- * Sekcja 2: o nas + zdjęcie; sekcja 3: historia (granatowe tło + zwykły tekst).
+ * Sekcja 2: o nas + zdjęcie.
+ * Sekcja 3 (reka + tło żołnierzy): tytuł, zdjęcia | tekst + obrys.
  */
 export function DabrowszczacySection() {
   return (
@@ -67,16 +87,58 @@ export function DabrowszczacySection() {
         </div>
 
         <div className="historia__inner">
-          <article className="historia__panel">
-            <p className="historia__label">Historia</p>
+          <div className="historia__card">
             <h2 className="historia__title">Kim byli Dąbrowszczacy?</h2>
-            <p className="historia__lead">{HISTORIA_LEAD}</p>
-            <div className="historia__body">
-              {HISTORIA_BODY.map((paragraph) => (
-                <p key={paragraph.slice(0, 40)}>{paragraph}</p>
-              ))}
+
+            <div className="historia__stage">
+              <ul className="historia__photos">
+                {HISTORIA_PHOTOS.map((photo) => (
+                  <li key={photo.src} className="historia__photo">
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      fill
+                      className="historia__photo-img"
+                      sizes="14rem"
+                    />
+                  </li>
+                ))}
+              </ul>
+
+              <div className="historia__copy">
+                <div className="historia__obrys-wrap" aria-hidden="true">
+                  <Image
+                    src="/brand/historia/obrys-fill.png"
+                    alt=""
+                    width={1280}
+                    height={1600}
+                    className="historia__obrys historia__obrys--fill"
+                    sizes="(max-width: 900px) 70vw, 28vw"
+                  />
+                  <Image
+                    src="/brand/historia/obrys.png"
+                    alt=""
+                    width={1280}
+                    height={1600}
+                    className="historia__obrys historia__obrys--stroke"
+                    sizes="(max-width: 900px) 70vw, 28vw"
+                  />
+                </div>
+
+                <div className="historia__copy-inner">
+                  <div className="historia__lead-block">
+                    <p className="historia__label">HISTORIA</p>
+                    <h3 className="historia__lead">{HISTORIA_LEAD}</h3>
+                  </div>
+                  <div className="historia__body">
+                    {HISTORIA_BODY.map((paragraph) => (
+                      <p key={paragraph.slice(0, 40)}>{paragraph}</p>
+                    ))}
+                  </div>
+                </div>
+              </div>
             </div>
-          </article>
+          </div>
         </div>
       </div>
     </section>
