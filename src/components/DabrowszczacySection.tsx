@@ -8,10 +8,13 @@ const LEAD_AFTER =
 const ASIDE_AFTER_CAMPAIGN =
   ", której celem było powstrzymanie zmiany nazwy ulicy w ramach tzw. dekomunizacji. Organizowaliśmy protesty, debaty, pokazy filmowe, wydarzenia rocznicowe, zbiórki podpisów oraz działania na rzecz przywracania pamięci o Dąbrowszczakach, współpracując również z organizacjami zagranicznymi.";
 
-const ASIDE_REST = [
-  "W 2017 roku powołaliśmy Stowarzyszenie Ochotnicy Wolności, poszerzając zakres naszej działalności. Realizowaliśmy m.in. projekty wydawnicze, komiks o Dąbrowszczakach, publikację pamiętników polskich ochotników, mural w Warszawie oraz międzynarodowe projekty badawcze.",
-  "Pamięć o ochotnikach Brygad Międzynarodowych, ich odwadze i wartościach, pozostaje dla nas szczególnie ważna wobec narastającego nacjonalizmu, uprzedzeń i nierówności. Wierzymy, że historia Dąbrowszczaków i ich walki „za wolność waszą i naszą” zasługuje na pamięć i pielęgnowanie.",
-] as const;
+const ASIDE_P2_BEFORE =
+  "W 2017 roku powołaliśmy Stowarzyszenie Ochotnicy Wolności, poszerzając zakres naszej działalności. Realizowaliśmy m.in. ";
+const ASIDE_P2_AFTER =
+  " wydawnicze, komiks o Dąbrowszczakach, publikację pamiętników polskich ochotników, mural w Warszawie oraz międzynarodowe projekty badawcze.";
+
+const ASIDE_P3 =
+  "Pamięć o ochotnikach Brygad Międzynarodowych, ich odwadze i wartościach, pozostaje dla nas szczególnie ważna wobec narastającego nacjonalizmu, uprzedzeń i nierówności. Wierzymy, że historia Dąbrowszczaków i ich walki „za wolność waszą i naszą” zasługuje na pamięć i pielęgnowanie.";
 
 const HISTORIA_LEAD =
   "Dąbrowszczacy to polskie ochotniczki i ochotnicy, którzy w latach 1936–1939 wzięli udział w hiszpańskiej wojnie domowej. Po wybuchu buntu faszystowskich generałów przeciwko Republice Hiszpańskiej do Hiszpanii przybyły dziesiątki tysięcy antyfaszystów z całego świata. Wśród nich znalazło się około 5 tysięcy osób z Polski – jedna z najliczniejszych grup narodowych w Brygadach Międzynarodowych.";
@@ -24,7 +27,7 @@ const HISTORIA_BODY = [
 
 /**
  * Sekcja 2: „o nas” + oznaczenia (Dąbrowszczacy → #historia,
- * „Łapy precz…” → /kampania); zdjęcie; historia.
+ * „Łapy precz…” → /kampania, projekty → /projekty); zdjęcie; historia.
  */
 export function DabrowszczacySection() {
   return (
@@ -63,9 +66,18 @@ export function DabrowszczacySection() {
             </span>
             {ASIDE_AFTER_CAMPAIGN}
           </p>
-          {ASIDE_REST.map((paragraph) => (
-            <p key={paragraph.slice(0, 32)}>{paragraph}</p>
-          ))}
+          <p>
+            {ASIDE_P2_BEFORE}
+            <span className="dabrow__mark">
+              <span className="dabrow__mark-pin" aria-hidden="true" />
+              <span className="dabrow__mark-word">projekty</span>
+              <a href="/projekty" className="dabrow__mark-hint">
+                obejrzyj nasze projekty!
+              </a>
+            </span>
+            {ASIDE_P2_AFTER}
+          </p>
+          <p>{ASIDE_P3}</p>
         </div>
 
         <figure className="dabrow__photo">
