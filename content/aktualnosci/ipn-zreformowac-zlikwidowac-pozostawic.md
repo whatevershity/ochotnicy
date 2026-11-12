@@ -2,7 +2,7 @@
 title: "“IPN: Zreformować? Zlikwidować? Pozostawić?”"
 date: "2020-07-22"
 excerpt: "Prezentujemy nagranie rozmowy, która odbyła się rok temu, 20 lipca 2019 roku w ramach wydarzenia “Pamięci Dąbrowszczaków – 83. rocznica wybuchu wojny w Hiszpanii” organizowanego przez Stowarzyszenie Ochotnicy Wolności. Tematem rozmowy był stosunek partii opozycyjnych do…"
-image: "/brand/mural-no-pasaran.jpg"
+image: "/aktualnosci/ipn-zreformowac-zlikwidowac-pozostawic.png"
 source: "https://www.ochotnicywolnosci.org/ipn-zreformowac-zlikwidowac-pozostawic/"
 ---
 

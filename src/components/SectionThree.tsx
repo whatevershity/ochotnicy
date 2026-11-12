@@ -1,27 +1,13 @@
-import Image from "next/image";
-
 /**
- * Sekcja 3 — pełne tło archiwalne (ochotniczka i towarzysz).
- * Treść na razie krótka; układ pod dalsze wskazówki.
+ * Sekcja 3 — na razie sam tekst; zdjęcie wyłączone do decyzji o układzie.
  */
 export function SectionThree() {
   return (
     <section
       id="sekcja-3"
       aria-labelledby="sekcja-3-heading"
-      className="sec3"
+      className="sec3 sec3--plain"
     >
-      <div className="sec3__bg" aria-hidden>
-        <Image
-          src="/brand/section3-bg.png"
-          alt=""
-          fill
-          className="sec3__bg-img"
-          sizes="100vw"
-          priority={false}
-        />
-      </div>
-
       <div className="sec3__inner">
         <h2 id="sekcja-3-heading" className="sec3__title">
           Za wolność waszą i naszą

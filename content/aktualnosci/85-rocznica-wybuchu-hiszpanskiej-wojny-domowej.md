@@ -2,7 +2,7 @@
 title: "85. rocznica wybuchu hiszpańskiej wojny domowej"
 date: "2021-08-10"
 excerpt: "17 lipca Stowarzyszenie Ochotnicy Wolności zorganizowało w Warszawie coroczne obchody upamiętniające udział antyfaszystowskich ochotników i ochotniczki z Polski w hiszpańskiej wojnie domowej. W tym roku obchody podzielone zostały na dwie części."
-image: "/brand/mural-no-pasaran.jpg"
+image: "/aktualnosci/85-rocznica-wybuchu-hiszpanskiej-wojny-domowej.jpg"
 source: "https://www.ochotnicywolnosci.org/85-rocznica-wybuchu-hiszpanskiej-wojny-domowej/"
 ---
 

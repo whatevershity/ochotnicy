@@ -2,7 +2,7 @@
 title: "Mural upamiętniający Dąbrowszczaków"
 date: "2021-06-22"
 excerpt: "W 85. rocznicę wybuchu hiszpańskiej wojny domowej pragniemy upamiętnić Dąbrowszczaków – antyfaszystki i antyfaszystów z Polski, którzy pod hasłem „za wolność Waszą i naszą” walczyli w obronie II Republiki Hiszpańskiej i klasy pracującej…"
-image: "/brand/mural-no-pasaran.jpg"
+image: "/aktualnosci/mural-upamietniajacy-dabrowszczakow.jpg"
 source: "https://www.ochotnicywolnosci.org/mural-upamietniajacy-dabrowszczakow/"
 ---
 

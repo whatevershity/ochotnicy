@@ -6,6 +6,7 @@ import {
   getAktualnosc,
   getPagedAktualnosci,
 } from "@/lib/aktualnosci";
+import { renderSimpleMarkdown } from "@/lib/simple-markdown";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -44,9 +45,7 @@ export default async function AktualnoscPage({ params }: Props) {
         </time>
         <h1 className="news-article__title">{post.title}</h1>
         <div className="news-article__body">
-          {post.body.split(/\n\n+/).map((para) => (
-            <p key={para.slice(0, 48)}>{para}</p>
-          ))}
+          {renderSimpleMarkdown(post.body)}
         </div>
       </article>
     </main>

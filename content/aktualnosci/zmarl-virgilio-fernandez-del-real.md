@@ -2,7 +2,7 @@
 title: "Zmarł Virgilio Fernandez del Real"
 date: "2019-12-17"
 excerpt: "Jeden z ostatnich hiszpańskich żołnierzy XIII Brygady Międzynarodowej im. J. Dąbrowskiego, Virgilio Fernandez del Real zmarł dziś w wieku 100 lat w Meksyku. Virgilio był lekarzem i porucznikiem służby medycznej w 35 Dywizji Brygad Międzynarodowych, całą hiszpańską wojnę…"
-image: "/brand/mural-no-pasaran.jpg"
+image: "/aktualnosci/zmarl-virgilio-fernandez-del-real.jpg"
 source: "https://www.ochotnicywolnosci.org/zmarl-virgilio-fernandez-del-real/"
 ---
 

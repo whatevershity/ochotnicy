@@ -1,30 +1,32 @@
 import Link from "next/link";
 import { connection } from "next/server";
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { getIdentity } from "../../../cursor/identity";
 import { AdminPostForm } from "@/components/AdminPostForm";
+import {
+  adminPasswordConfigured,
+  isAdminCookieHeader,
+} from "@/lib/admin-auth";
 
 export const metadata = {
   title: "Dodaj wpis — Ochotnicy Wolności",
   robots: { index: false, follow: false },
 };
 
-/** Panel wymaga identity / headers — nie prerenderuj. */
 export const instant = false;
 
 export default async function AdminPage() {
   await connection();
-  const headerList = await headers();
-  const identity = await getIdentity(headerList);
+  const h = await headers();
+  const viewer = await getIdentity(h);
 
-  if (!identity.verified || identity.kind !== "person") {
+  if (!viewer.verified || viewer.kind !== "person") {
     return (
       <main className="admin-page">
         <div className="admin-page__inner">
           <h1 className="admin-page__title">Dodaj aktualność</h1>
           <p className="admin-page__lead">
-            Ta strona jest tylko dla osób zalogowanych do aplikacji. Otwórz ją
-            po zalogowaniu w Cursor (aplikacja prywatna).
+            Ta strona jest tylko dla osób zalogowanych do aplikacji.
           </p>
           <p className="news-page__back">
             <Link href="/">← Strona główna</Link>
@@ -33,6 +35,14 @@ export default async function AdminPage() {
       </main>
     );
   }
+
+  const jar = await cookies();
+  const cookieHeader = jar
+    .getAll()
+    .map((c) => `${c.name}=${encodeURIComponent(c.value)}`)
+    .join("; ");
+  const needsPassword =
+    adminPasswordConfigured() && !isAdminCookieHeader(cookieHeader || null);
 
   return (
     <main className="admin-page">
@@ -43,12 +53,11 @@ export default async function AdminPage() {
         <header className="admin-page__header">
           <p className="news__eyebrow">Panel</p>
           <h1 className="admin-page__title">Dodaj aktualność</h1>
-          <p className="admin-page__lead">
-            Wpisz tytuł, datę i treść, ewentualnie dodaj zdjęcie — i kliknij
-            „Opublikuj”. Bez plików Markdown.
-          </p>
         </header>
-        <AdminPostForm defaultDate={new Date().toISOString().slice(0, 10)} />
+        <AdminPostForm
+          defaultDate={new Date().toISOString().slice(0, 10)}
+          needsPassword={needsPassword}
+        />
       </div>
     </main>
   );

@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { requireIdentity } from "../../../../cursor/identity";
+import { isAdminRequest } from "@/lib/admin-auth";
 import {
   DEFAULT_IMAGE,
   slugExists,
@@ -9,11 +10,48 @@ import { sql } from "@/lib/db";
 
 const MAX_IMAGE_BYTES = 1_500_000;
 
+function sniffImageMime(buf: Buffer): string | null {
+  if (buf.length >= 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) {
+    return "image/jpeg";
+  }
+  if (
+    buf.length >= 8 &&
+    buf[0] === 0x89 &&
+    buf[1] === 0x50 &&
+    buf[2] === 0x4e &&
+    buf[3] === 0x47
+  ) {
+    return "image/png";
+  }
+  if (
+    buf.length >= 6 &&
+    buf[0] === 0x47 &&
+    buf[1] === 0x49 &&
+    buf[2] === 0x46
+  ) {
+    return "image/gif";
+  }
+  if (
+    buf.length >= 12 &&
+    buf.toString("ascii", 0, 4) === "RIFF" &&
+    buf.toString("ascii", 8, 12) === "WEBP"
+  ) {
+    return "image/webp";
+  }
+  return null;
+}
+
 export async function POST(request: Request) {
   const identity = await requireIdentity(request);
   if (identity instanceof Response) return identity;
   if (identity.kind === "key") {
     return Response.json({ error: "Niedozwolone." }, { status: 403 });
+  }
+  if (!isAdminRequest(request)) {
+    return Response.json(
+      { error: "Wymagane hasło administratora." },
+      { status: 401 },
+    );
   }
 
   let form: FormData;
@@ -66,15 +104,15 @@ export async function POST(request: Request) {
         { status: 400 },
       );
     }
-    const mime = file.type || "image/jpeg";
-    if (!mime.startsWith("image/")) {
+    imageBytes = Buffer.from(await file.arrayBuffer());
+    const sniffed = sniffImageMime(imageBytes);
+    if (!sniffed) {
       return Response.json(
-        { error: "Plik musi być obrazem." },
+        { error: "Plik musi być obrazem (JPG, PNG, GIF lub WebP)." },
         { status: 400 },
       );
     }
-    imageBytes = Buffer.from(await file.arrayBuffer());
-    imageMime = mime;
+    imageMime = sniffed;
   } else if (imageUrlRaw) {
     if (!/^https?:\/\//i.test(imageUrlRaw) && !imageUrlRaw.startsWith("/")) {
       return Response.json(

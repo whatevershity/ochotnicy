@@ -2,7 +2,7 @@
 title: "Pamięci Robotniczej Brygady Obrony Warszawy"
 date: "2020-08-27"
 excerpt: "6 września 1939 roku z inicjatywy Polskiej Partii Socjalistycznej i klasowych związków zawodowych powołano do życia Robotniczą Brygadę Obrony Warszawy – ochotniczą formację antyfaszystowską, do której wstąpiło 5 tysięcy robotników pragnących bronić stolicy przed hitlerowską…"
-image: "/brand/mural-no-pasaran.jpg"
+image: "/aktualnosci/pamieci-robotniczej-brygady-obrony-warszawy.jpg"
 source: "https://www.ochotnicywolnosci.org/pamieci-robotniczej-brygady-obrony-warszawy/"
 ---
 

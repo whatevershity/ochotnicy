@@ -2,7 +2,7 @@
 title: "Relacja z obchodów 83. rocznicy wybuchu hiszpańskiej wojny domowej"
 date: "2019-07-21"
 excerpt: "Za nami kolejna, 83. rocznica wybuchu hiszpańskiej wojny domowej i związane z nią przygotowane przez nasze stowarzyszenie wydarzenia upamiętniające Dąbrowszczaków. W południe tradycyjnie spotkaliśmy się przy kwaterze Dąbrowszczaków na Powązkach Wojskowych. Przypomnieliśmy o…"
-image: "/brand/mural-no-pasaran.jpg"
+image: "/aktualnosci/relacja-z-obchodow-83-rocznicy-wybuchu-hiszpanskiej-wojny-domowej.png"
 source: "https://www.ochotnicywolnosci.org/relacja-z-obchodow-83-rocznicy-wybuchu-hiszpanskiej-wojny-domowej/"
 ---
 

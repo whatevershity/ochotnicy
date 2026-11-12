@@ -2,7 +2,7 @@
 title: "Złożyliśmy kwiaty na grobie Mariny Calvo de Fernandez"
 date: "2019-12-12"
 excerpt: "Na warszawskim Cmentarzu Wojskowym na Powązkach znajduje się grób Hiszpanki Mariny Calvo de Fernandez. Urodziła się w 1922 roku, była członkinią organizacji Juventudes Socialistas Unificadas (Zjednoczona Młodzież Socjalistyczna). Po upadku Republiki Hiszpańskiej przedostała…"
-image: "/brand/mural-no-pasaran.jpg"
+image: "/aktualnosci/zlozylismy-kwiaty-na-grobie-mariny-calvo-de-fernandez.jpg"
 source: "https://www.ochotnicywolnosci.org/zlozylismy-kwiaty-na-grobie-mariny-calvo-de-fernandez/"
 ---
 

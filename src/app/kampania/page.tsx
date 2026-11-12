@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 export const metadata = {
-  title: "Kampania Łapy precz od ul. Dąbrowszczaków — Ochotnicy Wolności",
+  title: "Kampania „Łapy precz od ul. Dąbrowszczaków” — Ochotnicy Wolności",
   description:
     "Historia kampanii w obronie nazwy ulicy Dąbrowszczaków w Warszawie (2015–2019).",
 };

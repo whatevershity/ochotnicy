@@ -2,7 +2,7 @@
 title: "Mural dla Dąbrowszczaków – ODSŁONIĘCIE"
 date: "2021-07-13"
 excerpt: "17 lipca 2021 roku (sobota), dokładnie w 85. rocznicę wybuchu hiszpańskiej wojny domowej – pierwszego militarnego starcia z siłami faszystowskimi, odsłonimy mural poświęcony Dąbrowszczakom…"
-image: "/brand/mural-no-pasaran.jpg"
+image: "/aktualnosci/mural-dla-dabrowszczakow-odsloniecie.png"
 source: "https://www.ochotnicywolnosci.org/mural-dla-dabrowszczakow-odsloniecie/"
 ---
 

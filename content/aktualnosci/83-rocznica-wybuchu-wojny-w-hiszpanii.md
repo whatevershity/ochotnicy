@@ -2,7 +2,7 @@
 title: "83. rocznica wybuchu wojny w Hiszpanii"
 date: "2019-06-20"
 excerpt: "Przy okazji 83. rocznicy wybuchu hiszpańskiej wojny domowej zapraszamy na wydarzenie upamiętniające Dąbrowszczaków – antyfaszystów i antyfaszystki z Polski biorących w niej udział. W ramach obchodów chcemy również uczcić niedawne przywrócenie ulicy Dąbrowszczaków na mapę…"
-image: "/brand/mural-no-pasaran.jpg"
+image: "/aktualnosci/83-rocznica-wybuchu-wojny-w-hiszpanii.jpg"
 source: "https://www.ochotnicywolnosci.org/83-rocznica-wybuchu-wojny-w-hiszpanii/"
 ---
 

@@ -1,13 +1,11 @@
 /**
- * Stopka pod aktualnościami — granat, grid kolumn do lewej,
- * cienkie kreski, zgrabne linki (styl z referencji, nie „jebutny”).
- * Menu „Kontakt” → /#kontakt
+ * Stopka: Nawigacja → Darowizny → Artykuły → Przyjaciele → Media → Kontakt.
  */
 
 const NAV = [
   { href: "/#dabrowszczacy", label: "O nas" },
   { href: "/#aktualnosci", label: "Aktualności" },
-  { href: "/kampania", label: "Kampania Łapy precz…" },
+  { href: "/kampania", label: "Kampania „Łapy precz…”" },
   { href: "/#kontakt", label: "Kontakt" },
   { href: "/aktualnosci", label: "Wszystkie aktualności" },
   { href: "/admin", label: "Dodaj wpis" },
@@ -43,7 +41,6 @@ const FRIENDS = [
   },
 ] as const;
 
-/** Ze starej sekcji /artykuly/ — krótkie → kotwica na liście, długi → podstrona */
 const ARTYKULY = [
   {
     href: "/aktualnosci#dabrowszczacy-ochotnicy-wolnosci-i-sprawiedliwosci",
@@ -105,39 +102,6 @@ export function SiteFooter() {
           </div>
 
           <div className="site-footer__col">
-            <p className="site-footer__col-name">Media</p>
-            <hr className="site-footer__rule" aria-hidden />
-            <ul className="site-footer__links site-footer__links--compact">
-              {MEDIA.map((item) => (
-                <li key={item.label}>
-                  <a href={item.href} target="_blank" rel="noopener noreferrer">
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="site-footer__col">
-            <p className="site-footer__col-name">Kontakt</p>
-            <hr className="site-footer__rule" aria-hidden />
-            <ul className="site-footer__links site-footer__links--compact">
-              <li>
-                <a href="mailto:ochotnicywolnosci@gmail.com">
-                  ochotnicywolnosci@gmail.com
-                </a>
-              </li>
-              <li>
-                <span className="site-footer__muted">
-                  ul. Świeradowska 47
-                  <br />
-                  02-662 Warszawa
-                </span>
-              </li>
-            </ul>
-          </div>
-
-          <div className="site-footer__col">
             <p className="site-footer__col-name">Darowizny</p>
             <hr className="site-footer__rule" aria-hidden />
             <p className="site-footer__account">
@@ -171,6 +135,43 @@ export function SiteFooter() {
                   </a>
                 </li>
               ))}
+            </ul>
+          </div>
+
+          <div className="site-footer__col">
+            <p className="site-footer__col-name">Media</p>
+            <hr className="site-footer__rule" aria-hidden />
+            <ul className="site-footer__links site-footer__links--compact">
+              {MEDIA.map((item) => (
+                <li key={item.label}>
+                  <a href={item.href} target="_blank" rel="noopener noreferrer">
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="site-footer__col">
+            <p className="site-footer__col-name">Kontakt</p>
+            <hr className="site-footer__rule" aria-hidden />
+            <ul className="site-footer__links site-footer__links--compact">
+              <li>
+                <a
+                  className="site-footer__mail"
+                  href="mailto:ochotnicywolnosci@gmail.com"
+                >
+                  <span>ochotnicywolnosci</span>
+                  <span>@gmail.com</span>
+                </a>
+              </li>
+              <li>
+                <span className="site-footer__muted">
+                  ul. Świeradowska 47
+                  <br />
+                  02-662 Warszawa
+                </span>
+              </li>
             </ul>
           </div>
         </div>

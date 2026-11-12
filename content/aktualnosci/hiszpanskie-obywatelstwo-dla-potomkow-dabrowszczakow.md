@@ -2,7 +2,7 @@
 title: "Hiszpańskie obywatelstwo dla potomków Dąbrowszczaków!"
 date: "2020-09-19"
 excerpt: "Pablo Iglesias, wicepremier Hiszpanii, ogłosił kilka dni temu na Twitterze elektryzującą wiadomość: potomkowie ochotników i ochotniczek Brygad Międzynarodowych będą mogli ubiegać się o obywatelstwo Hiszpańskie. Póki co nie są znane szczegóły. Obecnie rząd pracuje nad nową,…"
-image: "/brand/mural-no-pasaran.jpg"
+image: "/aktualnosci/hiszpanskie-obywatelstwo-dla-potomkow-dabrowszczakow.jpg"
 source: "https://www.ochotnicywolnosci.org/hiszpanskie-obywatelstwo-dla-potomkow-dabrowszczakow/"
 ---
 

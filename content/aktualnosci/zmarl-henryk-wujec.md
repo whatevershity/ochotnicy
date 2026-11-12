@@ -2,7 +2,7 @@
 title: "Zmarł Henryk Wujec"
 date: "2020-08-16"
 excerpt: "15 sierpnia zmarł Henryk Wujec, legendarny działacz Solidarności i Komitetu Obrony Robotników, polityk i poseł. Chcielibyśmy wspomnieć jego istotny udział w obronie pamięci o Dąbrowszczakach. Gdy w listopadzie 1990 roku w Sejmie dyskutowano nad nową ustawą o uprawnieniach…"
-image: "/brand/mural-no-pasaran.jpg"
+image: "/aktualnosci/zmarl-henryk-wujec.png"
 source: "https://www.ochotnicywolnosci.org/zmarl-henryk-wujec/"
 ---
 

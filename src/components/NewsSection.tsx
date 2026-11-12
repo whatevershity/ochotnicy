@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   formatAktualnoscDate,
@@ -7,8 +8,7 @@ import {
 const HOME_COUNT = 8;
 
 /**
- * Sekcja 4 — aktualności: 8 kart (4 w rzędzie), „Zobacz wszystkie”.
- * Krótkie artykuły listOnly nie idą tu (tylko pełna lista).
+ * Sekcja 4 — aktualności: 8 kart ze zdjęciami, „Zobacz wszystkie”.
  */
 export async function NewsSection() {
   const posts = (await getPagedAktualnosci()).slice(0, HOME_COUNT);
@@ -37,6 +37,24 @@ export async function NewsSection() {
             {posts.map((post) => (
               <li key={post.slug} className="news__card">
                 <article className="news__card-inner">
+                  <Link
+                    href={`/aktualnosci/${post.slug}`}
+                    className="news__thumb"
+                    tabIndex={-1}
+                    aria-hidden
+                  >
+                    <Image
+                      src={post.image}
+                      alt=""
+                      fill
+                      className="news__thumb-img"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      unoptimized={
+                        post.image.startsWith("/api/") ||
+                        post.image.startsWith("http")
+                      }
+                    />
+                  </Link>
                   <time
                     className="news__date"
                     dateTime={post.date}

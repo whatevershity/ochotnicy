@@ -74,7 +74,7 @@ export function ManifestSection() {
               Aktualności
             </a>
             <a className="site-menu__link" href="/kampania">
-              Kampania Łapy precz…
+              Kampania „Łapy precz…”
             </a>
           </div>
           <div className="site-menu__right">
