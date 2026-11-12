@@ -108,11 +108,19 @@ export function DabrowszczacySection() {
               <div className="historia__copy">
                 <div className="historia__obrys-wrap" aria-hidden="true">
                   <Image
+                    src="/brand/historia/obrys-fill.png"
+                    alt=""
+                    width={1280}
+                    height={1600}
+                    className="historia__obrys historia__obrys--fill"
+                    sizes="(max-width: 900px) 70vw, 28vw"
+                  />
+                  <Image
                     src="/brand/historia/obrys.png"
                     alt=""
                     width={1280}
                     height={1600}
-                    className="historia__obrys"
+                    className="historia__obrys historia__obrys--stroke"
                     sizes="(max-width: 900px) 70vw, 28vw"
                   />
                 </div>

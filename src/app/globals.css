@@ -996,13 +996,15 @@ body {
   overflow: visible;
 }
 
-/* Cień na wrapperze (pełna siła jak karta) — opacity tylko na samym PNG */
+/* Biel + kreska; cień jak karta — wystająca ręka/stopa białe */
 .historia__obrys-wrap {
   position: absolute;
   z-index: 0;
   left: 42%;
   top: 50%;
   transform: translate(-20%, -50%);
+  display: grid;
+  justify-items: start;
   height: calc(100% + (6 * var(--lead-size)));
   width: auto;
   pointer-events: none;
@@ -1012,6 +1014,7 @@ body {
 }
 
 .historia__obrys {
+  grid-area: 1 / 1;
   display: block;
   height: 100%;
   width: auto;
@@ -1020,6 +1023,13 @@ body {
   object-fit: contain;
   object-position: center;
   user-select: none;
+}
+
+.historia__obrys--fill {
+  opacity: 1;
+}
+
+.historia__obrys--stroke {
   opacity: 0.5;
 }
 
@@ -1135,7 +1145,7 @@ body {
     left: 48%;
   }
 
-  .historia__obrys {
+  .historia__obrys--stroke {
     opacity: 0.42;
   }
 }
