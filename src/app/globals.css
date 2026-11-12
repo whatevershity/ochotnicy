@@ -1023,21 +1023,18 @@ body {
   background: #fff;
 }
 
-/* Obrys jak w reka — może wystawać też u góry */
+/* Obrys przezroczysty w tle — bez wypełnienia */
 .historia__obrys-wrap {
   position: absolute;
   z-index: 0;
   left: 42%;
   top: 50%;
-  transform: translate(-20%, -50%);
+  transform: translate(-20%, calc(-50% - 10px));
   display: grid;
   justify-items: start;
-  height: calc(100% + (6 * var(--lead-size)));
+  height: calc(100% + (4.75 * var(--lead-size)));
   width: auto;
   pointer-events: none;
-  filter:
-    drop-shadow(0 1px 0 color-mix(in srgb, var(--ow-navy) 4%, transparent))
-    drop-shadow(0 14px 36px rgba(1, 22, 39, 0.06));
 }
 
 .historia__obrys {
@@ -1053,13 +1050,12 @@ body {
 }
 
 .historia__obrys--fill {
-  z-index: 0;
-  opacity: 1;
+  display: none;
 }
 
 .historia__obrys--stroke {
-  z-index: 1;
-  opacity: 1;
+  z-index: 0;
+  opacity: 0.38;
   filter: brightness(0);
 }
 
