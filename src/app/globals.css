@@ -834,7 +834,7 @@ body {
 
 .dabrow__hl {
   color: var(--ow-bg);
-  background: var(--hl-ink, #181818);
+  background: color-mix(in srgb, var(--hl-ink, #181818) 50%, transparent);
   font-size: 0.88em;
   font-weight: inherit;
   line-height: inherit;
@@ -843,12 +843,16 @@ body {
   padding: 0.02em 0.14em;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
-  transition: opacity 0.15s ease;
+  transform-origin: center;
+  transition:
+    background-color 0.15s ease,
+    transform 0.15s ease;
 }
 
 .dabrow__hl:hover,
 .dabrow__hl:focus-visible {
-  opacity: 0.78;
+  background: color-mix(in srgb, var(--hl-ink, #181818) 58%, transparent);
+  transform: scale(1.04);
 }
 
 .dabrow__aside {
