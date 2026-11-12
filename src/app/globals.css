@@ -834,6 +834,11 @@ body {
   white-space: nowrap;
 }
 
+.dabrow__mark--long {
+  white-space: normal;
+  max-width: 100%;
+}
+
 .dabrow__mark-pin {
   position: absolute;
   left: 50%;
@@ -845,6 +850,7 @@ body {
   border-top: 0.42em solid var(--ow-navy);
   transform: translateX(-50%);
   pointer-events: none;
+  transition: border-top-color 0.2s ease;
 }
 
 .dabrow__mark-word {
@@ -858,6 +864,28 @@ body {
   letter-spacing: 0.01em;
   line-height: 1.15;
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--ow-navy) 18%, transparent);
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.dabrow__mark--long .dabrow__mark-word {
+  white-space: normal;
+  font-size: 1em;
+  line-height: 1.25;
+}
+
+.dabrow__mark:hover .dabrow__mark-word,
+.dabrow__mark:focus-within .dabrow__mark-word {
+  color: color-mix(in srgb, var(--ow-navy) 82%, var(--ow-accent));
+  background: color-mix(in srgb, #fff 92%, var(--ow-navy));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ow-navy) 32%, transparent);
+}
+
+.dabrow__mark:hover .dabrow__mark-pin,
+.dabrow__mark:focus-within .dabrow__mark-pin {
+  border-top-color: color-mix(in srgb, var(--ow-navy) 75%, var(--ow-accent));
 }
 
 .dabrow__mark-hint {
@@ -866,7 +894,7 @@ body {
   top: calc(100% + 0.35rem);
   z-index: 3;
   width: max-content;
-  max-width: 11rem;
+  max-width: 12rem;
   margin: 0;
   padding: 0;
   transform: translateX(-50%);
@@ -877,12 +905,19 @@ body {
   line-height: 1.4;
   color: rgba(24, 24, 24, 0.48);
   text-decoration: none;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
   text-align: center;
   white-space: normal;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.18s ease, visibility 0.18s ease;
+  transition:
+    opacity 0.2s ease,
+    visibility 0.2s ease,
+    color 0.2s ease,
+    text-decoration-color 0.2s ease;
 }
 
 .dabrow__mark:hover .dabrow__mark-hint,
@@ -894,9 +929,9 @@ body {
 
 .dabrow__mark-hint:hover,
 .dabrow__mark-hint:focus-visible {
-  color: var(--ow-navy);
+  color: color-mix(in srgb, var(--ow-navy) 70%, rgba(24, 24, 24, 0.55));
   text-decoration: underline;
-  text-underline-offset: 0.15em;
+  text-decoration-color: color-mix(in srgb, var(--ow-navy) 45%, transparent);
 }
 
 .dabrow__aside {

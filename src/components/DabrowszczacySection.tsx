@@ -5,8 +5,10 @@ const LEAD_BEFORE =
 const LEAD_AFTER =
   " – antyfaszystki i antyfaszyści z Polski, którzy jako ochotniczki i ochotnicy wzięli udział w hiszpańskiej wojnie domowej (1936-1939) walcząc z faszyzmem w obronie Republiki Hiszpańskiej.";
 
-const ASIDE = [
-  "Nasza działalność rozpoczęła się w 2015 roku od inicjatywy „Łapy precz od ul. Dąbrowszczaków”, której celem było powstrzymanie zmiany nazwy ulicy w ramach tzw. dekomunizacji. Organizowaliśmy protesty, debaty, pokazy filmowe, wydarzenia rocznicowe, zbiórki podpisów oraz działania na rzecz przywracania pamięci o Dąbrowszczakach, współpracując również z organizacjami zagranicznymi.",
+const ASIDE_AFTER_CAMPAIGN =
+  ", której celem było powstrzymanie zmiany nazwy ulicy w ramach tzw. dekomunizacji. Organizowaliśmy protesty, debaty, pokazy filmowe, wydarzenia rocznicowe, zbiórki podpisów oraz działania na rzecz przywracania pamięci o Dąbrowszczakach, współpracując również z organizacjami zagranicznymi.";
+
+const ASIDE_REST = [
   "W 2017 roku powołaliśmy Stowarzyszenie Ochotnicy Wolności, poszerzając zakres naszej działalności. Realizowaliśmy m.in. projekty wydawnicze, komiks o Dąbrowszczakach, publikację pamiętników polskich ochotników, mural w Warszawie oraz międzynarodowe projekty badawcze.",
   "Pamięć o ochotnikach Brygad Międzynarodowych, ich odwadze i wartościach, pozostaje dla nas szczególnie ważna wobec narastającego nacjonalizmu, uprzedzeń i nierówności. Wierzymy, że historia Dąbrowszczaków i ich walki „za wolność waszą i naszą” zasługuje na pamięć i pielęgnowanie.",
 ] as const;
@@ -21,8 +23,8 @@ const HISTORIA_BODY = [
 ] as const;
 
 /**
- * Sekcja 2: „o nas” + oznaczenie Dąbrowszczacy (hover → link do #historia);
- * zdjęcie onas z podpisem; pod zdjęciem: historia.
+ * Sekcja 2: „o nas” + oznaczenia (Dąbrowszczacy → #historia,
+ * „Łapy precz…” → /kampania); zdjęcie; historia.
  */
 export function DabrowszczacySection() {
   return (
@@ -48,7 +50,20 @@ export function DabrowszczacySection() {
         </div>
 
         <div className="dabrow__aside">
-          {ASIDE.map((paragraph) => (
+          <p>
+            Nasza działalność rozpoczęła się w 2015 roku od inicjatywy{" "}
+            <span className="dabrow__mark dabrow__mark--long">
+              <span className="dabrow__mark-pin" aria-hidden="true" />
+              <span className="dabrow__mark-word">
+                „Łapy precz od ul. Dąbrowszczaków”
+              </span>
+              <a href="/kampania" className="dabrow__mark-hint">
+                przeczytaj o kampanii
+              </a>
+            </span>
+            {ASIDE_AFTER_CAMPAIGN}
+          </p>
+          {ASIDE_REST.map((paragraph) => (
             <p key={paragraph.slice(0, 32)}>{paragraph}</p>
           ))}
         </div>
