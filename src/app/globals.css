@@ -887,25 +887,24 @@ body {
   white-space: normal;
 }
 
-/* Sekcja 3: zdjęcia + tekst + obrys — jedna wysokość, na środku */
+/* Sekcja 3: zdjęcia + tekst + obrys — jedna wysokość, cały blok na środku */
 .historia {
   grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
   width: 100%;
-  max-width: min(100%, 56rem);
-  justify-self: center;
+  max-width: none;
   margin-top: clamp(2rem, 5vw, 3.5rem);
-  margin-inline: auto;
   overflow: visible;
 }
 
 .historia__stage {
   display: grid;
-  grid-template-columns: minmax(13rem, 16rem) minmax(0, 36rem);
+  grid-template-columns: 15rem 34rem;
   column-gap: 0.85rem;
-  align-items: stretch; /* zdjęcia = wysokość tekstu */
-  width: fit-content;
+  align-items: stretch;
+  width: max-content;
   max-width: 100%;
-  margin-inline: auto;
   overflow: visible;
 }
 
@@ -916,10 +915,9 @@ body {
   display: grid;
   grid-template-rows: repeat(4, minmax(0, 1fr));
   gap: 0.35rem;
-  align-self: stretch;
   height: 100%;
-  width: 100%;
   min-height: 0;
+  align-self: stretch;
 }
 
 .historia__photo {
@@ -931,9 +929,6 @@ body {
 }
 
 .historia__photo-img {
-  display: block;
-  width: 100%;
-  height: 100%;
   object-fit: cover;
   object-position: center;
   filter: grayscale(1) contrast(1.05) brightness(0.97);
@@ -943,6 +938,7 @@ body {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 1;
   background: color-mix(in srgb, var(--ow-navy) 12%, transparent);
   pointer-events: none;
 }
@@ -958,7 +954,6 @@ body {
 .historia__obrys {
   position: absolute;
   z-index: 0;
-  /* na tekście; ta sama wysokość (+3px w górę) */
   left: 42%;
   top: 50%;
   transform: translate(-20%, calc(-50% - 3px));
@@ -974,8 +969,9 @@ body {
 .historia__copy-inner {
   position: relative;
   z-index: 1;
-  margin-left: 0;
-  max-width: 36rem;
+  margin: 0;
+  max-width: none;
+  width: 100%;
 }
 
 .historia__lead-block {
@@ -1057,8 +1053,9 @@ body {
   }
 
   .historia__stage {
-    grid-template-columns: minmax(9rem, 12rem) minmax(0, 1fr);
+    grid-template-columns: minmax(9rem, 11rem) minmax(0, 1fr);
     column-gap: 0.75rem;
+    width: 100%;
   }
 
   .historia__label {

@@ -95,10 +95,9 @@ export function DabrowszczacySection() {
                   <Image
                     src={photo.src}
                     alt={photo.alt}
-                    width={photo.width}
-                    height={photo.height}
+                    fill
                     className="historia__photo-img"
-                    sizes="(max-width: 860px) 36vw, 17rem"
+                    sizes="15rem"
                   />
                 </li>
               ))}
