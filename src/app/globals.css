@@ -953,6 +953,13 @@ body {
   margin-left: 0.35rem;
   max-width: 34rem;
   flex: 1 1 auto;
+  overflow: visible;
+}
+
+.historia__copy,
+.historia__stage,
+.historia {
+  overflow: visible;
 }
 
 .historia__obrys {
