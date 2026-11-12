@@ -887,22 +887,23 @@ body {
   white-space: normal;
 }
 
-/* Sekcja 3: zwarty blok (zdjęcia | tekst), nie na całą stronę */
+/* Sekcja 3 — jak szkic: zdjęcia | duży odstęp | tekst + obrys z prawej */
 .historia {
   grid-column: 2 / span 10;
   width: 100%;
-  max-width: 54rem;
+  max-width: 62rem;
   justify-self: start;
   margin-top: clamp(2rem, 5vw, 3.5rem);
-  /* miejsce na obrys dłuższy niż tekst */
-  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  overflow: visible;
 }
 
 .historia__stage {
   display: grid;
-  grid-template-columns: minmax(14rem, 17.5rem) minmax(0, 1fr);
-  column-gap: 1.8rem;
+  /* wąska kolumna równych zdjęć; odstęp ≈ szerokość zdjęć (jak na szkicu) */
+  grid-template-columns: 10.5rem minmax(0, 1fr);
+  column-gap: 11rem;
   align-items: stretch;
+  overflow: visible;
 }
 
 .historia__photos {
@@ -911,10 +912,11 @@ body {
   padding: 0;
   display: grid;
   grid-template-rows: repeat(4, minmax(0, 1fr));
-  gap: 0.4rem;
+  gap: 0.35rem;
   width: 100%;
   height: 100%;
   min-height: 0;
+  align-self: stretch;
 }
 
 .historia__photo {
@@ -938,7 +940,7 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background: color-mix(in srgb, var(--ow-navy) 18%, transparent);
+  background: color-mix(in srgb, var(--ow-navy) 16%, transparent);
   pointer-events: none;
 }
 
@@ -946,38 +948,34 @@ body {
   min-width: 0;
   display: flex;
   flex-direction: column;
+  overflow: visible;
 }
 
 .historia__copy-inner {
   position: relative;
   isolation: isolate;
   z-index: 1;
-  margin-left: 0.35rem;
-  max-width: 34rem;
+  margin: 0;
+  max-width: 32rem;
   flex: 1 1 auto;
-  overflow: visible;
-}
-
-.historia__copy,
-.historia__stage,
-.historia {
   overflow: visible;
 }
 
 .historia__obrys {
   position: absolute;
   z-index: 0;
-  /* dłuższy niż tekst — wystaje u góry i dołu */
-  top: -28%;
-  left: -6%;
-  height: 156%;
+  /* dłuższy niż tekst; z prawej, lekko na tekście (jak szkic) */
+  top: -14%;
+  right: -18%;
+  left: auto;
+  height: 128%;
   width: auto;
   max-width: none;
   object-fit: contain;
-  object-position: center center;
+  object-position: right center;
   pointer-events: none;
   user-select: none;
-  opacity: 0.42;
+  opacity: 0.45;
 }
 
 .historia__lead-block {
@@ -1064,12 +1062,8 @@ body {
   }
 
   .historia__stage {
-    grid-template-columns: minmax(10rem, 13rem) minmax(0, 1fr);
-    column-gap: 1.5rem;
-  }
-
-  .historia__copy-inner {
-    margin-left: 0.2rem;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    column-gap: 2.5rem;
   }
 
   .historia__label {
@@ -1080,9 +1074,9 @@ body {
   }
 
   .historia__obrys {
-    top: -12%;
-    left: -6%;
-    height: 124%;
+    top: -10%;
+    right: -12%;
+    height: 120%;
     opacity: 0.38;
   }
 }
