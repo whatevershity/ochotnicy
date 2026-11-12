@@ -1384,7 +1384,7 @@ body {
   width: 100%;
   font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   font-size: clamp(1.85rem, 3.6vw, 2.65rem);
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.12;
   letter-spacing: 0.045em;
   text-transform: uppercase;
