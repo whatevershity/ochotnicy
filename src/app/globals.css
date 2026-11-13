@@ -1014,11 +1014,43 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   text-wrap: pretty;
 }
 
-.dabrow__aside {
+.dabrow__aside-wrap {
+  position: relative;
   width: 100%;
-  max-width: 480px;
-  margin: 0 0 0 48%;
+  max-width: 34rem;
+  margin: 0 0 0 34%;
   align-self: flex-start;
+  overflow: visible;
+}
+
+.dabrow__obrys {
+  position: absolute;
+  z-index: 0;
+  right: -18%;
+  top: 42%;
+  transform: translateY(-50%);
+  width: min(58%, 15.5rem);
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+
+.dabrow__obrys-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: center top;
+  opacity: 0.22;
+  filter: brightness(0);
+}
+
+.dabrow__aside {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 28rem;
+  margin: 0;
   font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
   font-size: clamp(0.88rem, 1.25vw, 0.98rem);
   line-height: 1.7;
@@ -1263,8 +1295,18 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     max-width: calc(100% + 4ch);
   }
 
-  .dabrow__aside {
+  .dabrow__aside-wrap {
     margin-left: 0;
+    max-width: none;
+  }
+
+  .dabrow__obrys {
+    right: -8%;
+    width: min(42%, 11rem);
+    opacity: 0.9;
+  }
+
+  .dabrow__aside {
     max-width: none;
   }
 

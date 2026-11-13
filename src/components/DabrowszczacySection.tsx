@@ -64,10 +64,22 @@ export function DabrowszczacySection() {
               <p className="dabrow__lead">{LEAD}</p>
             </div>
 
-            <div className="dabrow__aside">
-              {ASIDE.map((paragraph) => (
-                <p key={paragraph.slice(0, 32)}>{paragraph}</p>
-              ))}
+            <div className="dabrow__aside-wrap">
+              <div className="dabrow__obrys" aria-hidden="true">
+                <Image
+                  src="/brand/historia/obrys.png"
+                  alt=""
+                  width={420}
+                  height={900}
+                  className="dabrow__obrys-img"
+                  unoptimized
+                />
+              </div>
+              <div className="dabrow__aside">
+                {ASIDE.map((paragraph) => (
+                  <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+                ))}
+              </div>
             </div>
           </div>
         </div>
