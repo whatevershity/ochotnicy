@@ -1158,6 +1158,12 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     margin-top: 0.18em;
     gap: 0.08em;
     white-space: normal;
+  }
+
+  /* napisy o 2px wyżej — bez logo */
+  .manifest__eyebrow-text,
+  .manifest__title,
+  .manifest__lead {
     transform: translateY(-2px);
   }
 
