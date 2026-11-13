@@ -80,17 +80,9 @@ export function ManifestSection() {
             </span>
           </h1>
 
-          <hr
-            className="manifest__rule manifest__reveal manifest__reveal--rule"
-            aria-hidden
-          />
-
           <p className="manifest__lead manifest__reveal manifest__reveal--lead">
-            <span className="manifest__lead-red">
-              Przywracamy pamięć o osobach, organizacjach i ruchach
-            </span>
-            , które zostały pominięte lub wyparte z głównego nurtu narracji
-            historycznej.
+            Przywracamy pamięć o osobach, organizacjach i ruchach, które zostały
+            pominięte lub wyparte z głównego nurtu narracji historycznej.
           </p>
         </div>
       </section>
