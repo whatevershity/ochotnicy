@@ -1716,7 +1716,8 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 .news-page__tab-mark {
   display: none;
   position: absolute;
-  left: 1.05ch;
+  /* ~pod 2. literą (R w Artykuły / k w Aktualności) */
+  left: 0.85ch;
   top: 50%;
   width: calc(1.15em + 2px);
   height: calc(1.45em + 2px);
@@ -1736,6 +1737,11 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   z-index: 1;
 }
 
+.news-page__tab-word {
+  position: relative;
+  display: inline-block;
+}
+
 .news-page__tab-slash {
   display: inline-block;
   margin-right: 0.28em;
@@ -1744,11 +1750,6 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   line-height: 1;
   vertical-align: -0.06em;
   opacity: 0.72;
-}
-
-/* Pięść za 2–3 literą „Artykuły”, nie za slashem */
-.news-page__tab--artykuly .news-page__tab-mark {
-  left: calc(1.22em + 0.28em + 1.05ch);
 }
 
 .news-page__tab:focus-visible {
