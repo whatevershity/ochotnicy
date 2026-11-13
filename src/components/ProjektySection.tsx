@@ -190,11 +190,6 @@ export function ProjektySection() {
             </li>
           ))}
         </ul>
-        <p className="projekty-m__cta-wrap">
-          <Link href="/#darowizny" className="ow-btn ow-btn--sweep projekty-m__cta">
-            <span className="ow-btn__label">WESPRZYJ NAS</span>
-          </Link>
-        </p>
       </div>
     </section>
   );

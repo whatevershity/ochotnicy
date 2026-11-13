@@ -1985,21 +1985,6 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     color: var(--ow-accent-deep);
   }
 
-  .projekty-m__cta-wrap {
-    margin: 1.85rem 0 0;
-    padding-inline: var(--ow-page-x);
-  }
-
-  .projekty-m__cta.ow-btn--sweep {
-    border-color: #fff;
-  }
-
-  .projekty-m__cta.ow-btn--sweep:hover,
-  .projekty-m__cta.ow-btn--sweep:focus,
-  .projekty-m__cta.ow-btn--sweep:focus-visible,
-  .projekty-m__cta.ow-btn--sweep:active {
-    border-color: #fff;
-  }
 }
 
 @media (max-width: 640px) {
