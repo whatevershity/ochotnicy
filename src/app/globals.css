@@ -1729,11 +1729,14 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
   .dabrow-m__obrys {
     position: absolute;
-    right: -12%;
-    bottom: -4%;
-    width: min(72vw, 18rem);
+    left: 50%;
+    top: 50%;
+    width: min(115vw, 34rem);
     height: auto;
-    opacity: 0.22;
+    max-height: 108%;
+    object-fit: contain;
+    transform: translate(-42%, -46%);
+    opacity: 0.2;
     filter: brightness(0) saturate(100%) invert(32%) sepia(78%) saturate(1800%)
       hue-rotate(334deg) brightness(0.95);
   }
@@ -1741,13 +1744,13 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   .dabrow-m__copy {
     position: relative;
     z-index: 1;
-    max-width: 22rem;
+    max-width: 23rem;
   }
 
   .dabrow-m__eyebrow {
     margin: 0 0 1.15rem;
     font-family: var(--font-montserrat), "Montserrat", sans-serif;
-    font-size: 0.78rem;
+    font-size: 0.82rem;
     font-weight: 600;
     letter-spacing: 0.16em;
     text-transform: uppercase;
@@ -1770,9 +1773,9 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   }
 
   .dabrow-m__lead {
-    margin: 0 0 1.15rem;
+    margin: 0 0 1.2rem;
     font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
-    font-size: clamp(0.98rem, 3.7vw, 1.08rem);
+    font-size: clamp(1.08rem, 4.2vw, 1.22rem);
     line-height: 1.55;
     color: #1a1a1a;
   }
