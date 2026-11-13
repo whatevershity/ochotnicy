@@ -2277,6 +2277,55 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   outline-offset: -2px;
 }
 
+/* Flaga republikańska (II Republika): czerwień / żółć / fiolet */
+.projekty__stripe-flag {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 1fr 2fr 1fr;
+}
+
+.projekty__stripe-flag-band--red {
+  background: #c60b1e;
+}
+
+.projekty__stripe-flag-band--yellow {
+  background: #ffc400;
+}
+
+.projekty__stripe-flag-band--purple {
+  background: #6e2c6b;
+}
+
+.projekty__stripe--flag .projekty__stripe-title {
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.55),
+    0 2px 18px rgba(0, 0, 0, 0.35);
+}
+
+.projekty__stripe--flag:hover .projekty__stripe-flag,
+.projekty__stripe--flag:focus-visible .projekty__stripe-flag {
+  filter: brightness(1.06);
+  transition: filter 0.35s ease;
+}
+
+/* lekkie różnice między pasami, żeby nie były identyczne */
+.projekty__stripe--flag:nth-child(2) .projekty__stripe-flag {
+  filter: saturate(1.05) brightness(0.97);
+}
+
+.projekty__stripe--flag:nth-child(4) .projekty__stripe-flag {
+  filter: saturate(0.92) brightness(1.03);
+}
+
+.projekty__stripe--flag:nth-child(5) .projekty__stripe-flag {
+  filter: hue-rotate(-6deg) saturate(1.08);
+}
+
+.projekty__stripe--flag:nth-child(6) .projekty__stripe-flag {
+  filter: hue-rotate(8deg) brightness(0.95);
+}
+
 /* Podstrona projektu */
 .projekt-page {
   min-height: 100svh;

@@ -185,15 +185,25 @@ export function ProjektySection() {
           <Link
             key={project.id}
             href={`/projekty/${project.id}`}
-            className="projekty__stripe"
+            className={`projekty__stripe${project.stripeFlag ? " projekty__stripe--flag" : ""}`}
           >
             <span className="projekty__stripe-media" aria-hidden>
-              <ProjectMedia
-                project={project}
-                className="projekty__stripe-img"
-                sizes="100vw"
-              />
-              <span className="projekty__stripe-shade" />
+              {project.stripeFlag ? (
+                <span className="projekty__stripe-flag">
+                  <span className="projekty__stripe-flag-band projekty__stripe-flag-band--red" />
+                  <span className="projekty__stripe-flag-band projekty__stripe-flag-band--yellow" />
+                  <span className="projekty__stripe-flag-band projekty__stripe-flag-band--purple" />
+                </span>
+              ) : (
+                <>
+                  <ProjectMedia
+                    project={project}
+                    className="projekty__stripe-img"
+                    sizes="100vw"
+                  />
+                  <span className="projekty__stripe-shade" />
+                </>
+              )}
             </span>
             <span className="projekty__stripe-title">{project.title}</span>
           </Link>
