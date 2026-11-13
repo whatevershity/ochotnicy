@@ -3138,6 +3138,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   .darowizny__head .home-head__bar {
     border-bottom: none;
     padding-bottom: 0;
+    justify-content: center;
   }
 
   .darowizny__head .home-head__title {
@@ -3145,6 +3146,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     font-weight: 700;
     line-height: 1.02;
     letter-spacing: 0.02em;
+    text-align: center;
   }
 }
 
