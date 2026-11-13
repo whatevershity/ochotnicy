@@ -2132,6 +2132,19 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   cursor: pointer;
   color: inherit;
   min-width: 0;
+  opacity: 0.78;
+  transition: opacity 0.25s ease;
+}
+
+.projekty__thumb:hover,
+.projekty__thumb:focus-visible,
+.projekty__thumb.is-active {
+  opacity: 1;
+}
+
+.projekty__thumb.is-active .projekty__thumb-media {
+  outline: 2px solid color-mix(in srgb, var(--ow-accent) 80%, #fff);
+  outline-offset: 2px;
 }
 
 .projekty__thumb-media {
