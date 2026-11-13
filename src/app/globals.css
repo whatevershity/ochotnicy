@@ -1593,23 +1593,44 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
 .news__more {
   margin: clamp(2.25rem, 5vw, 3.25rem) 0 0;
-  text-align: center;
+  text-align: left;
 }
 
 .news__more-link {
+  display: inline-block;
   font-family: var(--font-montserrat), "Montserrat", sans-serif;
-  font-size: 0.82rem;
+  font-size: 0.92rem;
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
   text-decoration: none;
-  color: #181818;
-  border-bottom: 1px solid var(--ow-accent);
-  padding-bottom: 0.2rem;
+  color: var(--ow-navy);
+  transition: color 0.25s ease;
+}
+
+.news__more-link::after {
+  content: " →";
+  display: inline-block;
+  transition: transform 0.25s ease;
 }
 
 .news__more-link:hover {
-  color: var(--ow-accent);
+  color: var(--ow-accent-dark);
+}
+
+.news__more-link:hover::after {
+  transform: translateX(5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .news__more-link,
+  .news__more-link::after {
+    transition: none;
+  }
+
+  .news__more-link:hover::after {
+    transform: none;
+  }
 }
 
 .news__empty {
