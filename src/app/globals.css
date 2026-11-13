@@ -1736,7 +1736,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     object-fit: contain !important;
     object-position: 160% 50% !important;
     /* celowo duży: figura ≈ wysokość całej sekcji */
-    transform: scale(1.35) translateX(18%);
+    transform: scale(1.35) translateX(26%);
     transform-origin: 100% 50%;
     opacity: 0.58;
   }
