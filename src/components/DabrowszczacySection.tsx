@@ -38,8 +38,8 @@ const HISTORIA_PHOTOS = [
 ] as const;
 
 /**
- * Sekcja 2: o nas (v2: wspólna belka tytułu) + zdjęcie.
- * Sekcja 3: historia.
+ * Sekcja 2: belka „Kim jesteśmy” + asymetryczne akapity + zdjęcie.
+ * Sekcja 3: historia (belka z kreską + lead z etykietą).
  */
 export function DabrowszczacySection() {
   return (
@@ -53,13 +53,14 @@ export function DabrowszczacySection() {
           <header className="home-head">
             <div className="home-head__bar">
               <h2 id="dabrowszczacy-heading" className="home-head__title">
-                O nas
+                Kim jesteśmy
               </h2>
             </div>
           </header>
 
           <div className="dabrow__prose">
             <div className="dabrow__lead-block">
+              <p className="dabrow__label">o nas</p>
               <p className="dabrow__lead">{LEAD}</p>
             </div>
 
@@ -79,7 +80,7 @@ export function DabrowszczacySection() {
               width={1600}
               height={1200}
               className="dabrow__photo-img"
-              sizes="(max-width: 900px) 90vw, 72vw"
+              sizes="(max-width: 900px) 94vw, 1100px"
               priority={false}
             />
           </div>
@@ -123,6 +124,7 @@ export function DabrowszczacySection() {
               <div className="historia__copy">
                 <div className="historia__copy-inner">
                   <div className="historia__lead-block">
+                    <p className="historia__label">HISTORIA</p>
                     <h3 className="historia__lead">{HISTORIA_LEAD}</h3>
                   </div>
                   <div className="historia__body">
