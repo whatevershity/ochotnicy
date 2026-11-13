@@ -1730,22 +1730,23 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   .dabrow-m__obrys {
     position: absolute;
     left: 50%;
-    top: 50%;
-    width: min(115vw, 34rem);
+    top: 48%;
+    width: min(145vw, 42rem);
     height: auto;
-    max-height: 108%;
+    max-height: none;
     object-fit: contain;
-    transform: translate(-42%, -46%);
-    opacity: 0.2;
-    filter: brightness(0) saturate(100%) invert(32%) sepia(78%) saturate(1800%)
-      hue-rotate(334deg) brightness(0.95);
+    transform: translate(-46%, -48%);
+    /* lekki czerwony — widoczny, ale nie gryzie tekstu */
+    opacity: 0.38;
+    filter: brightness(0) saturate(100%) invert(55%) sepia(40%) saturate(1200%)
+      hue-rotate(325deg) brightness(1.15);
   }
 
   .dabrow-m__copy {
     position: relative;
     z-index: 1;
+    width: calc(100% - 2ch);
     max-width: none;
-    width: 100%;
   }
 
   .dabrow-m__eyebrow {
