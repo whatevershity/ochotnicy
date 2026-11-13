@@ -1204,13 +1204,13 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   .manifest__grid {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
     justify-content: center;
     text-align: left;
     max-width: none;
     width: 100%;
     gap: 0;
-    padding-inline: var(--ow-page-x);
+    padding-inline: clamp(1.35rem, 6vw, 1.85rem);
     /* całość hero trochę wyżej */
     transform: translateY(-28px);
   }
@@ -1266,23 +1266,34 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   }
 
   .manifest__title {
-    justify-self: start;
+    width: 100%;
     margin: 0;
-    font-size: clamp(2.85rem, calc((100vw - 2.2rem) / 6.6), 3.85rem);
+    font-size: clamp(2.65rem, calc((100vw - 2.8rem) / 7), 3.55rem);
     font-weight: 700;
-    letter-spacing: -0.01em;
-    line-height: 0.98;
-    text-align: left;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    text-align: justify;
+    text-align-last: justify;
     max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .manifest__title > .manifest__reveal--title-a {
+    display: block;
+    width: 100%;
+    letter-spacing: 0.06em;
+    text-align: justify;
+    text-align-last: justify;
   }
 
   .manifest__title-line {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+    justify-content: space-between;
+    align-items: baseline;
+    width: 100%;
     margin-top: 0.12em;
-    gap: 0.02em;
-    white-space: normal;
+    gap: 0.5rem;
+    white-space: nowrap;
   }
 
   .manifest__title,
@@ -1291,7 +1302,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   }
 
   .manifest__title-word {
-    display: block;
+    display: inline-block;
   }
 
   .manifest__title-word + .manifest__title-word {
@@ -1299,14 +1310,17 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   }
 
   .manifest__lead {
-    justify-self: start;
+    width: 100%;
     margin: 1.85rem 0 0;
-    max-width: 22rem;
+    max-width: none;
     font-size: clamp(1.08rem, 4.2vw, 1.22rem);
-    line-height: 1.5;
-    text-align: left;
-    padding-inline: 0;
+    line-height: 1.55;
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    text-wrap: pretty;
     color: #1a1a1a;
+    box-sizing: border-box;
   }
 
   .lang-toggle {
