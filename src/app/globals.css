@@ -498,6 +498,10 @@ body:has(.manifest) .site-menu {
   color: #fafaf7;
 }
 
+.site-footer__col-name--stack {
+  margin-top: 1.55rem;
+}
+
 .site-footer__rule {
   display: block;
   width: 100%;

@@ -1,14 +1,12 @@
 /**
- * Stopka: Nawigacja → Darowizny → Artykuły → Przyjaciele → Media → Kontakt.
+ * Stopka: Nawigacja (+ Admin) → Darowizny → Artykuły → Przyjaciele → Media → Kontakt.
  */
 
 const NAV = [
   { href: "/#dabrowszczacy", label: "O nas" },
-  { href: "/#aktualnosci", label: "Aktualności" },
+  { href: "/aktualnosci", label: "Aktualności" },
   { href: "/kampania", label: "Kampania „Łapy precz…”" },
   { href: "/#kontakt", label: "Kontakt" },
-  { href: "/aktualnosci", label: "Wszystkie aktualności" },
-  { href: "/admin", label: "Dodaj wpis" },
 ] as const;
 
 const MEDIA = [
@@ -98,6 +96,16 @@ export function SiteFooter() {
                   <a href={item.href}>{item.label}</a>
                 </li>
               ))}
+            </ul>
+
+            <p className="site-footer__col-name site-footer__col-name--stack">
+              Admin
+            </p>
+            <hr className="site-footer__rule" aria-hidden />
+            <ul className="site-footer__links">
+              <li>
+                <a href="/admin">Dodaj wpis</a>
+              </li>
             </ul>
           </div>
 
