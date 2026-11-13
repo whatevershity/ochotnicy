@@ -1,0 +1,102 @@
+export type Projekt = {
+  id: string;
+  title: string;
+  /** Krótki podpis na miniaturze */
+  teaser: string;
+  /** Pełny opis pod dużym zdjęciem (akapity ze strony) */
+  body: string[];
+  image: string;
+  imageAlt: string;
+  /** Opcjonalny CTA */
+  cta?: { href: string; label: string; external?: boolean };
+};
+
+/**
+ * Treść z https://www.ochotnicywolnosci.org/projekty/
+ * Domyślnie wyróżniony: mural.
+ */
+export const PROJEKTY: Projekt[] = [
+  {
+    id: "mural",
+    title: "Mural Dąbrowszczaków",
+    teaser:
+      "Mural na elewacji Skłotu Przychodnia — 85. rocznica wybuchu wojny w Hiszpanii.",
+    body: [
+      "Mural poświęcony Dąbrowszczakom stworzyliśmy w 85. rocznicę wybuchu hiszpańskiej wojny domowej, w lipcu 2021 roku, na elewacji Skłotu Przychodnia w Warszawie, na ul. Skorupki 6a.",
+      "Autorem muralu jest Adam Walas, grafik, muralista i członek stowarzyszenia.",
+      "Mural powstał dzięki ponad 90 osobom, które wpłaciły na zrzutkę zorganizowaną na pokrycie kosztów jego powstania.",
+    ],
+    image: "/projekty/mural.png",
+    imageAlt: "Mural Dąbrowszczaków na Skłocie Przychodnia w Warszawie",
+  },
+  {
+    id: "obchody",
+    title: "Obchody rocznicowe",
+    teaser:
+      "Coroczne upamiętnienie Dąbrowszczaków w rocznicę wybuchu wojny w Hiszpanii.",
+    body: [
+      "Od 2016 roku organizujemy coroczne obchody upamiętniające Dąbrowszczaków w rocznicę wybuchu hiszpańskiej wojny domowej.",
+      "Głównym punktem wydarzeń jest uroczystość przy kwaterze Dąbrowszczaków na Cmentarzu Wojskowym na Powązkach, gdzie razem z rodzinami polskich interbrygadzistów oraz przedstawicielami i przedstawicielkami organizacji lewicowych składamy kwiaty.",
+      "Stałym elementem obchodów jest także różnorodny program wydarzeń obejmujący dyskusje, prezentacje oraz pokazy filmów, organizowany we współpracy z lokalnymi klubokawiarniami i kinami.",
+      "W 2020 roku wydarzenie rocznicowe wyjątkowo nie odbyło się z powodu epidemii Covid-19.",
+    ],
+    image: "/projekty/obchody.jpg",
+    imageAlt: "Obchody rocznicowe przy kwaterze Dąbrowszczaków",
+  },
+  {
+    id: "kwerendy-archiwum",
+    title: "Kwerendy i archiwum",
+    teaser:
+      "Kwerendy dla rodzin oraz zasób archiwalny Dąbrowszczaków z Ośrodkiem KARTA.",
+    body: [
+      "Przeprowadzamy regularne kwerendy archiwalne na zlecenie krewnych Dąbrowszczaków, umożliwiające uzupełnienie informacji i odnalezienie dokumentów dotyczących poszczególnych interbrygadzistów.",
+      "Dzięki naszym kwerendom pomogliśmy dotychczas kilkudziesięciu krewnym Dąbrowszczaków w uzupełnieniu rodzinnych informacji i odkryciu wcześniej nieznanych losów hiszpańskich.",
+      "Jeśli Twój krewny lub krewna walczyli w Hiszpanii w szeregach Dąbrowszczaków, napisz do nas: ochotnicywolnosci@gmail.com.",
+      "Dzięki współpracy z Fundacją Ośrodek Karta otworzyliśmy zasób archiwalny poświęcony Dąbrowszczakom w ramach archiwum fundacji.",
+      "Jeśli dysponujesz oryginalnymi dokumentami lub fotografiami związanymi z Dąbrowszczakami i chciałbyś lub chciałabyś przekazać je do naszego zasobu archiwalnego — napisz do nas. Zajmujemy się też digitalizacją fotografii oraz dokumentów.",
+    ],
+    image: "/projekty/archiwum.jpg",
+    imageAlt: "Materiały archiwalne związane z Dąbrowszczakami",
+    cta: {
+      href: "mailto:ochotnicywolnosci@gmail.com",
+      label: "Napisz do nas",
+    },
+  },
+  {
+    id: "dziennik",
+    title: "Dziennik Bobrusia",
+    teaser:
+      "Praca nad wydaniem niepublikowanego dziennika Borucha Nysenbauma z frontu.",
+    body: [
+      "Od 2019 roku pracujemy nad wydaniem dziennika Borucha Nysenbauma „Bobrusia”, Dąbrowszczaka z Warszawy, który poległ podczas walk w Hiszpanii.",
+      "Dziennik przechowywany w Archiwum Akt Nowych, dotychczas nigdzie nie publikowany, jest cennym zapisem obserwacji i przemyśleń nastoletniego żydowsko-polskiego komunisty, który postanowił wyruszyć do Hiszpanii, by dołączyć do Brygad Międzynarodowych.",
+      "W przeciwieństwie do dotychczas wydanych wspomnień byłych Dąbrowszczaków „Bobruś” zapisywał swoje przemyślenia bezpośrednio we frontowych okopach, co czyni jego dziennik autentycznym i pozbawionym zewnętrznej ingerencji cenzorskiej lub redaktorskiej.",
+      "Publikacja będzie opatrzona przypisami, objaśnieniami oraz materiałami uzupełniającymi.",
+    ],
+    image: "/projekty/dziennik.jpg",
+    imageAlt: "Materiały związane z dziennikiem Borucha Nysenbauma",
+  },
+  {
+    id: "koszulki",
+    title: "Koszulki i pamiątki",
+    teaser:
+      "Seria grafik Adama Walasa we współpracy z Lewacką Szmatą.",
+    body: [
+      "W 2021 roku podjęliśmy współpracę z Lewacką Szmatą, firmą produkującą ubrania zawierające lewicowy przekaz.",
+      "W ramach współpracy powstały oryginalne grafiki autorstwa Adama Walasa, członka naszego stowarzyszenia, nawiązujące do Dąbrowszczaków.",
+      "W ramach serii koszulek (oraz innych przedmiotów) dostępne są trzy wzory: nawiązujący do muralu w Warszawie, upamiętniający XIII Brygadę Międzynarodową im. J. Dąbrowskiego oraz żydowsko-polskich ochotników z kompanii im. N. Botwina. W planach są kolejne wzory.",
+    ],
+    image: "/projekty/koszulki.jpg",
+    imageAlt: "Koszulki z serii Dąbrowszczacy",
+    cta: {
+      href: "https://www.lewackaszmata.pl",
+      label: "Zajrzyj do sklepu",
+      external: true,
+    },
+  },
+];
+
+export const PROJEKTY_DEFAULT_ID = "mural";
+
+/** Cytat z dziennika — traktowany jako obraz (jak na rysunku). */
+export const PROJEKTY_QUOTE_IMAGE = "/projekty/cytat-bobrus.png";
