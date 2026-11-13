@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 type Lang = "pl" | "en";
 
 /**
- * Przełącznik PL/EN w menu — na razie UI; tłumaczenia dojdą później.
+ * Przełącznik języka w menu — pokazuje tylko drugi język (na PL → EN).
  */
 export function LangToggle() {
   const [lang, setLang] = useState<Lang>("pl");
@@ -15,37 +15,23 @@ export function LangToggle() {
     if (saved === "pl" || saved === "en") setLang(saved);
   }, []);
 
-  function choose(next: Lang) {
+  const next: Lang = lang === "pl" ? "en" : "pl";
+  const label = next.toUpperCase();
+
+  function switchLang() {
     setLang(next);
     window.localStorage.setItem("ow-lang", next);
     document.documentElement.lang = next;
   }
 
   return (
-    <div className="lang-toggle" role="group" aria-label="Wybór języka">
-      <button
-        type="button"
-        className={
-          lang === "pl" ? "lang-toggle__btn is-active" : "lang-toggle__btn"
-        }
-        aria-pressed={lang === "pl"}
-        onClick={() => choose("pl")}
-      >
-        PL
-      </button>
-      <span className="lang-toggle__sep" aria-hidden>
-        /
-      </span>
-      <button
-        type="button"
-        className={
-          lang === "en" ? "lang-toggle__btn is-active" : "lang-toggle__btn"
-        }
-        aria-pressed={lang === "en"}
-        onClick={() => choose("en")}
-      >
-        EN
-      </button>
-    </div>
+    <button
+      type="button"
+      className="lang-toggle"
+      aria-label={lang === "pl" ? "Switch to English" : "Przełącz na polski"}
+      onClick={switchLang}
+    >
+      {label}
+    </button>
   );
 }

@@ -542,41 +542,38 @@ body:has(.manifest) .site-menu {
 }
 
 .lang-toggle {
+  appearance: none;
   display: inline-flex;
   align-items: center;
-  gap: 0.2rem;
-  margin-left: 0.15rem;
-}
-
-.lang-toggle__btn {
-  appearance: none;
-  border: 0;
+  justify-content: center;
+  min-width: 2.15rem;
+  height: 1.7rem;
+  margin: 0;
+  padding: 0 0.45rem;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 0.35rem;
   background: transparent;
-  padding: 0.1rem 0.15rem;
   cursor: pointer;
   font-family: var(--font-montserrat), "Montserrat", sans-serif;
-  font-size: clamp(0.68rem, 1vw, 0.76rem);
-  font-weight: 500;
+  font-size: 0.72rem;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.55);
-}
-
-.lang-toggle__btn.is-active,
-.lang-toggle__btn:hover {
   color: #fff;
+  line-height: 1;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
 }
 
-.lang-toggle__btn:focus-visible {
+.lang-toggle:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #fff;
+}
+
+.lang-toggle:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 3px;
-}
-
-.lang-toggle__sep {
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
-  font-size: 0.68rem;
-  color: rgba(255, 255, 255, 0.45);
-  user-select: none;
 }
 
 /* —— Stopka: granat + grid kolumn (zgrabnie, do lewej) —— */
@@ -1165,8 +1162,10 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     padding-inline: 0;
   }
 
-  .lang-toggle__btn {
-    font-size: 0.82rem;
+  .lang-toggle {
+    min-width: 2.35rem;
+    height: 1.85rem;
+    font-size: 0.78rem;
   }
 }
 
