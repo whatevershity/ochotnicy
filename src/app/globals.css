@@ -1975,7 +1975,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 }
 
 .darowizny__label {
-  margin: 0 0 0.55rem;
+  margin: 0 0 0.2rem;
   font-family: var(--font-montserrat), "Montserrat", sans-serif;
   font-size: 0.78rem;
   font-weight: 600;
