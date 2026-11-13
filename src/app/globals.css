@@ -2319,7 +2319,8 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   pointer-events: none;
 }
 
-.news-page__tab.is-active .news-page__tab-mark {
+.news-page__tab.is-active .news-page__tab-mark,
+.news-page__tab:hover .news-page__tab-mark {
   display: block;
 }
 
