@@ -1,13 +1,51 @@
+"use client";
+
 import Image from "next/image";
+import { useEffect, useId, useState } from "react";
 import { LangToggle } from "@/components/LangToggle";
 
+const LINKS = [
+  { href: "/aktualnosci", label: "Aktualności" },
+  { href: "/kampania", label: "Kampania „Łapy precz…”" },
+  { href: "#kontakt", label: "Kontakt" },
+] as const;
+
 /**
- * Górne menu — na każdej stronie.
+ * Górne menu — na desktopie pasek, na mobile hamburger.
  */
 export function SiteMenu() {
+  const [open, setOpen] = useState(false);
+  const panelId = useId();
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 821px)");
+    const closeOnWide = () => {
+      if (mq.matches) setOpen(false);
+    };
+    closeOnWide();
+    mq.addEventListener("change", closeOnWide);
+    return () => mq.removeEventListener("change", closeOnWide);
+  }, []);
+
   return (
-    <nav className="site-menu" aria-label="Menu główne">
-      <div className="site-menu__left">
+    <nav
+      className={`site-menu${open ? " is-open" : ""}`}
+      aria-label="Menu główne"
+    >
+      <div className="site-menu__bar">
         <a className="site-menu__home" href="/" aria-label="Strona główna">
           <Image
             src="/brand/menu-star.png"
@@ -17,18 +55,58 @@ export function SiteMenu() {
             className="site-menu__home-icon"
           />
         </a>
-        <a className="site-menu__link" href="/aktualnosci">
-          Aktualności
-        </a>
-        <a className="site-menu__link" href="/kampania">
-          Kampania „Łapy precz…”
-        </a>
+
+        <div className="site-menu__desktop">
+          <div className="site-menu__left">
+            {LINKS.slice(0, 2).map((item) => (
+              <a key={item.href} className="site-menu__link" href={item.href}>
+                {item.label}
+              </a>
+            ))}
+          </div>
+          <div className="site-menu__right">
+            <a className="site-menu__link" href={LINKS[2].href}>
+              {LINKS[2].label}
+            </a>
+            <LangToggle />
+          </div>
+        </div>
+
+        <div className="site-menu__mobile-tools">
+          <LangToggle />
+          <button
+            type="button"
+            className="site-menu__burger"
+            aria-expanded={open}
+            aria-controls={panelId}
+            aria-label={open ? "Zamknij menu" : "Otwórz menu"}
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span className="site-menu__burger-line" aria-hidden />
+            <span className="site-menu__burger-line" aria-hidden />
+            <span className="site-menu__burger-line" aria-hidden />
+          </button>
+        </div>
       </div>
-      <div className="site-menu__right">
-        <a className="site-menu__link" href="#kontakt">
-          Kontakt
-        </a>
-        <LangToggle />
+
+      <div
+        id={panelId}
+        className="site-menu__panel"
+        hidden={!open}
+      >
+        <ul className="site-menu__panel-list">
+          {LINKS.map((item) => (
+            <li key={item.href}>
+              <a
+                className="site-menu__panel-link"
+                href={item.href}
+                onClick={() => setOpen(false)}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </nav>
   );

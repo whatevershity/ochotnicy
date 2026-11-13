@@ -49,20 +49,20 @@ export function ManifestSection() {
       <section
         aria-labelledby="manifest-heading"
         className={[
-          "manifest relative grid h-[100svh] w-full max-w-[100vw] place-items-center bg-transparent",
+          "manifest relative grid h-[100svh] w-full max-w-[100vw] bg-transparent",
           animClass,
         ]
           .filter(Boolean)
           .join(" ")}
       >
-        <div className="manifest__grid relative z-10 w-full px-[clamp(3.75rem,10vw,7rem)]">
+        <div className="manifest__grid relative z-10 w-full">
           <div className="manifest__eyebrow manifest__reveal manifest__reveal--eyebrow">
             <Image
               src="/brand/logo-mark.png"
               alt=""
               width={160}
               height={160}
-              className="manifest__mark pointer-events-none absolute object-contain"
+              className="manifest__mark pointer-events-none object-contain"
               aria-hidden
             />
             <p className="manifest__eyebrow-text relative z-10">
@@ -75,7 +75,8 @@ export function ManifestSection() {
               Stowarzyszenie
             </span>
             <span className="manifest__title-line manifest__reveal manifest__reveal--title-b block">
-              Ochotnicy Wolności
+              <span className="manifest__title-word">Ochotnicy</span>
+              <span className="manifest__title-word">Wolności</span>
             </span>
           </h1>
 

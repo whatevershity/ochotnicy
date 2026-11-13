@@ -1,5 +1,6 @@
 /**
  * Stopka: Nawigacja (+ Admin) → Przyjaciele Brygad → Zaprzyjaźnione | Kontakt.
+ * Na mobile (≤900px) zostaje sam blok Kontakt.
  */
 
 const NAV = [
