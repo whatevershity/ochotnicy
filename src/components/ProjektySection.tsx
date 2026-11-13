@@ -134,7 +134,7 @@ export function ProjektySection() {
         <header className="home-head">
           <div className="home-head__bar">
             <h2 id="projekty-heading" className="home-head__title">
-              Projekty
+              Nasze projekty
             </h2>
           </div>
         </header>
