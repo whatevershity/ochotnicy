@@ -3,6 +3,37 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
+/** Litery jako spany — równy rozkład na szerokość „Stowarzyszenie”. */
+function LetterTrack({
+  word,
+  className,
+  spread = false,
+}: {
+  word: string;
+  className?: string;
+  spread?: boolean;
+}) {
+  const letters = Array.from(word);
+  return (
+    <span
+      className={[
+        "manifest__track",
+        spread ? "manifest__track--spread" : "manifest__track--base",
+        className,
+      ]
+        .filter(Boolean)
+        .join(" ")}
+      aria-label={word}
+    >
+      {letters.map((ch, i) => (
+        <span key={`${ch}-${i}`} className="manifest__letter" aria-hidden>
+          {ch}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 /**
  * Sekcja centralna — pełny viewport, kompozycja na środku.
  * Wejście: zoom tła (jak W1) + mask reveal napisów.
@@ -71,12 +102,13 @@ export function ManifestSection() {
           </div>
 
           <h1 id="manifest-heading" className="manifest__title">
-            <span className="manifest__reveal manifest__reveal--title-a block">
-              Stowarzyszenie
-            </span>
-            <span className="manifest__title-line manifest__reveal manifest__reveal--title-b block">
-              <span className="manifest__title-word">Ochotnicy</span>
-              <span className="manifest__title-word">Wolności</span>
+            <LetterTrack
+              word="Stowarzyszenie"
+              className="manifest__reveal manifest__reveal--title-a"
+            />
+            <span className="manifest__title-line manifest__reveal manifest__reveal--title-b">
+              <LetterTrack word="Ochotnicy" spread />
+              <LetterTrack word="Wolności" spread />
             </span>
           </h1>
 

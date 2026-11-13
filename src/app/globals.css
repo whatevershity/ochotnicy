@@ -1181,15 +1181,34 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   }
 
   .manifest__title {
+    display: block;
+    width: 100%;
+    max-width: 100%;
     font-size: clamp(
       1.85rem,
       calc((100vw - 2 * clamp(3.75rem, 10vw, 7rem) - 0.75rem) / 12.2),
       4.5rem
     );
+    text-align: center;
+  }
+
+  .manifest__track--base,
+  .manifest__track--spread {
+    display: inline;
+  }
+
+  .manifest__letter {
+    display: inline;
   }
 
   .manifest__title-line {
+    display: block;
     white-space: nowrap;
+    margin-top: calc(0.1em - 15px);
+  }
+
+  .manifest__track--spread + .manifest__track--spread::before {
+    content: "\00a0";
   }
 }
 
@@ -1267,50 +1286,61 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     display: none;
   }
 
+  /*
+   * Tytuł: „Stowarzyszenie” zadaje szerokość.
+   * „Ochotnicy” / „Wolności” — litery równomiernie na tę samą szerokość.
+   */
   .manifest__title {
-    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: max-content;
     max-width: 100%;
     min-width: 0;
     margin: 0;
-    /* mieści „Stowarzyszenie” w szerokości ekranu minus marginesy */
-    font-size: clamp(1.9rem, 8.2vw, 2.65rem);
+    font-size: clamp(1.85rem, 7.6vw, 2.55rem);
     font-weight: 700;
     letter-spacing: 0;
-    line-height: 1.05;
+    line-height: 1.02;
     text-align: left;
-    overflow-wrap: normal;
-    word-break: keep-all;
-    hyphens: none;
     box-sizing: border-box;
   }
 
-  .manifest__title > .manifest__reveal--title-a {
-    display: block;
+  .manifest__track {
+    display: flex;
     width: 100%;
     max-width: 100%;
+    min-width: 0;
+  }
+
+  .manifest__track--base {
+    justify-content: flex-start;
+    gap: 0;
+    width: max-content;
+    max-width: 100%;
+  }
+
+  .manifest__track--spread {
+    justify-content: space-between;
+  }
+
+  .manifest__letter {
+    flex: 0 0 auto;
   }
 
   .manifest__title-line {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
     width: 100%;
-    max-width: 100%;
-    margin-top: 0.1em;
+    margin-top: 0.06em;
     gap: 0.02em;
+    color: var(--ow-accent);
   }
 
   .manifest__title,
   .manifest__lead {
     transform: translateY(-4px);
-  }
-
-  .manifest__title-word {
-    display: block;
-  }
-
-  .manifest__title-word + .manifest__title-word {
-    margin-left: 0;
   }
 
   .manifest__lead {
