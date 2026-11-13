@@ -511,6 +511,12 @@ body:has(.manifest) .site-menu {
   color: #fafaf7;
 }
 
+.site-footer__col:not(.site-footer__col--friends) .site-footer__col-name {
+  width: fit-content;
+  min-width: 5.5rem;
+  padding-right: 0.85rem;
+}
+
 .site-footer__col--friends .site-footer__col-name {
   white-space: nowrap;
 }
