@@ -5,9 +5,22 @@ import { useEffect, useId, useState } from "react";
 import { LangToggle } from "@/components/LangToggle";
 
 const LINKS = [
-  { href: "/aktualnosci", label: "Aktualności" },
-  { href: "/kampania", label: "Kampania „Łapy precz…”" },
-  { href: "#kontakt", label: "Kontakt" },
+  {
+    href: "/aktualnosci",
+    label: "Aktualności",
+    // Krótszy napis — większy tracking, żeby zajął całą szerokość jak Kampania
+    tracking: "wide" as const,
+  },
+  {
+    href: "/kampania",
+    label: "Kampania „Łapy precz…”",
+    tracking: "normal" as const,
+  },
+  {
+    href: "#kontakt",
+    label: "Kontakt",
+    tracking: "wider" as const,
+  },
 ] as const;
 
 /**
@@ -104,7 +117,7 @@ export function SiteMenu() {
             <li key={item.href}>
               <a
                 href={item.href}
-                className="ow-btn ow-btn--sweep site-menu__panel-link"
+                className={`ow-btn ow-btn--sweep site-menu__panel-link site-menu__panel-link--${item.tracking}`}
                 onClick={() => setOpen(false)}
               >
                 <span className="ow-btn__label">{item.label}</span>
