@@ -1290,15 +1290,11 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   }
 
   .manifest__title-line {
-    display: flex;
-    flex-wrap: nowrap;
-    justify-content: space-between;
-    align-items: baseline;
+    display: block;
     width: 100%;
     max-width: 100%;
-    min-width: 0;
     margin-top: 0.1em;
-    gap: 0.35rem;
+    white-space: normal;
   }
 
   .manifest__title,
@@ -1307,13 +1303,11 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   }
 
   .manifest__title-word {
-    display: inline-block;
-    min-width: 0;
-    flex: 0 1 auto;
+    display: inline;
   }
 
   .manifest__title-word + .manifest__title-word {
-    margin-left: 0;
+    margin-left: 0.28em;
   }
 
   .manifest__lead {
