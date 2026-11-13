@@ -1,5 +1,5 @@
 /**
- * Stopka: Nawigacja (+ Admin) → Zaprzyjaźnione organizacje | Kontakt (+ media).
+ * Stopka: Nawigacja (+ Admin) → Przyjaciele Brygad → Zaprzyjaźnione | Kontakt.
  */
 
 const NAV = [
@@ -62,6 +62,47 @@ function MediaIcon({ name }: { name: (typeof MEDIA)[number]["icon"] }) {
   );
 }
 
+const BRIGADE_FRIENDS = [
+  {
+    href: "https://www.brigadasinternacionales.org/",
+    label: "Asociación de Amigos de las Brigadas Internacionales (Hiszpania)",
+  },
+  {
+    href: "https://spanje3639.org",
+    label: "Stichting Spanje 1936 – 1939 (Holandia)",
+  },
+  {
+    href: "http://www.spanienfrivilligasvanner.se/",
+    label: "Svenska Spanienfrivilligas Vänner (Szwecja)",
+  },
+  {
+    href: "http://www.aicvas.org/",
+    label:
+      "Associazione Italiana Combattenti Volontari Antifascisti di Spagna (Włochy)",
+  },
+  {
+    href: "http://fibi-ireland.com/",
+    label: "Friends of the International Brigades in Ireland (Irlandia)",
+  },
+  {
+    href: "http://www.international-brigades.org.uk",
+    label: "The International Brigade Memorial Trust (Wielka Brytania)",
+  },
+  {
+    href: "http://acer-aver.com/",
+    label: "Les Amis des Combattants en Espagne Républicaine (Francja)",
+  },
+  {
+    href: "http://www.kfsr.info",
+    label:
+      "Kämpfer und Freunde der Spanischen Republik 1936–1939 e. V. (Niemcy)",
+  },
+  {
+    href: "https://alba-valb.org/",
+    label: "The Abraham Lincoln Brigade Archives (USA)",
+  },
+] as const;
+
 const FRIENDS = [
   {
     href: "https://www.facebook.com/przywrocmypamiecopatronachwykletych",
@@ -112,6 +153,23 @@ export function SiteFooter() {
                 <li>
                   <a href="/admin">Dodaj wpis</a>
                 </li>
+              </ul>
+            </div>
+
+            <div className="site-footer__col site-footer__col--friends">
+              <p className="site-footer__col-name">Przyjaciele Brygad</p>
+              <ul className="site-footer__links site-footer__links--friends">
+                {BRIGADE_FRIENDS.map((item) => (
+                  <li key={item.label}>
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
               </ul>
             </div>
 
