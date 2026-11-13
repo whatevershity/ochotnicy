@@ -323,7 +323,7 @@ body {
   }
 }
 
-/* Menu: w dokumencie (nie sticky/fixed) — na każdej stronie, scrolluje razem z treścią */
+/* Menu: na podstronach w flow (nie sticky); na home absolute nad hero */
 .site-menu {
   position: relative;
   z-index: 30;
@@ -338,6 +338,13 @@ body {
   color: #fff;
   transform: translateY(0);
   overflow: visible;
+}
+
+body:has(.manifest) .site-menu {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
 }
 
 .site-menu__left,
