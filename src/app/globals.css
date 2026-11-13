@@ -1902,7 +1902,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     border-color: #fff;
   }
 
-  /* —— Projekty mobile: czerwona sekcja + paski zdjęć —— */
+  /* —— Projekty mobile: czerwona sekcja + wąskie przyciski z obwódką —— */
   .projekty {
     background: var(--ow-accent);
   }
@@ -1911,20 +1911,20 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     display: none;
   }
 
-  .projekty__stage {
+  .projekty__stage,
+  .projekty__stripes {
     display: none !important;
   }
 
   .projekty-m {
     padding:
       clamp(2.75rem, 9vw, 3.75rem)
-      0
+      var(--ow-page-x)
       clamp(2.75rem, 9vw, 3.75rem);
   }
 
   .projekty-m__head {
     margin: 0 0 1.65rem;
-    padding-inline: var(--ow-page-x);
     text-align: left;
   }
 
@@ -1939,15 +1939,46 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     color: #fff;
   }
 
-  .projekty-m .projekty__stripes {
+  .projekty-m__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    max-width: 18.5rem;
+  }
+
+  .projekty-m__btn {
     display: block;
-    width: 100%;
-    margin-left: 0;
+    padding: 0.85rem 1.25rem;
+    border: 2.5px solid var(--ow-accent);
+    border-radius: 999px;
+    background: #fff;
+    text-align: center;
+    text-decoration: none;
+    font-family: var(--font-montserrat), "Montserrat", sans-serif;
+    font-size: 1.02rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ow-accent);
+    transition:
+      background 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .projekty-m__btn:hover,
+  .projekty-m__btn:focus-visible {
+    background: #fafaf7;
+    color: var(--ow-accent-deep);
+    border-color: var(--ow-accent-deep);
   }
 
   .projekty-m__cta-wrap {
     margin: 1.85rem 0 0;
-    padding-inline: var(--ow-page-x);
   }
 
   .projekty-m__cta.ow-btn--sweep {
