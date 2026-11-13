@@ -42,6 +42,9 @@ export async function NewsSection() {
           <h2 id="aktualnosci-heading" className="news__title">
             Zobacz, co robimy!
           </h2>
+          <p className="news__lead">
+            Akcje, upamiętnienia i walka o pamięć.
+          </p>
         </header>
 
         {posts.length === 0 ? (
