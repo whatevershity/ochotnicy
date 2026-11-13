@@ -12,7 +12,6 @@ export default function Home() {
       {/* Hero v1 ukryty — plik zostaje w src/components/Hero.tsx */}
       <ManifestSection />
       <DabrowszczacySection />
-      <ProjektySection />
       <Suspense
         fallback={
           <section className="news" aria-busy="true">
@@ -24,6 +23,7 @@ export default function Home() {
       >
         <NewsSection />
       </Suspense>
+      <ProjektySection />
       <DarowiznySection />
       <SiteFooter />
     </main>
