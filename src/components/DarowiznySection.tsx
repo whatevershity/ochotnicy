@@ -10,19 +10,13 @@ export function DarowiznySection() {
       className="darowizny"
     >
       <div className="darowizny__inner">
-        <header className="home-head">
+        <header className="home-head darowizny__head">
           <div className="home-head__bar">
             <h2 id="darowizny-heading" className="home-head__title">
-              Darowizny
+              Wesprzyj nas!
             </h2>
           </div>
         </header>
-
-        <p className="darowizny__lead">
-          Jeśli chcesz wesprzeć opiekę nad dziedzictwem&nbsp;Dąbrowszczaków —
-          badania archiwalne, uroczystości i codzienną pracę Stowarzyszenia —
-          możesz przekazać darowiznę przelewem na konto poniżej.
-        </p>
 
         <aside className="darowizny__card" aria-label="Dane do przelewu">
           <div className="darowizny__card-main">
