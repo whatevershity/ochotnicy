@@ -323,21 +323,17 @@ body {
   }
 }
 
-/* Menu: stały pasek na każdej stronie; na home wsuwa się po animacji hero */
+/* Menu: w dokumencie (nie sticky/fixed) — na każdej stronie, scrolluje razem z treścią */
 .site-menu {
-  --site-menu-pad-y: 0.38rem;
-  --site-menu-line: 0.82rem;
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 50;
+  position: relative;
+  z-index: 30;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
+  width: 100%;
   min-height: 0;
-  padding: var(--site-menu-pad-y) clamp(3.75rem, 10vw, 7rem);
+  padding: 0.38rem clamp(3.75rem, 10vw, 7rem);
   background: var(--ow-accent);
   color: #fff;
   transform: translateY(0);
@@ -622,15 +618,6 @@ body:has(.manifest--anim):not(:has(.manifest.is-ready)) .site-menu {
 
 body:has(.manifest.is-ready.manifest--anim) .site-menu {
   animation: site-menu-down 0.75s cubic-bezier(0.16, 1, 0.3, 1) 3.35s both;
-}
-
-/* Podstrony: miejsce pod fixed menu (home nakłada menu na hero) */
-body:not(:has(.manifest)) .news-page,
-body:not(:has(.manifest)) .kampania,
-body:not(:has(.manifest)) .admin-page {
-  padding-top: calc(
-    var(--site-menu-pad-y, 0.38rem) * 2 + var(--site-menu-line, 0.82rem) + 0.35rem
-  );
 }
 
 @keyframes site-menu-down {
