@@ -153,14 +153,6 @@ body {
  * Tło w main (nie w h-[100svh]): overflow-x-clip nie ucina już dołu.
  * Maska ~148deg — wyraźnie skośna, nie prosta linia.
  */
-.manifest__bg--plain {
-  background: #fafaf7;
-  -webkit-mask-image: none;
-  mask-image: none;
-  width: 100%;
-  height: 100svh;
-}
-
 .manifest__bg {
   position: absolute;
   top: 0;
@@ -1183,60 +1175,22 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 }
 
 
-.manifest__kicker {
-  margin: 0 0 0.75rem;
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
-  font-size: clamp(0.72rem, 1.1vw, 0.85rem);
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  line-height: 1.2;
-  text-transform: uppercase;
-  color: rgba(26, 26, 26, 0.5);
-}
-
-.manifest__copy {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-  max-width: 40rem;
-  margin-inline: auto;
-}
-
 @media (min-width: 821px) {
   .manifest__eyebrow-text {
     white-space: nowrap;
     letter-spacing: 0.14em;
   }
 
-  .manifest__kicker {
-    text-align: center;
-  }
-
   .manifest__title {
-    display: block;
-    width: 100%;
-    max-width: 100%;
     font-size: clamp(
       1.85rem,
       calc((100vw - 2 * clamp(3.75rem, 10vw, 7rem) - 0.75rem) / 12.2),
       4.5rem
     );
-    text-align: center;
   }
 
   .manifest__title-line {
-    display: block;
     white-space: nowrap;
-    margin-top: calc(0.1em - 15px);
-  }
-
-  .manifest__title-word {
-    display: inline;
-  }
-
-  .manifest__title-word + .manifest__title-word {
-    margin-left: 0.28em;
   }
 }
 
@@ -1254,12 +1208,11 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     align-items: flex-start;
     justify-content: center;
     text-align: left;
-    max-width: 100%;
+    max-width: none;
     width: 100%;
-    min-width: 0;
     gap: 0;
     padding-inline: var(--ow-page-x);
-    box-sizing: border-box;
+    /* całość hero trochę wyżej */
     transform: translateY(-28px);
   }
 
@@ -1275,44 +1228,76 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     );
   }
 
-  .manifest__eyebrow,
-  .manifest__eyebrow-text,
-  .manifest__mark {
-    display: none !important;
-  }
-
-  .manifest__copy {
+  .manifest__eyebrow {
+    display: flex;
+    flex-direction: column;
     align-items: flex-start;
-    width: 100%;
-    max-width: 22rem;
-    margin-inline: 0;
+    justify-self: start;
+    place-items: start;
+    width: auto;
+    max-width: 100%;
+    min-height: 0;
+    /* miejsce na logo wyżej + ujemny margin, żeby tytuł nie pojechał */
+    padding-top: 2.75rem;
+    margin: -2.75rem 0 0;
+    overflow: visible;
+    clip-path: none !important;
   }
 
-  .manifest__kicker {
-    margin: 0 0 0.7rem;
-    font-size: clamp(0.78rem, 3vw, 0.92rem);
-    letter-spacing: 0.14em;
+  .manifest__eyebrow.manifest__reveal,
+  .manifest--anim.is-ready .manifest__reveal--eyebrow {
+    clip-path: none !important;
+    overflow: visible;
+  }
+
+  .manifest__mark {
+    position: relative;
+    left: auto;
+    top: auto;
+    /* w górę w zarezerwowany padding — bez ucięcia i bez ruszania tytułu */
+    transform: translateY(-2.75rem);
+    width: clamp(6.75rem, 28vw, 8.25rem);
+    height: clamp(6.75rem, 28vw, 8.25rem);
+    margin: 0 0 3.25rem;
+    opacity: 0.95;
+  }
+
+  .manifest__eyebrow-text {
+    max-width: 22rem;
+    margin: 0 0 2.5rem;
+    padding-inline: 0;
+    letter-spacing: 0.1em;
+    font-size: clamp(0.98rem, 4.2vw, 1.12rem);
+    line-height: 1.45;
     text-align: left;
-    color: rgba(26, 26, 26, 0.5);
   }
 
   .manifest__title {
+    justify-self: start;
     margin: 0;
-    width: 100%;
-    font-size: clamp(2.85rem, 12.5vw, 3.65rem);
+    /* pełna szerokość minus padding — maksymalny czytelny rozmiar „STOWARZYSZENIE” */
+    font-size: clamp(2.4rem, calc((100vw - 2.4rem) / 8), 3.15rem);
     font-weight: 700;
-    letter-spacing: -0.015em;
-    line-height: 0.96;
+    letter-spacing: 0;
+    line-height: 1.05;
     text-align: left;
+    max-width: 100%;
   }
 
   .manifest__title-line {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    margin: 0;
-    gap: 0.02em;
-    color: var(--ow-accent);
+    margin-top: 0.18em;
+    gap: 0.08em;
+    white-space: normal;
+  }
+
+  /* napisy o 4px wyżej — bez logo */
+  .manifest__eyebrow-text,
+  .manifest__title,
+  .manifest__lead {
+    transform: translateY(-4px);
   }
 
   .manifest__title-word {
@@ -1324,12 +1309,13 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   }
 
   .manifest__lead {
-    margin: 1.6rem 0 0;
-    max-width: 19.5rem;
-    font-size: clamp(1.05rem, 4vw, 1.18rem);
-    line-height: 1.55;
+    justify-self: start;
+    margin: 2.65rem 0 0;
+    max-width: 26rem;
+    font-size: clamp(1.2rem, 4.8vw, 1.35rem);
+    line-height: 1.58;
     text-align: left;
-    text-wrap: pretty;
+    padding-inline: 0;
     color: #1a1a1a;
   }
 
