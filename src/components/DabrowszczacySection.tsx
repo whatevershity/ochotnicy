@@ -194,42 +194,17 @@ export function DabrowszczacySection() {
           </div>
         </div>
 
-        {/* —— Historia mobile: czerwony top + fala + jasny dół (1:1 wzór) —— */}
+        {/* —— Historia mobile: cała czerwona sekcja, jasny tekst —— */}
         <div className="historia-m" aria-labelledby="historia-heading-m">
-          <div className="historia-m__top">
-            <Image
-              src="/brand/historia/obrys.png"
-              alt=""
-              width={640}
-              height={800}
-              className="historia-m__figure"
-              unoptimized
-              aria-hidden
-            />
-            <svg
-              className="historia-m__curve"
-              viewBox="0 0 390 72"
-              preserveAspectRatio="none"
-              aria-hidden
-            >
-              <path
-                d="M0 28 C70 8 120 58 195 36 C270 14 320 62 390 40 L390 72 L0 72 Z"
-                fill="#fafaf7"
-              />
-            </svg>
-          </div>
-          <div className="historia-m__bottom">
-            <h2 id="historia-heading-m" className="historia-m__title">
-              Kim byli <span>Dąbrowszczacy?</span>
-            </h2>
-            <p className="historia-m__text">
-              Ok. 5 tysięcy polskich ochotników w Brygadach Międzynarodowych —
-              Hiszpania 1936–1939.
-            </p>
-            <Link href="/historia" className="ow-btn ow-btn--solid">
-              Czytaj dalej
-            </Link>
-          </div>
+          <p className="historia-m__eyebrow">Historia</p>
+          <h2 id="historia-heading-m" className="historia-m__title">
+            Kim byli Dąbrowszczacy?
+          </h2>
+          <p className="historia-m__text">{HISTORIA_LEAD}</p>
+          <p className="historia-m__text">{HISTORIA_BODY[0]}</p>
+          <Link href="/historia" className="ow-btn historia-m__btn">
+            CZYTAJ DALEJ
+          </Link>
         </div>
       </div>
     </section>
