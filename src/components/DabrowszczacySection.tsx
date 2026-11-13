@@ -53,7 +53,7 @@ export function DabrowszczacySection() {
           <header className="home-head">
             <div className="home-head__bar">
               <h2 id="dabrowszczacy-heading" className="home-head__title">
-                Kim jesteśmy
+                Ochotnicy Wolności
               </h2>
             </div>
           </header>
