@@ -107,7 +107,8 @@ export async function NewsSection() {
   const artykuly = artykulyAll.slice(0, HOME_COUNT - 1);
 
   const aktualnosciMobile = aktualnosciAll.slice(0, HOME_MOBILE_COUNT);
-  const artykulyMobile = artykulyAll.slice(0, HOME_MOBILE_COUNT - 1);
+  /* Na telefonie w Artykułach tylko 1 karta (przypięty baner). */
+  const artykulyMobile: Aktualnosc[] = [];
 
   return (
     <section
