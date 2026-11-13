@@ -227,9 +227,9 @@ export async function NewsSection() {
             <p className="news__more">
               <Link
                 href="/aktualnosci#aktualnosci"
-                className="news__more-link"
+                className="ow-btn ow-btn--sweep"
               >
-                Zobacz więcej
+                <span className="ow-btn__label">ZOBACZ WIĘCEJ</span>
               </Link>
             </p>
           </section>
@@ -251,8 +251,11 @@ export async function NewsSection() {
               prependPinned
             />
             <p className="news__more">
-              <Link href="/aktualnosci#artykuly" className="news__more-link">
-                Zobacz więcej
+              <Link
+                href="/aktualnosci#artykuly"
+                className="ow-btn ow-btn--sweep"
+              >
+                <span className="ow-btn__label">ZOBACZ WIĘCEJ</span>
               </Link>
             </p>
           </section>

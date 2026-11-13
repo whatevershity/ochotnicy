@@ -3071,8 +3071,12 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   }
 
   .news__more {
-    margin-top: 1.65rem;
+    margin-top: 1.85rem;
     text-align: left;
+  }
+
+  .news__mobile .news__more .ow-btn {
+    width: 100%;
   }
 }
 
