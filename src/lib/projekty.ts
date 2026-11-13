@@ -117,4 +117,5 @@ export const PROJEKTY: Projekt[] = [
   },
 ];
 
-export const PROJEKTY_DEFAULT_ID = "mural";
+/** Tymczasowo Archiwum na wierzchu — żeby było widać nowe zdjęcie z „Karty”. */
+export const PROJEKTY_DEFAULT_ID = "archiwum";
