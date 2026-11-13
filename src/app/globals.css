@@ -1182,10 +1182,35 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   color: #1a1a1a;
 }
 
+
+.manifest__kicker {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-size: clamp(0.72rem, 1.1vw, 0.85rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: rgba(26, 26, 26, 0.5);
+}
+
+.manifest__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
 @media (min-width: 821px) {
   .manifest__eyebrow-text {
     white-space: nowrap;
     letter-spacing: 0.14em;
+  }
+
+  .manifest__kicker {
+    text-align: center;
   }
 
   .manifest__title {
@@ -1200,23 +1225,18 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     text-align: center;
   }
 
-  .manifest__track--base,
-  .manifest__track--spread {
-    display: inline;
-  }
-
-  .manifest__letter {
-    display: inline;
-  }
-
   .manifest__title-line {
     display: block;
     white-space: nowrap;
     margin-top: calc(0.1em - 15px);
   }
 
-  .manifest__track--spread + .manifest__track--spread::before {
-    content: "\00a0";
+  .manifest__title-word {
+    display: inline;
+  }
+
+  .manifest__title-word + .manifest__title-word {
+    margin-left: 0.28em;
   }
 }
 
@@ -1231,16 +1251,15 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   .manifest__grid {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
-    text-align: center;
+    text-align: left;
     max-width: 100%;
     width: 100%;
     min-width: 0;
     gap: 0;
     padding-inline: var(--ow-page-x);
     box-sizing: border-box;
-    /* całość hero trochę wyżej */
     transform: translateY(-28px);
   }
 
@@ -1256,123 +1275,62 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     );
   }
 
-  .manifest__eyebrow {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-self: center;
-    place-items: center;
-    width: auto;
-    max-width: 100%;
-    min-height: 0;
-    padding-top: 2.75rem;
-    margin: -2.75rem 0 0;
-    overflow: visible;
-    clip-path: none !important;
-  }
-
-  .manifest__eyebrow.manifest__reveal,
-  .manifest--anim.is-ready .manifest__reveal--eyebrow {
-    clip-path: none !important;
-    overflow: visible;
-  }
-
+  .manifest__eyebrow,
+  .manifest__eyebrow-text,
   .manifest__mark {
-    position: relative;
-    left: auto;
-    top: auto;
-    transform: translateY(-2.75rem);
-    width: clamp(5.5rem, 22vw, 6.75rem);
-    height: clamp(5.5rem, 22vw, 6.75rem);
-    margin: 0 0 2.35rem;
-    opacity: 0.95;
+    display: none !important;
   }
 
-  /* Mobile: bez „Upowszechnianie…” — zostaje logo + mocny tytuł */
-  .manifest__eyebrow-text {
-    display: none;
-  }
-
-  /* Blok tytuł + opis: wyśrodkowany; szerokość = „Stowarzyszenie” */
   .manifest__copy {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    width: max-content;
-    max-width: 100%;
-    min-width: 0;
-    margin-inline: auto;
-  }
-
-  /*
-   * Tytuł: „Stowarzyszenie” zadaje szerokość.
-   * „Ochotnicy” / „Wolności” — litery równomiernie na tę samą szerokość.
-   */
-  .manifest__title {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    width: max-content;
-    max-width: 100%;
-    min-width: 0;
-    margin: 0;
-    /* jak nagłówki sekcji (O nas / Historia / Projekty) */
-    font-size: clamp(2.55rem, 11vw, 3.25rem);
-    font-weight: 700;
-    letter-spacing: 0;
-    line-height: 1.02;
-    text-align: left;
-    box-sizing: border-box;
-  }
-
-  .manifest__track {
-    display: flex;
+    align-items: flex-start;
     width: 100%;
-    max-width: 100%;
-    min-width: 0;
+    max-width: 22rem;
+    margin-inline: 0;
   }
 
-  .manifest__track--base {
-    justify-content: flex-start;
-    gap: 0;
-    width: max-content;
-    max-width: 100%;
+  .manifest__kicker {
+    margin: 0 0 0.7rem;
+    font-size: clamp(0.78rem, 3vw, 0.92rem);
+    letter-spacing: 0.14em;
+    text-align: left;
+    color: rgba(26, 26, 26, 0.5);
   }
 
-  .manifest__track--spread {
-    justify-content: space-between;
-  }
-
-  .manifest__letter {
-    flex: 0 0 auto;
+  .manifest__title {
+    margin: 0;
+    width: 100%;
+    font-size: clamp(2.85rem, 12.5vw, 3.65rem);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 0.96;
+    text-align: left;
   }
 
   .manifest__title-line {
     display: flex;
     flex-direction: column;
-    align-items: stretch;
-    width: 100%;
-    margin-top: 0.06em;
+    align-items: flex-start;
+    margin: 0;
     gap: 0.02em;
     color: var(--ow-accent);
   }
 
+  .manifest__title-word {
+    display: block;
+  }
+
+  .manifest__title-word + .manifest__title-word {
+    margin-left: 0;
+  }
+
   .manifest__lead {
-    /* nie rozpycha bloku — bierze szerokość od tytułu (= kwadrat) */
-    width: 0;
-    min-width: 100%;
-    max-width: 100%;
-    margin: 1.35rem 0 0;
-    font-size: clamp(0.98rem, 3.6vw, 1.08rem);
-    line-height: 1.5;
-    text-align: justify;
-    hyphens: none;
-    -webkit-hyphens: none;
-    overflow-wrap: break-word;
-    word-break: normal;
+    margin: 1.6rem 0 0;
+    max-width: 19.5rem;
+    font-size: clamp(1.05rem, 4vw, 1.18rem);
+    line-height: 1.55;
+    text-align: left;
     text-wrap: pretty;
     color: #1a1a1a;
-    box-sizing: border-box;
   }
 
   .lang-toggle {

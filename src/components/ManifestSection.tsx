@@ -2,42 +2,9 @@
 
 import { useEffect, useState } from "react";
 
-/** Litery jako spany — równy rozkład na szerokość „Stowarzyszenie”. */
-function LetterTrack({
-  word,
-  className,
-  spread = false,
-}: {
-  word: string;
-  className?: string;
-  spread?: boolean;
-}) {
-  const letters = Array.from(word);
-  return (
-    <span
-      className={[
-        "manifest__track",
-        spread ? "manifest__track--spread" : "manifest__track--base",
-        className,
-      ]
-        .filter(Boolean)
-        .join(" ")}
-      aria-label={word}
-    >
-      {letters.map((ch, i) => (
-        <span key={`${ch}-${i}`} className="manifest__letter" aria-hidden>
-          {ch}
-        </span>
-      ))}
-    </span>
-  );
-}
-
 /**
- * Sekcja centralna — pełny viewport, kompozycja na środku.
- * Wejście: zoom tła (jak W1) + mask reveal napisów.
- * Tło jest rodzeństwem sekcji (w main), żeby overflow-x-clip nie ucinał dołu.
- * Menu jest w layoutcie (SiteMenu).
+ * Sekcja centralna — pełny viewport.
+ * Tymczasowo: bez tła i gwiazdy — typografia.
  */
 export function ManifestSection() {
   const [animating, setAnimating] = useState(false);
@@ -63,7 +30,6 @@ export function ManifestSection() {
 
   return (
     <>
-      {/* Tymczasowo: bez tła i gwiazdy — tylko typografia */}
       <div
         className={["manifest__bg", "manifest__bg--plain", animClass]
           .filter(Boolean)
@@ -82,17 +48,15 @@ export function ManifestSection() {
       >
         <div className="manifest__grid relative z-10 w-full">
           <div className="manifest__copy">
+            <p className="manifest__kicker manifest__reveal manifest__reveal--title-a">
+              Stowarzyszenie
+            </p>
             <h1 id="manifest-heading" className="manifest__title">
-              <LetterTrack
-                word="Stowarzyszenie"
-                className="manifest__reveal manifest__reveal--title-a"
-              />
               <span className="manifest__title-line manifest__reveal manifest__reveal--title-b">
-                <LetterTrack word="Ochotnicy" spread />
-                <LetterTrack word="Wolności" spread />
+                <span className="manifest__title-word">Ochotnicy</span>
+                <span className="manifest__title-word">Wolności</span>
               </span>
             </h1>
-
             <p className="manifest__lead manifest__reveal manifest__reveal--lead">
               Przywracamy pamięć o osobach, organizacjach i ruchach, które
               zostały pominięte lub wyparte z głównego nurtu narracji
