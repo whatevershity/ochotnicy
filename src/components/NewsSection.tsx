@@ -11,7 +11,7 @@ import {
 /** Karty na home w każdej zakładce (desktop: 2 rzędy × 3). */
 const HOME_COUNT = 6;
 
-/** Na telefonie: 3 w każdej sekcji. */
+/** Na telefonie: 3 w Aktualnościach. */
 const HOME_MOBILE_COUNT = 3;
 
 /** Stały baner artykułu zewnętrznego — w zakładce Artykuły. */
@@ -93,8 +93,101 @@ function HomeGrid({
   );
 }
 
+/** Mobilna lista: tytuł + czytaj dalej | kwadratowe zdjęcie */
+function HomeMobileList({
+  posts,
+  emptyLabel,
+  prependPinned = false,
+}: {
+  posts: Aktualnosc[];
+  emptyLabel: string;
+  prependPinned?: boolean;
+}) {
+  if (posts.length === 0 && !prependPinned) {
+    return <p className="news__empty">{emptyLabel}</p>;
+  }
+
+  return (
+    <ul className="news__rows">
+      {prependPinned ? (
+        <li className="news__row">
+          <div className="news__row-copy">
+            <h3 className="news__row-title">
+              <a
+                href={PINNED_ARTICLE.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {PINNED_ARTICLE.title}
+              </a>
+            </h3>
+            <a
+              href={PINNED_ARTICLE.href}
+              className="news__row-more"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Czytaj dalej
+            </a>
+          </div>
+          <a
+            href={PINNED_ARTICLE.href}
+            className="news__row-thumb"
+            tabIndex={-1}
+            aria-hidden
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Image
+              src={PINNED_ARTICLE.image}
+              alt=""
+              fill
+              className="news__row-img"
+              sizes="7rem"
+            />
+          </a>
+        </li>
+      ) : null}
+
+      {posts.map((post) => {
+        const href = `/aktualnosci/${post.slug}`;
+        return (
+          <li key={post.slug} className="news__row">
+            <div className="news__row-copy">
+              <h3 className="news__row-title">
+                <Link href={href}>{post.title}</Link>
+              </h3>
+              <Link href={href} className="news__row-more">
+                Czytaj dalej
+              </Link>
+            </div>
+            <Link
+              href={href}
+              className="news__row-thumb"
+              tabIndex={-1}
+              aria-hidden
+            >
+              <Image
+                src={post.image}
+                alt=""
+                fill
+                className="news__row-img"
+                sizes="7rem"
+                unoptimized={
+                  post.image.startsWith("/api/") ||
+                  post.image.startsWith("http")
+                }
+              />
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 /**
- * Sekcja home — desktop: zakładki; telefon: Aktualności → Artykuły osobno.
+ * Sekcja home — desktop: zakładki; telefon: lista wierszy + Artykuły.
  */
 export async function NewsSection() {
   const all = (await getPagedAktualnosci()).filter(
@@ -107,7 +200,6 @@ export async function NewsSection() {
   const artykuly = artykulyAll.slice(0, HOME_COUNT - 1);
 
   const aktualnosciMobile = aktualnosciAll.slice(0, HOME_MOBILE_COUNT);
-  /* Na telefonie w Artykułach tylko 1 karta (przypięty baner). */
   const artykulyMobile: Aktualnosc[] = [];
 
   return (
@@ -150,7 +242,7 @@ export async function NewsSection() {
                 </h2>
               </div>
             </header>
-            <HomeGrid
+            <HomeMobileList
               posts={aktualnosciMobile}
               emptyLabel="Brak aktualności. Dodaj wpis w panelu /admin."
             />
@@ -175,7 +267,7 @@ export async function NewsSection() {
                 </h2>
               </div>
             </header>
-            <HomeGrid
+            <HomeMobileList
               posts={artykulyMobile}
               emptyLabel="Brak artykułów."
               prependPinned

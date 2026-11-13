@@ -2706,6 +2706,96 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   margin-top: clamp(4.5rem, 14vw, 6.5rem);
 }
 
+/* Mobilna lista aktualności — wiersz: tytuł + link | kwadratowe zdjęcie */
+.news__rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid color-mix(in srgb, var(--ow-navy) 18%, transparent);
+}
+
+.news__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6.75rem;
+  gap: 1rem 1.15rem;
+  align-items: center;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--ow-navy) 18%, transparent);
+}
+
+.news__row-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.15rem;
+  min-width: 0;
+  min-height: 6.75rem;
+}
+
+.news__row-title {
+  margin: 0;
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.15rem, 4.6vw, 1.35rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ow-heading);
+  text-wrap: balance;
+}
+
+.news__row-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.news__row-title a:hover,
+.news__row-title a:focus-visible {
+  color: var(--ow-accent-dark);
+}
+
+.news__row-more {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ow-navy);
+}
+
+.news__row-more::after {
+  content: " →";
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.news__row-more:hover,
+.news__row-more:focus-visible {
+  color: var(--ow-accent-dark);
+}
+
+.news__row-more:hover::after,
+.news__row-more:focus-visible::after {
+  transform: translateX(4px);
+}
+
+.news__row-thumb {
+  position: relative;
+  display: block;
+  width: 6.75rem;
+  height: 6.75rem;
+  overflow: hidden;
+  background: #e8e8e4;
+  flex-shrink: 0;
+}
+
+.news__row-img {
+  object-fit: cover;
+  object-position: center;
+}
+
 .news__more {
   margin: clamp(2.25rem, 5vw, 3.25rem) 0 0;
   text-align: right;
@@ -2723,6 +2813,17 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   .news__more {
     margin-top: 1.65rem;
     text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .news__row-more::after {
+    transition: none;
+  }
+
+  .news__row-more:hover::after,
+  .news__row-more:focus-visible::after {
+    transform: none;
   }
 }
 
