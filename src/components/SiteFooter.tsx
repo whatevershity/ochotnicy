@@ -1,5 +1,5 @@
 /**
- * Stopka: Nawigacja (+ Admin) → Darowizny → Artykuły → Przyjaciele → Media → Kontakt.
+ * Stopka: Nawigacja (+ Admin) → Darowizny → Przyjaciele → Media → Kontakt.
  */
 
 const NAV = [
@@ -36,41 +36,6 @@ const FRIENDS = [
   {
     href: "https://alba-valb.org/",
     label: "ALBA — USA",
-  },
-] as const;
-
-const ARTYKULY = [
-  {
-    href: "/aktualnosci#dabrowszczacy-ochotnicy-wolnosci-i-sprawiedliwosci",
-    label: "Dąbrowszczacy – ochotnicy wolności…",
-  },
-  {
-    href: "/aktualnosci#co-dalej-z-ulica-dabrowszczakow-w-warszawie",
-    label: "Co dalej z ulicą Dąbrowszczaków?",
-  },
-  {
-    href: "/aktualnosci#dabrowszczacy-to-dopiero-poczatek",
-    label: "Dąbrowszczacy to dopiero początek",
-  },
-  {
-    href: "/aktualnosci/opor-wobec-dekomunizacji-punkt-zwrotny-w-lewicowej-polityce-historycznej",
-    label: "Opór wobec „dekomunizacji”…",
-  },
-  {
-    href: "/aktualnosci#ulica-dabrowszczakow-wraca-na-prage",
-    label: "Ulica Dąbrowszczaków wraca na Pragę!",
-  },
-  {
-    href: "/aktualnosci#ulica-dabrowszczakow-zwyciestwo-adamowicza-w-gdansku-tchorzliwosc-platformy-w-warszawie",
-    label: "Zwycięstwo Adamowicza / Platforma",
-  },
-  {
-    href: "/aktualnosci#odpieprzcie-sie-od-dabrowszczakow",
-    label: "Odpieprzcie się od Dąbrowszczaków!",
-  },
-  {
-    href: "/aktualnosci#o-pamiec-wasza-i-nasza-w-rocznice-wybuchu-hiszpanskiej-wojny-domowej",
-    label: "O pamięć waszą i naszą!",
   },
 ] as const;
 
@@ -118,18 +83,6 @@ export function SiteFooter() {
             <p className="site-footer__muted site-footer__tiny">
               BNP Paribas · tytuł: „Darowizna”
             </p>
-          </div>
-
-          <div className="site-footer__col">
-            <p className="site-footer__col-name">Artykuły</p>
-            <hr className="site-footer__rule" aria-hidden />
-            <ul className="site-footer__links site-footer__links--quiet">
-              {ARTYKULY.map((item) => (
-                <li key={item.href}>
-                  <a href={item.href}>{item.label}</a>
-                </li>
-              ))}
-            </ul>
           </div>
 
           <div className="site-footer__col site-footer__col--quiet">
