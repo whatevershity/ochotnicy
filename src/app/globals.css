@@ -1902,13 +1902,13 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     border-color: #fff;
   }
 
-  /* —— Projekty mobile: czerwona sekcja + wąskie przyciski z obwódką —— */
+  /* —— Projekty mobile: czerwona sekcja + paski —— */
   .projekty {
-    background: var(--ow-accent);
+    background: var(--ow-accent) !important;
   }
 
   .projekty__inner {
-    display: none;
+    display: none !important;
   }
 
   .projekty__stage,
@@ -1917,6 +1917,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   }
 
   .projekty-m {
+    background: var(--ow-accent);
     padding:
       clamp(2.75rem, 9vw, 3.75rem)
       0
@@ -1926,7 +1927,8 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   .projekty-m__head {
     margin: 0 0 1.65rem;
     padding-inline: var(--ow-page-x);
-    text-align: left;
+    text-align: center;
+    background: transparent;
   }
 
   .projekty-m__title {
@@ -1938,6 +1940,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     letter-spacing: 0.02em;
     text-transform: uppercase;
     color: #fff;
+    text-align: center;
   }
 
   /* Paski edge-to-edge — jak we wzorze, od początku do końca */
