@@ -17,7 +17,9 @@ export const instant = false;
 
 export default async function AktualnosciPage() {
   await connection();
-  const posts = await getAllAktualnosci();
+  const posts = (await getAllAktualnosci()).filter(
+    (p) => p.slug !== "wpis-z-panelu",
+  );
 
   return (
     <main className="news-page">
@@ -62,7 +64,7 @@ export default async function AktualnosciPage() {
                       width={900}
                       height={675}
                       className="news-list__img"
-                      sizes="(max-width: 768px) 42vw, 220px"
+                      sizes="(max-width: 768px) 90vw, 280px"
                       unoptimized={
                         post.image.startsWith("/api/") ||
                         post.image.startsWith("http")
