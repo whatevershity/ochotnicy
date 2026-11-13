@@ -1106,16 +1106,24 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     width: auto;
     max-width: 100%;
     min-height: 0;
-    margin: 0;
+    /* miejsce na logo wyżej + ujemny margin, żeby tytuł nie pojechał */
+    padding-top: 2.75rem;
+    margin: -2.75rem 0 0;
     overflow: visible;
-    padding-top: 0;
+    clip-path: none !important;
+  }
+
+  .manifest__eyebrow.manifest__reveal,
+  .manifest--anim.is-ready .manifest__reveal--eyebrow {
+    clip-path: none !important;
+    overflow: visible;
   }
 
   .manifest__mark {
     position: relative;
     left: auto;
     top: auto;
-    /* tylko wizualnie w górę — layout reszty bez zmian */
+    /* w górę w zarezerwowany padding — bez ucięcia i bez ruszania tytułu */
     transform: translateY(-2.75rem);
     width: clamp(6.75rem, 28vw, 8.25rem);
     height: clamp(6.75rem, 28vw, 8.25rem);
