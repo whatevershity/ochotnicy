@@ -1026,7 +1026,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 .dabrow__obrys {
   position: absolute;
   z-index: 0;
-  left: 22%;
+  left: 32%;
   top: -24%;
   width: min(125%, 36rem);
   height: calc(100% + 12rem);
