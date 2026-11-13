@@ -40,17 +40,16 @@
   /* Przerwa jak między zdjęciem „o nas” a tłem historii */
   --ow-section-gap: clamp(4.5rem, 10vw, 7.5rem);
   /*
-   * Boczne marginesy treści od Aktualności w dół —
-   * równo z tekstem w sekcji Historii (padding .historia + .historia__card).
+   * Boczne marginesy strony —
+   * desktop: równo z tekstem Historii (.historia + .historia__card).
+   * mobile: jak sekcja o Dąbrowszczakach (--dabrow-side).
    */
   --ow-page-x: calc(clamp(1.25rem, 4vw, 2.5rem) + 72px);
 }
 
 @media (max-width: 860px) {
   :root {
-    --ow-page-x: calc(
-      clamp(1rem, 4vw, 1.35rem) + clamp(1.25rem, 4vw, 1.85rem)
-    );
+    --ow-page-x: clamp(1.15rem, 5vw, 2rem);
   }
 }
 
@@ -534,7 +533,7 @@ body:has(.manifest) .site-menu {
   }
 
   .site-menu__bar {
-    padding-inline: clamp(1rem, 4vw, 1.35rem);
+    padding-inline: var(--ow-page-x);
   }
 
   /* Na mobile otwarte menu zawsze nad treścią (także na stronie z hero) */
@@ -915,6 +914,7 @@ body:has(.manifest) .site-menu {
 
   .site-footer__inner {
     padding-block: clamp(2.35rem, 7svh, 3.25rem) clamp(2.5rem, 8svh, 3.5rem);
+    padding-inline: var(--ow-page-x);
   }
 
   .site-footer__contact {
@@ -1123,7 +1123,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     max-width: none;
     width: 100%;
     gap: 0;
-    padding-inline: clamp(1.2rem, 5vw, 1.55rem) clamp(1rem, 5vw, 1.45rem);
+    padding-inline: var(--ow-page-x);
     /* cały blok o kilka px wyżej */
     transform: translateY(-12px);
   }
@@ -1642,11 +1642,11 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
 @media (max-width: 860px) {
   .dabrow {
-    --dabrow-side: clamp(1.15rem, 5vw, 2rem);
+    --dabrow-side: var(--ow-page-x);
   }
 
   .dabrow__inner {
-    padding-inline: var(--dabrow-side);
+    padding-inline: var(--ow-page-x);
   }
 
   .dabrow__intro > .home-head {
@@ -1710,7 +1710,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   }
 
   .historia {
-    padding-inline: clamp(1rem, 4vw, 1.35rem);
+    padding-inline: var(--ow-page-x);
   }
 
   .historia__bg {
@@ -1719,7 +1719,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
   .historia__card {
     width: 100%;
-    padding: 40px clamp(1.25rem, 4vw, 1.85rem);
+    padding: 40px 0;
   }
 
   .historia__stage {
@@ -2417,7 +2417,12 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
   .news__inner,
   .news-page__inner,
-  .darowizny__inner {
+  .news-page__inner--list,
+  .news-article,
+  .darowizny__inner,
+  .post,
+  .kampania__inner,
+  .projekt-page__inner {
     padding-inline: var(--ow-page-x);
   }
 }
