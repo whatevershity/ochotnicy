@@ -1903,7 +1903,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 /* Wypukła, pozioma karta z danymi */
 .darowizny__card {
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(14rem, 0.85fr);
+  grid-template-columns: minmax(0, 1fr) minmax(11rem, 15rem);
   align-items: stretch;
   gap: 0;
   width: 100%;
@@ -2025,13 +2025,13 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
 .darowizny__card-media {
   position: relative;
-  min-height: 16rem;
+  min-height: 100%;
   background: color-mix(in srgb, var(--ow-accent-dark) 10%, #f3f0ec);
 }
 
 .darowizny__photo {
   object-fit: cover;
-  object-position: center 28%;
+  object-position: center 22%;
 }
 
 @media (max-width: 900px) {
@@ -2040,7 +2040,8 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   }
 
   .darowizny__card-media {
-    min-height: 14rem;
+    min-height: 11rem;
+    max-height: 13rem;
     order: -1;
   }
 }

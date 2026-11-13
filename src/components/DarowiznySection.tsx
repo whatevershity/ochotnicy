@@ -73,7 +73,7 @@ export function DarowiznySection() {
               src="/darowizny/piec-kobiet.jpg"
               alt="Pięć kobiet w białych fartuchach — historyczne zdjęcie archiwalne"
               fill
-              sizes="(max-width: 900px) 100vw, 28rem"
+              sizes="(max-width: 900px) 100vw, 15rem"
               className="darowizny__photo"
               priority={false}
             />
