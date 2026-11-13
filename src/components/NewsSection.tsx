@@ -153,6 +153,7 @@ export async function NewsSection() {
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                   />
                 </a>
+                <p className="news__date news__date--kind">Artykuł</p>
                 <h3 className="news__card-title">
                   <a
                     href={PINNED_ARTICLE.href}
