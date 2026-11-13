@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { connection } from "next/server";
-import { NewsPostCard } from "@/components/NewsPostCard";
+import { AktualnosciTabs } from "@/components/AktualnosciTabs";
 import { getAllAktualnosci } from "@/lib/aktualnosci";
 
 /** Wersja pozioma (lista wierszy) zapisana w: `@/components/AktualnosciListPoziom` */
@@ -17,6 +17,8 @@ export default async function AktualnosciPage() {
   const posts = (await getAllAktualnosci()).filter(
     (p) => p.slug !== "wpis-z-panelu",
   );
+  const aktualnosci = posts.filter((p) => p.kind !== "artykul");
+  const artykuly = posts.filter((p) => p.kind === "artykul");
 
   return (
     <main className="news-page">
@@ -24,24 +26,7 @@ export default async function AktualnosciPage() {
         <p className="news-page__back">
           <Link href="/">← Strona główna</Link>
         </p>
-        <header className="news-page__header">
-          <h1 className="news__title">Aktualności</h1>
-        </header>
-
-        {posts.length === 0 ? (
-          <p className="news__empty">Brak wpisów.</p>
-        ) : (
-          <ul className="news__grid news__grid--archive">
-            {posts.map((post) => (
-              <NewsPostCard
-                key={post.slug}
-                post={post}
-                headingLevel="h2"
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-              />
-            ))}
-          </ul>
-        )}
+        <AktualnosciTabs aktualnosci={aktualnosci} artykuly={artykuly} />
       </div>
     </main>
   );
