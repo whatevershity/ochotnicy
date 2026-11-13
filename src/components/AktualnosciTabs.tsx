@@ -30,12 +30,12 @@ export function AktualnosciTabs({
             aria-selected={tab === "aktualnosci"}
             aria-controls="panel-aktualnosci"
             tabIndex={tab === "aktualnosci" ? 0 : -1}
-            className={`news-page__tab news__title${
+            className={`news-page__tab news-page__tab--left${
               tab === "aktualnosci" ? " is-active" : ""
             }`}
             onClick={() => setTab("aktualnosci")}
           >
-            Aktualności
+            <span className="news-page__tab-face">Aktualności</span>
           </button>
           <button
             type="button"
@@ -44,12 +44,12 @@ export function AktualnosciTabs({
             aria-selected={tab === "artykuly"}
             aria-controls="panel-artykuly"
             tabIndex={tab === "artykuly" ? 0 : -1}
-            className={`news-page__tab news__title${
+            className={`news-page__tab news-page__tab--right${
               tab === "artykuly" ? " is-active" : ""
             }`}
             onClick={() => setTab("artykuly")}
           >
-            Artykuły
+            <span className="news-page__tab-face">Artykuły</span>
           </button>
         </div>
       </header>
