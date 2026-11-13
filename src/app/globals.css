@@ -1727,19 +1727,17 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     overflow: hidden;
   }
 
+  /* Obrys = tło całej sekcji (nie mały znaczek w rogu) */
   .dabrow-m__obrys {
-    position: absolute;
-    left: 50%;
-    top: 48%;
-    width: min(145vw, 42rem);
-    height: auto;
-    max-height: none;
+    position: absolute !important;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none;
     object-fit: contain;
-    transform: translate(-46%, -48%);
-    /* lekki czerwony — widoczny, ale nie gryzie tekstu */
-    opacity: 0.38;
-    filter: brightness(0) saturate(100%) invert(55%) sepia(40%) saturate(1200%)
-      hue-rotate(325deg) brightness(1.15);
+    object-position: center 55%;
+    opacity: 0.55;
+    filter: none;
   }
 
   .dabrow-m__copy {
@@ -1909,21 +1907,38 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     gap: 1rem;
   }
 
+  /* Hover.css — Sweep To Right (Ian Lunn) */
   .projekty-m__pill {
+    position: relative;
     display: block;
     padding: 1.25rem 1.35rem 1.3rem;
     border: 2px solid var(--ow-accent);
     border-radius: 999px;
     text-decoration: none;
     background: #fff;
-    transition:
-      background 0.18s ease,
-      color 0.18s ease;
+    overflow: hidden;
+    transform: perspective(1px) translateZ(0);
+    transition-property: color;
+    transition-duration: 0.3s;
   }
 
-  .projekty-m__pill:hover,
-  .projekty-m__pill:focus-visible {
+  .projekty-m__pill::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: 0;
     background: var(--ow-accent);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition-property: transform;
+    transition-duration: 0.3s;
+    transition-timing-function: ease-out;
+    border-radius: inherit;
+  }
+
+  .projekty-m__pill:hover::before,
+  .projekty-m__pill:focus-visible::before {
+    transform: scaleX(1);
   }
 
   .projekty-m__pill:hover .projekty-m__pill-title,
@@ -1931,6 +1946,13 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   .projekty-m__pill:hover .projekty-m__pill-teaser,
   .projekty-m__pill:focus-visible .projekty-m__pill-teaser {
     color: #fff;
+  }
+
+  .projekty-m__pill-title,
+  .projekty-m__pill-teaser {
+    position: relative;
+    z-index: 1;
+    transition: color 0.3s ease;
   }
 
   .projekty-m__pill-title {

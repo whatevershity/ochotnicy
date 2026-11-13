@@ -108,10 +108,10 @@ export function DabrowszczacySection() {
       <div className="dabrow-m" aria-labelledby="dabrowszczacy-heading-m">
         <div className="dabrow-m__bg" aria-hidden="true">
           <Image
-            src="/brand/historia/obrys.png"
+            src="/brand/historia/obrys-light-red.png"
             alt=""
-            width={420}
-            height={900}
+            width={1280}
+            height={1600}
             className="dabrow-m__obrys"
             unoptimized
           />
