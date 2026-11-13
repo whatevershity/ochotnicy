@@ -1902,128 +1902,63 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     border-color: #fff;
   }
 
-  /* —— Projekty mobile: pigułki na jasnym —— */
+  /* —— Projekty mobile: czerwona sekcja + paski zdjęć —— */
   .projekty {
-    background: #fafaf7;
+    background: var(--ow-accent);
   }
 
   .projekty__inner {
     display: none;
   }
 
-  .projekty__stage,
-  .projekty__stripes {
+  .projekty__stage {
     display: none !important;
   }
 
   .projekty-m {
     padding:
       clamp(2.75rem, 9vw, 3.75rem)
-      var(--ow-page-x)
-      clamp(3rem, 10vw, 4.5rem);
+      0
+      clamp(2.75rem, 9vw, 3.75rem);
   }
 
   .projekty-m__head {
-    margin: 0 0 2rem;
-    text-align: center;
+    margin: 0 0 1.65rem;
+    padding-inline: var(--ow-page-x);
+    text-align: left;
   }
 
   .projekty-m__title {
     margin: 0;
     font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-    font-size: clamp(2.1rem, 9vw, 2.65rem);
+    font-size: clamp(2.55rem, 11vw, 3.25rem);
     font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: 0.03em;
+    line-height: 1.02;
+    letter-spacing: 0.02em;
     text-transform: uppercase;
-    color: var(--ow-heading);
-  }
-
-  .projekty-m__list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  /* Ten sam sweep co przyciski; jasna ramka gdy czerwone */
-  .projekty-m__pill {
-    position: relative;
-    display: block;
-    padding: 1.25rem 1.35rem 1.3rem;
-    border: 2px solid var(--ow-accent);
-    border-radius: 999px;
-    text-decoration: none;
-    background: #fff;
-    overflow: hidden;
-    transform: perspective(1px) translateZ(0);
-    transition-property: color, border-color;
-    transition-duration: 0.3s;
-  }
-
-  .projekty-m__pill::before {
-    content: "";
-    position: absolute;
-    z-index: 0;
-    inset: 0;
-    background: var(--ow-accent);
-    transform: scaleX(0);
-    transform-origin: 0 50%;
-    transition-property: transform;
-    transition-duration: 0.3s;
-    transition-timing-function: ease-out;
-    border-radius: inherit;
-  }
-
-  .projekty-m__pill:hover,
-  .projekty-m__pill:focus-visible {
-    border-color: #fafaf7;
-  }
-
-  .projekty-m__pill:hover::before,
-  .projekty-m__pill:focus-visible::before {
-    transform: scaleX(1);
-  }
-
-  .projekty-m__pill:hover .projekty-m__pill-title,
-  .projekty-m__pill:focus-visible .projekty-m__pill-title,
-  .projekty-m__pill:hover .projekty-m__pill-teaser,
-  .projekty-m__pill:focus-visible .projekty-m__pill-teaser {
     color: #fff;
   }
 
-  .projekty-m__pill-title,
-  .projekty-m__pill-teaser {
-    position: relative;
-    z-index: 1;
-    transition: color 0.3s ease;
-  }
-
-  .projekty-m__pill-title {
+  .projekty-m .projekty__stripes {
     display: block;
-    font-family: var(--font-montserrat), "Montserrat", sans-serif;
-    font-size: 1.12rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--ow-heading);
-  }
-
-  .projekty-m__pill-teaser {
-    display: block;
-    margin-top: 0.35rem;
-    font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
-    font-size: 0.92rem;
-    line-height: 1.4;
-    color: color-mix(in srgb, #1a1a1a 62%, transparent);
-  }
-
-  .projekty-m__cta {
-    display: flex;
     width: 100%;
-    margin-top: 1.75rem;
+    margin-left: 0;
+  }
+
+  .projekty-m__cta-wrap {
+    margin: 1.85rem 0 0;
+    padding-inline: var(--ow-page-x);
+  }
+
+  .projekty-m__cta.ow-btn--sweep {
+    border-color: #fff;
+  }
+
+  .projekty-m__cta.ow-btn--sweep:hover,
+  .projekty-m__cta.ow-btn--sweep:focus,
+  .projekty-m__cta.ow-btn--sweep:focus-visible,
+  .projekty-m__cta.ow-btn--sweep:active {
+    border-color: #fff;
   }
 }
 

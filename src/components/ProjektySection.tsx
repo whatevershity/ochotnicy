@@ -176,24 +176,35 @@ export function ProjektySection() {
         </div>
       </div>
 
-      {/* Mobile: pigułki kategorii (wzór Cool Cat) */}
-      <div className="projekty-m" aria-label="Lista projektów">
+      {/* Mobile: czerwona sekcja + paski ze zdjęciami (wracamy do znanego układu) */}
+      <div className="projekty-m">
         <header className="projekty-m__head">
           <h2 className="projekty-m__title">Nasze projekty</h2>
         </header>
-        <ul className="projekty-m__list">
+        <div className="projekty__stripes" aria-label="Lista projektów">
           {PROJEKTY.map((project) => (
-            <li key={project.id}>
-              <Link href={`/projekty/${project.id}`} className="projekty-m__pill">
-                <span className="projekty-m__pill-title">{project.title}</span>
-                <span className="projekty-m__pill-teaser">{project.teaser}</span>
-              </Link>
-            </li>
+            <Link
+              key={project.id}
+              href={`/projekty/${project.id}`}
+              className="projekty__stripe"
+            >
+              <span className="projekty__stripe-media" aria-hidden>
+                <ProjectMedia
+                  project={project}
+                  className="projekty__stripe-img"
+                  sizes="100vw"
+                />
+                <span className="projekty__stripe-shade" />
+              </span>
+              <span className="projekty__stripe-title">{project.title}</span>
+            </Link>
           ))}
-        </ul>
-        <Link href="/#darowizny" className="ow-btn ow-btn--sweep projekty-m__cta">
-          <span className="ow-btn__label">WESPRZYJ NAS</span>
-        </Link>
+        </div>
+        <p className="projekty-m__cta-wrap">
+          <Link href="/#darowizny" className="ow-btn ow-btn--sweep projekty-m__cta">
+            <span className="ow-btn__label">WESPRZYJ NAS</span>
+          </Link>
+        </p>
       </div>
     </section>
   );
