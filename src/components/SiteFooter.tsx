@@ -6,6 +6,7 @@ const NAV = [
   { href: "/#dabrowszczacy", label: "O nas" },
   { href: "/aktualnosci", label: "Aktualności" },
   { href: "/#historia", label: "Dąbrowszczacy" },
+  { href: "/#projekty", label: "Projekty" },
   { href: "/kampania", label: "„Łapy precz…”" },
   { href: "/#kontakt", label: "Kontakt" },
 ] as const;
