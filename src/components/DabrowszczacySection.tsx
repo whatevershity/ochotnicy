@@ -38,7 +38,7 @@ const HISTORIA_PHOTOS = [
 ] as const;
 
 /**
- * Sekcja 2: o nas (asymetryczna typografia) + zdjęcie.
+ * Sekcja 2: o nas (v2: wspólna belka tytułu) + zdjęcie.
  * Sekcja 3: historia.
  */
 export function DabrowszczacySection() {
@@ -49,18 +49,25 @@ export function DabrowszczacySection() {
       className="dabrow"
     >
       <div className="dabrow__inner">
-        <div className="dabrow__prose">
-          <div className="dabrow__lead-block">
-            <p className="dabrow__label">o nas</p>
-            <h2 id="dabrowszczacy-heading" className="dabrow__lead">
-              {LEAD}
-            </h2>
-          </div>
+        <div className="dabrow__intro">
+          <header className="home-head">
+            <div className="home-head__bar">
+              <h2 id="dabrowszczacy-heading" className="home-head__title">
+                O nas
+              </h2>
+            </div>
+          </header>
 
-          <div className="dabrow__aside">
-            {ASIDE.map((paragraph) => (
-              <p key={paragraph.slice(0, 32)}>{paragraph}</p>
-            ))}
+          <div className="dabrow__prose">
+            <div className="dabrow__lead-block">
+              <p className="dabrow__lead">{LEAD}</p>
+            </div>
+
+            <div className="dabrow__aside">
+              {ASIDE.map((paragraph) => (
+                <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -90,7 +97,13 @@ export function DabrowszczacySection() {
 
         <div className="historia__inner">
           <div className="historia__card">
-            <h2 className="historia__title">Kim byli Dąbrowszczacy?</h2>
+            <header className="home-head home-head--on-dark">
+              <div className="home-head__bar">
+                <h2 id="historia-heading" className="home-head__title">
+                  Kim byli Dąbrowszczacy?
+                </h2>
+              </div>
+            </header>
 
             <div className="historia__stage">
               <ul className="historia__photos">
@@ -110,7 +123,6 @@ export function DabrowszczacySection() {
               <div className="historia__copy">
                 <div className="historia__copy-inner">
                   <div className="historia__lead-block">
-                    <p className="historia__label">HISTORIA</p>
                     <h3 className="historia__lead">{HISTORIA_LEAD}</h3>
                   </div>
                   <div className="historia__body">

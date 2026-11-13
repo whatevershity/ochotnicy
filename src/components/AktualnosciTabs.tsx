@@ -15,7 +15,7 @@ function tabFromHash(): TabId {
   return h === "artykuly" || h === "artykuły" ? "artykuly" : "aktualnosci";
 }
 
-/** Taby z dużymi nagłówkami; aktywny — pięść za 2–3 literą zamiast podkreślenia. */
+/** Taby w wspólnej belce .home-head (v2) — jak O nas / Historia. */
 export function AktualnosciTabs({
   panelAktualnosci,
   panelArtykuly,
@@ -39,9 +39,9 @@ export function AktualnosciTabs({
 
   return (
     <>
-      <header className="news-page__header news-page__header--tabs">
+      <header className="home-head news-page__header--tabs">
         <div
-          className="news-page__tabs"
+          className="home-head__bar news-page__tabs"
           role="tablist"
           aria-label="Rodzaj wpisów"
         >
@@ -52,7 +52,7 @@ export function AktualnosciTabs({
             aria-selected={tab === "aktualnosci"}
             aria-controls="panel-aktualnosci"
             tabIndex={tab === "aktualnosci" ? 0 : -1}
-            className={`news-page__tab news__title${
+            className={`news-page__tab home-head__title${
               tab === "aktualnosci" ? " is-active" : ""
             }`}
             onClick={() => selectTab("aktualnosci")}
@@ -71,7 +71,7 @@ export function AktualnosciTabs({
             aria-selected={tab === "artykuly"}
             aria-controls="panel-artykuly"
             tabIndex={tab === "artykuly" ? 0 : -1}
-            className={`news-page__tab news__title${
+            className={`news-page__tab home-head__title${
               tab === "artykuly" ? " is-active" : ""
             }`}
             onClick={() => selectTab("artykuly")}

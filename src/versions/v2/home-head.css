@@ -1,0 +1,48 @@
+/* —— v2: wspólna belka tytułu sekcji (O nas / Historia / Aktualności) —— */
+.home-head {
+  width: 100%;
+  margin: 0 0 clamp(1.85rem, 4.2vw, 2.75rem);
+}
+
+.home-head__bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.25rem;
+  width: 100%;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--ow-navy) 16%, transparent);
+}
+
+.home-head__title {
+  margin: 0;
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.85rem, 3.6vw, 2.65rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  color: var(--ow-heading);
+  text-align: left;
+  text-wrap: balance;
+}
+
+.home-head--on-dark .home-head__bar {
+  border-bottom-color: rgba(255, 255, 255, 0.22);
+}
+
+.home-head--on-dark .home-head__title {
+  color: #f5f4f0;
+}
+
+@media (max-width: 640px) {
+  .home-head__bar {
+    gap: 0.75rem;
+  }
+
+  .home-head__title {
+    font-size: clamp(1.35rem, 6.5vw, 1.85rem);
+    letter-spacing: 0.035em;
+  }
+}
+
