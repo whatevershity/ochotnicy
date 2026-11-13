@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 type TabId = "aktualnosci" | "artykuly";
 
@@ -9,12 +9,33 @@ type AktualnosciTabsProps = {
   panelArtykuly: ReactNode;
 };
 
+function tabFromHash(): TabId {
+  if (typeof window === "undefined") return "aktualnosci";
+  const h = window.location.hash.replace(/^#/, "").toLowerCase();
+  return h === "artykuly" || h === "artykuły" ? "artykuly" : "aktualnosci";
+}
+
 /** Taby z dużymi nagłówkami; aktywny — pięść za 2–3 literą zamiast podkreślenia. */
 export function AktualnosciTabs({
   panelAktualnosci,
   panelArtykuly,
 }: AktualnosciTabsProps) {
   const [tab, setTab] = useState<TabId>("aktualnosci");
+
+  useEffect(() => {
+    setTab(tabFromHash());
+    const onHash = () => setTab(tabFromHash());
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+
+  function selectTab(next: TabId) {
+    setTab(next);
+    const hash = next === "artykuly" ? "#artykuly" : "#aktualnosci";
+    if (window.location.hash !== hash) {
+      window.history.replaceState(null, "", hash);
+    }
+  }
 
   return (
     <>
@@ -34,7 +55,7 @@ export function AktualnosciTabs({
             className={`news-page__tab news__title${
               tab === "aktualnosci" ? " is-active" : ""
             }`}
-            onClick={() => setTab("aktualnosci")}
+            onClick={() => selectTab("aktualnosci")}
           >
             <span className="news-page__tab-label">
               <span className="news-page__tab-word">
@@ -53,7 +74,7 @@ export function AktualnosciTabs({
             className={`news-page__tab news__title${
               tab === "artykuly" ? " is-active" : ""
             }`}
-            onClick={() => setTab("artykuly")}
+            onClick={() => selectTab("artykuly")}
           >
             <span className="news-page__tab-label">
               <span className="news-page__tab-slash" aria-hidden>
