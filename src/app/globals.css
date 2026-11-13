@@ -1027,6 +1027,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 .manifest__title-line {
   margin-top: calc(0.1em - 15px);
   white-space: normal;
+  color: var(--ow-accent);
 }
 
 .manifest__title-word + .manifest__title-word {
