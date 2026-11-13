@@ -1734,9 +1734,9 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
    */
   .dabrow-m__obrys {
     object-fit: contain !important;
-    object-position: 135% 50% !important;
+    object-position: 160% 50% !important;
     /* celowo duży: figura ≈ wysokość całej sekcji */
-    transform: scale(1.55) translateX(8%);
+    transform: scale(1.55) translateX(18%);
     transform-origin: 100% 50%;
     opacity: 0.58;
   }
