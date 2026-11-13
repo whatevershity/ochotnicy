@@ -101,21 +101,24 @@ export function ManifestSection() {
             </p>
           </div>
 
-          <h1 id="manifest-heading" className="manifest__title">
-            <LetterTrack
-              word="Stowarzyszenie"
-              className="manifest__reveal manifest__reveal--title-a"
-            />
-            <span className="manifest__title-line manifest__reveal manifest__reveal--title-b">
-              <LetterTrack word="Ochotnicy" spread />
-              <LetterTrack word="Wolności" spread />
-            </span>
-          </h1>
+          <div className="manifest__copy">
+            <h1 id="manifest-heading" className="manifest__title">
+              <LetterTrack
+                word="Stowarzyszenie"
+                className="manifest__reveal manifest__reveal--title-a"
+              />
+              <span className="manifest__title-line manifest__reveal manifest__reveal--title-b">
+                <LetterTrack word="Ochotnicy" spread />
+                <LetterTrack word="Wolności" spread />
+              </span>
+            </h1>
 
-          <p className="manifest__lead manifest__reveal manifest__reveal--lead">
-            Przywracamy pamięć o osobach, organizacjach i ruchach, które zostały
-            pominięte lub wyparte z głównego nurtu narracji historycznej.
-          </p>
+            <p className="manifest__lead manifest__reveal manifest__reveal--lead">
+              Przywracamy pamięć o osobach, organizacjach i ruchach, które
+              zostały pominięte lub wyparte z głównego nurtu narracji
+              historycznej.
+            </p>
+          </div>
         </div>
       </section>
     </>
