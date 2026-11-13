@@ -1466,6 +1466,22 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   margin-bottom: 0;
 }
 
+.projekty__feature-body a,
+.projekty__feature-lead a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: color-mix(in srgb, var(--ow-accent-dark) 55%, transparent);
+}
+
+.projekty__feature-body a:hover,
+.projekty__feature-lead a:hover {
+  color: var(--ow-accent-dark);
+  text-decoration-color: var(--ow-accent-dark);
+}
+
 .projekty__feature-cta {
   margin: 0.85rem 0 0;
 }

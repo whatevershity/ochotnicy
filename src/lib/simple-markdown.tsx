@@ -87,6 +87,11 @@ export function renderSimpleMarkdown(text: string): ReactNode[] {
   return nodes;
 }
 
+/** Inline: **bold**, *italic*, [link](url) — do pojedynczych akapitów. */
+export function renderInlineMarkdown(text: string): ReactNode[] {
+  return inline(text);
+}
+
 function inline(text: string): ReactNode[] {
   const nodes: ReactNode[] = [];
   const re = /(\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\([^)]+\))/g;

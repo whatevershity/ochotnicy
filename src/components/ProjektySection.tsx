@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useMemo, useState } from "react";
 import { PROJEKTY, PROJEKTY_DEFAULT_ID, type Projekt } from "@/lib/projekty";
+import { renderInlineMarkdown } from "@/lib/simple-markdown";
 
 function ProjectMedia({
   project,
@@ -58,11 +59,15 @@ function FeaturePanel({ project }: { project: Projekt }) {
       <div className="projekty__feature-copy">
         <p className="projekty__feature-label">Projekt</p>
         <h3 className="projekty__feature-title">{project.title}</h3>
-        {lead ? <p className="projekty__feature-lead">{lead}</p> : null}
+        {lead ? (
+          <p className="projekty__feature-lead">
+            {renderInlineMarkdown(lead)}
+          </p>
+        ) : null}
         {rest.length ? (
           <div className="projekty__feature-body">
             {rest.map((p) => (
-              <p key={p.slice(0, 48)}>{p}</p>
+              <p key={p.slice(0, 48)}>{renderInlineMarkdown(p)}</p>
             ))}
           </div>
         ) : null}

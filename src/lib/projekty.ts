@@ -111,15 +111,10 @@ export const PROJEKTY: Projekt[] = [
       "– wzór nawiązujący do naszego muralu w Warszawie",
       "– wzór upamiętniający XIII Brygadę Międzynarodową im. J. Dąbrowskiego",
       "– wzór upamiętniający żydowsko-polskich ochotników z kompanii im. N. Botwina.",
-      "Wszystkie koszulki i inne produkty z serii “Dąbrowszczacy” dostępne są w sklepie internetowym Lewackiej Szmaty:",
+      "Wszystkie koszulki i inne produkty z serii “Dąbrowszczacy” dostępne są w sklepie internetowym [Lewackiej Szmaty](https://lewackaszmata.pl/?s=D%C4%84BROWSZCZACY&post_type=product).",
     ],
     image: "/projekty/koszulki.jpg",
     imageAlt: "Koszulka z serii Dąbrowszczacy",
-    cta: {
-      href: "https://lewackaszmata.pl/?s=D%C4%84BROWSZCZACY&post_type=product",
-      label: "www.lewackaszmata.pl",
-      external: true,
-    },
   },
 ];
 
