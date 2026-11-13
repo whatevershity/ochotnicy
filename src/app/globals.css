@@ -1729,15 +1729,16 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   }
 
   /*
-   * Przycięty obrys → fill sekcji na wysokość.
-   * W prawo (głowa nie na tytule).
+   * Obrys = prawie cała wysokość sekcji (min-height 100svh).
+   * Przesunięty w prawo — głowa obok tytułu, nie na nim.
    */
   .dabrow-m__obrys {
     object-fit: contain !important;
-    object-position: 110% 45% !important;
-    transform: scale(1.15);
-    transform-origin: right center;
-    opacity: 0.6;
+    object-position: 100% 50% !important;
+    /* celowo duży: figura ≈ wysokość całej sekcji */
+    transform: scale(1.55);
+    transform-origin: 100% 50%;
+    opacity: 0.58;
   }
 
   .dabrow-m__copy {
