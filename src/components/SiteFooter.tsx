@@ -117,7 +117,9 @@ export function SiteFooter() {
               </a>
 
               <address className="site-footer__address">
-                Stowarzyszenie Ochotnicy Wolności
+                <span className="site-footer__org">
+                  Stowarzyszenie&nbsp;Ochotnicy&nbsp;Wolności
+                </span>
                 <br />
                 ul. Świeradowska 47
                 <br />

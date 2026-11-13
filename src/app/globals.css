@@ -657,6 +657,10 @@ body:has(.manifest) .site-menu {
   color: rgba(250, 250, 247, 0.88);
 }
 
+.site-footer__org {
+  white-space: nowrap;
+}
+
 .site-footer__media {
   margin-top: auto;
   padding-top: 2rem;
