@@ -2838,6 +2838,50 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   background: color-mix(in srgb, var(--ow-navy) 6%, transparent);
 }
 
+.post__back {
+  max-width: 40rem;
+  margin: 2.75rem 0 0;
+  padding-top: clamp(1.5rem, 4vw, 2.25rem);
+  border-top: 1px solid color-mix(in srgb, var(--ow-navy) 14%, transparent);
+}
+
+.post__back-link {
+  display: inline-block;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ow-navy);
+  transition: color 0.25s ease;
+}
+
+.post__back-link::before {
+  content: "← ";
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.post__back-link:hover {
+  color: var(--ow-accent-dark);
+}
+
+.post__back-link:hover::before {
+  transform: translateX(-5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post__back-link,
+  .post__back-link::before {
+    transition: none;
+  }
+
+  .post__back-link:hover::before {
+    transform: none;
+  }
+}
+
 /* —— Podstrona Kampania „Łapy precz…” —— */
 .kampania {
   min-height: 100svh;

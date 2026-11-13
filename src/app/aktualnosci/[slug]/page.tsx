@@ -145,17 +145,16 @@ export default async function AktualnoscPage({ params }: Props) {
             </p>
           </aside>
         ) : (
-          <aside className="post__follow">
-            <h2 className="post__follow-title">Lorem ipsum</h2>
-            <p className="post__follow-actions">
-              <Link
-                className="post__follow-link post__follow-link--ghost"
-                href={`/aktualnosci${archiveHash}`}
-              >
-                {archiveLabel}
-              </Link>
-            </p>
-          </aside>
+          <p className="post__back">
+            <Link
+              className="post__back-link"
+              href={`/aktualnosci${archiveHash}`}
+            >
+              {isArtykulyKind(post.kind)
+                ? "Wróć do artykułów"
+                : "Wróć do aktualności"}
+            </Link>
+          </p>
         )}
       </article>
     </main>
