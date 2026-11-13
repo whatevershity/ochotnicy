@@ -39,6 +39,14 @@
   --space-section-x: clamp(1.75rem, 6vw, 5.5rem);
   /* Przerwa jak między zdjęciem „o nas” a tłem historii */
   --ow-section-gap: clamp(4.5rem, 10vw, 7.5rem);
+  /* Boczne marginesy jak O nas / Historia (kim byli) */
+  --ow-page-x: clamp(3.75rem, 10vw, 7rem);
+}
+
+@media (max-width: 860px) {
+  :root {
+    --ow-page-x: clamp(1.15rem, 5vw, 2rem);
+  }
 }
 
 @theme inline {
@@ -1951,7 +1959,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   margin-inline: auto;
   padding:
     var(--ow-section-gap)
-    clamp(1.15rem, 3vw, 2.35rem)
+    var(--ow-page-x)
     var(--ow-section-gap);
 }
 
@@ -2407,7 +2415,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
 @media (max-width: 820px) {
   .projekty__inner {
-    padding-bottom: 1.35rem;
+    padding-bottom: clamp(1.85rem, 5vw, 2.5rem);
   }
 
   .projekty__stage {
@@ -2422,6 +2430,12 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
   .projekty__stripe-media .projekty__media-empty {
     min-height: 100%;
+  }
+
+  .news__inner,
+  .news-page__inner,
+  .darowizny__inner {
+    padding-inline: var(--ow-page-x);
   }
 }
 
@@ -2441,7 +2455,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   margin-inline: auto;
   padding:
     var(--ow-section-gap)
-    clamp(1.15rem, 3vw, 2.35rem)
+    var(--ow-page-x)
     calc(var(--ow-section-gap) * 0.35);
 }
 
@@ -2764,7 +2778,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   margin-inline: auto;
   padding:
     var(--ow-section-gap)
-    clamp(1.15rem, 3vw, 2.35rem)
+    var(--ow-page-x)
     var(--ow-section-gap);
 }
 
