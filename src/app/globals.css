@@ -1903,7 +1903,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 /* Wypukła, pozioma karta z danymi */
 .darowizny__card {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(12rem, 0.7fr);
+  grid-template-columns: minmax(0, 1.45fr) minmax(14rem, 0.85fr);
   align-items: stretch;
   gap: 0;
   width: 100%;
@@ -1920,16 +1920,16 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
 .darowizny__card-main {
   min-width: 0;
-  padding: clamp(1.45rem, 2.8vw, 2rem) clamp(1.35rem, 2.8vw, 2.15rem);
+  padding: clamp(1.65rem, 3.2vw, 2.35rem) clamp(1.5rem, 3vw, 2.35rem);
 }
 
 .darowizny__card-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem 1rem;
-  margin: 0 0 1.35rem;
-  padding-bottom: 1rem;
+  gap: 0.85rem 1.1rem;
+  margin: 0 0 1.75rem;
+  padding-bottom: 1.25rem;
   border-bottom: 1px solid color-mix(in srgb, var(--ow-navy) 10%, transparent);
 }
 
@@ -1956,10 +1956,10 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   color: #1f2937;
 }
 
-.darowizny__grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.15rem 1.75rem;
+.darowizny__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 1.55rem;
 }
 
 .darowizny__field {
@@ -1967,12 +1967,8 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   min-width: 0;
 }
 
-.darowizny__field--wide {
-  grid-column: 1 / -1;
-}
-
 .darowizny__label {
-  margin: 0 0 0.4rem;
+  margin: 0 0 0.55rem;
   font-family: var(--font-montserrat), "Montserrat", sans-serif;
   font-size: 0.78rem;
   font-weight: 600;
@@ -1986,7 +1982,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   font-family: var(--font-montserrat), "Montserrat", sans-serif;
   font-size: clamp(1.05rem, 1.4vw, 1.18rem);
   font-weight: 500;
-  line-height: 1.45;
+  line-height: 1.5;
   color: var(--ow-navy);
 }
 
@@ -2002,7 +1998,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
 .darowizny__sub {
   display: block;
-  margin-top: 0.25rem;
+  margin-top: 0.4rem;
   font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
   font-size: 0.95rem;
   font-weight: 400;
@@ -2010,34 +2006,32 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   color: var(--ow-text);
 }
 
-.darowizny__card-side {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: clamp(1.25rem, 2.5vw, 1.75rem);
-  background: color-mix(in srgb, var(--ow-accent-dark) 7%, #fff);
-  border-left: 1px solid color-mix(in srgb, var(--ow-accent-dark) 16%, transparent);
-}
-
 .darowizny__callout {
-  margin: 0;
-  max-width: 14rem;
+  margin: 1.75rem 0 0;
+  padding: 1rem 1.15rem;
+  background: color-mix(in srgb, var(--ow-accent-dark) 8%, #fff);
+  border: 1px solid color-mix(in srgb, var(--ow-accent-dark) 20%, transparent);
+  border-radius: 0.55rem;
   font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
-  font-size: clamp(1.05rem, 1.4vw, 1.18rem);
+  font-size: clamp(1.05rem, 1.35vw, 1.15rem);
   line-height: 1.45;
   color: #1f2937;
-  text-align: center;
-  text-wrap: balance;
 }
 
 .darowizny__callout strong {
-  display: block;
-  margin-top: 0.45rem;
-  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(1.55rem, 2.2vw, 1.9rem);
   font-weight: 700;
-  letter-spacing: 0.02em;
   color: var(--ow-accent-dark);
+}
+
+.darowizny__card-media {
+  position: relative;
+  min-height: 16rem;
+  background: color-mix(in srgb, var(--ow-accent-dark) 10%, #f3f0ec);
+}
+
+.darowizny__photo {
+  object-fit: cover;
+  object-position: center 28%;
 }
 
 @media (max-width: 900px) {
@@ -2045,21 +2039,13 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     grid-template-columns: 1fr;
   }
 
-  .darowizny__card-side {
-    border-left: none;
-    border-top: 1px solid color-mix(in srgb, var(--ow-accent-dark) 16%, transparent);
-  }
-
-  .darowizny__callout {
-    max-width: none;
+  .darowizny__card-media {
+    min-height: 14rem;
+    order: -1;
   }
 }
 
 @media (max-width: 640px) {
-  .darowizny__grid {
-    grid-template-columns: 1fr;
-  }
-
   .darowizny__value--account {
     white-space: normal;
     overflow-wrap: anywhere;

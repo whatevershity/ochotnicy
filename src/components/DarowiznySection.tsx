@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 /**
  * Sekcja darowizn — wypukła, pozioma karta z danymi do przelewu.
  * Dane ze https://www.ochotnicywolnosci.org/kontakt/
@@ -30,15 +32,15 @@ export function DarowiznySection() {
               <p className="darowizny__org">Stowarzyszenie Ochotnicy Wolności</p>
             </div>
 
-            <div className="darowizny__grid">
-              <div className="darowizny__field darowizny__field--wide">
+            <div className="darowizny__fields">
+              <div className="darowizny__field">
                 <p className="darowizny__label">Numer konta</p>
                 <p className="darowizny__value darowizny__value--account">
                   79&nbsp;1750&nbsp;0012&nbsp;0000&nbsp;0000&nbsp;3781&nbsp;8399
                 </p>
               </div>
 
-              <div className="darowizny__field darowizny__field--wide">
+              <div className="darowizny__field">
                 <p className="darowizny__label">IBAN</p>
                 <p className="darowizny__value darowizny__value--account">
                   PL79&nbsp;1750&nbsp;0012&nbsp;0000&nbsp;0000&nbsp;3781&nbsp;8399
@@ -60,13 +62,21 @@ export function DarowiznySection() {
                 </p>
               </div>
             </div>
+
+            <p className="darowizny__callout">
+              W tytule przelewu napisz: <strong>Darowizna</strong>
+            </p>
           </div>
 
-          <div className="darowizny__card-side">
-            <p className="darowizny__callout">
-              W tytule przelewu napisz:
-              <strong>Darowizna</strong>
-            </p>
+          <div className="darowizny__card-media">
+            <Image
+              src="/darowizny/piec-kobiet.jpg"
+              alt="Pięć kobiet w białych fartuchach — historyczne zdjęcie archiwalne"
+              fill
+              sizes="(max-width: 900px) 100vw, 28rem"
+              className="darowizny__photo"
+              priority={false}
+            />
           </div>
         </aside>
       </div>
