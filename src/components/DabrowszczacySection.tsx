@@ -202,8 +202,11 @@ export function DabrowszczacySection() {
           </h2>
           <p className="historia-m__text">{HISTORIA_LEAD}</p>
           <p className="historia-m__text">{HISTORIA_BODY[0]}</p>
-          <Link href="/historia" className="ow-btn ow-btn--sweep historia-m__btn">
-            <span className="ow-btn__label">CZYTAJ DALEJ</span>
+          <Link
+            href="/aktualnosci#artykuly"
+            className="ow-btn ow-btn--sweep historia-m__btn"
+          >
+            <span className="ow-btn__label">DOWIEDZ SIĘ WIĘCEJ</span>
           </Link>
         </div>
       </div>
