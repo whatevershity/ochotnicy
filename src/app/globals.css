@@ -1919,12 +1919,13 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   .projekty-m {
     padding:
       clamp(2.75rem, 9vw, 3.75rem)
-      var(--ow-page-x)
+      0
       clamp(2.75rem, 9vw, 3.75rem);
   }
 
   .projekty-m__head {
     margin: 0 0 1.65rem;
+    padding-inline: var(--ow-page-x);
     text-align: left;
   }
 
@@ -1942,17 +1943,20 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   .projekty-m__list {
     list-style: none;
     margin: 0;
-    padding: 0;
+    padding: 0 var(--ow-page-x);
     display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: 0.75rem;
-    max-width: 18.5rem;
+    width: 100%;
+    box-sizing: border-box;
   }
 
   .projekty-m__btn {
     display: block;
-    padding: 0.85rem 1.25rem;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.95rem 1.25rem;
     border: 2.5px solid var(--ow-accent);
     border-radius: 999px;
     background: #fff;
@@ -1966,19 +1970,18 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     color: var(--ow-accent);
     transition:
       background 0.2s ease,
-      color 0.2s ease,
-      border-color 0.2s ease;
+      color 0.2s ease;
   }
 
   .projekty-m__btn:hover,
   .projekty-m__btn:focus-visible {
     background: #fafaf7;
     color: var(--ow-accent-deep);
-    border-color: var(--ow-accent-deep);
   }
 
   .projekty-m__cta-wrap {
     margin: 1.85rem 0 0;
+    padding-inline: var(--ow-page-x);
   }
 
   .projekty-m__cta.ow-btn--sweep {
