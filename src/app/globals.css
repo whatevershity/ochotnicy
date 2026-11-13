@@ -2277,39 +2277,6 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   outline-offset: -2px;
 }
 
-/* Jeden kolor flagi na jeden pasek */
-.projekty__stripe-fill {
-  position: absolute;
-  inset: 0;
-  transition: filter 0.35s ease;
-}
-
-.projekty__stripe--red .projekty__stripe-fill {
-  background: #c60b1e;
-}
-
-.projekty__stripe--yellow .projekty__stripe-fill {
-  background: #ffc400;
-}
-
-.projekty__stripe--purple .projekty__stripe-fill {
-  background: #6e2c6b;
-}
-
-.projekty__stripe-title--on-light {
-  color: #181818;
-  text-shadow: none;
-}
-
-.projekty__stripe--red:hover .projekty__stripe-fill,
-.projekty__stripe--red:focus-visible .projekty__stripe-fill,
-.projekty__stripe--yellow:hover .projekty__stripe-fill,
-.projekty__stripe--yellow:focus-visible .projekty__stripe-fill,
-.projekty__stripe--purple:hover .projekty__stripe-fill,
-.projekty__stripe--purple:focus-visible .projekty__stripe-fill {
-  filter: brightness(1.08);
-}
-
 /* Podstrona projektu */
 .projekt-page {
   min-height: 100svh;
