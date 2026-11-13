@@ -1903,7 +1903,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 /* Wypukła, pozioma karta: dane + zdjęcie tej samej wysokości */
 .darowizny__card {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(18rem, 26rem);
+  grid-template-columns: minmax(0, 1fr) minmax(24rem, 34rem);
   align-items: stretch;
   gap: 0;
   width: 100%;
