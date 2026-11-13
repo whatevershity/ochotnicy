@@ -1928,7 +1928,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.85rem 1.1rem;
-  margin: 0 0 1.75rem;
+  margin: 0 0 calc(1.75rem - 2px);
   padding-bottom: 1.25rem;
   border-bottom: 1px solid color-mix(in srgb, var(--ow-navy) 10%, transparent);
 }
