@@ -1735,6 +1735,16 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   z-index: 1;
 }
 
+.news-page__tab-slash {
+  display: inline-block;
+  margin-right: 0.28em;
+  font-size: 1.22em;
+  font-weight: 500;
+  line-height: 1;
+  vertical-align: -0.06em;
+  opacity: 0.72;
+}
+
 .news-page__tab:focus-visible {
   outline: 2px solid color-mix(in srgb, var(--ow-navy) 45%, transparent);
   outline-offset: 4px;

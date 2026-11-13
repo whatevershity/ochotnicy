@@ -52,7 +52,12 @@ export function AktualnosciTabs({
             onClick={() => setTab("artykuly")}
           >
             <span className="news-page__tab-mark" aria-hidden />
-            <span className="news-page__tab-label">Artykuły</span>
+            <span className="news-page__tab-label">
+              <span className="news-page__tab-slash" aria-hidden>
+                /
+              </span>
+              Artykuły
+            </span>
           </button>
         </div>
       </header>
