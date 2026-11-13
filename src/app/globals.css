@@ -569,14 +569,14 @@ body:has(.manifest) .site-menu {
     background: var(--ow-accent);
     border: 0;
     pointer-events: auto;
-    animation: site-menu-drop 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: site-menu-drop 0.18s ease-out both;
   }
 
   .site-menu__panel-list {
     display: flex;
     flex-direction: column;
     width: 100%;
-    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    border-top: 2.5px solid rgba(255, 255, 255, 0.55);
   }
 
   .site-menu__panel-list li {
@@ -586,7 +586,7 @@ body:has(.manifest) .site-menu {
   }
 
   .site-menu__panel-list li + li {
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-top: 2.5px solid rgba(255, 255, 255, 0.45);
   }
 
   .site-menu__panel-link {
@@ -609,7 +609,7 @@ body:has(.manifest) .site-menu {
     text-align: center;
     text-decoration: none;
     color: #fff;
-    transition: background 0.25s ease;
+    transition: background 0.12s ease;
   }
 
   .site-menu__panel-link--normal {
@@ -634,8 +634,8 @@ body:has(.manifest) .site-menu {
 
 @keyframes site-menu-drop {
   from {
-    opacity: 0;
-    transform: translateY(-0.75rem);
+    opacity: 0.85;
+    transform: translateY(-0.25rem);
   }
   to {
     opacity: 1;
