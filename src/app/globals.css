@@ -1938,24 +1938,6 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   overflow: hidden;
 }
 
-.projekty__bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image: url("/brand/projekty-tlo.jpg");
-  background-size: cover;
-  background-position: center 42%;
-  background-attachment: scroll;
-  background-repeat: no-repeat;
-}
-
-.projekty__bg-shade {
-  position: absolute;
-  inset: 0;
-  background: rgba(15, 28, 46, 0.78);
-}
-
 .projekty__inner {
   position: relative;
   z-index: 1;
@@ -2389,10 +2371,6 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 }
 
 @media (max-width: 900px) {
-  .projekty__bg {
-    background-attachment: scroll;
-  }
-
   .projekty__stage {
     grid-template-columns: 1fr;
   }

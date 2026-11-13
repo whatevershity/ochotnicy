@@ -144,10 +144,6 @@ export function ProjektySection() {
 
   return (
     <section id="projekty" aria-labelledby="projekty-heading" className="projekty">
-      <div className="projekty__bg" aria-hidden="true">
-        <div className="projekty__bg-shade" />
-      </div>
-
       <div className="projekty__inner">
         <header className="home-head home-head--on-dark">
           <div className="home-head__bar">
