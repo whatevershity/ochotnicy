@@ -13,8 +13,11 @@ export type Projekt = {
   imageAlt: string;
   /** contain = cała strona/dokument widać (np. Archiwum / Karta) */
   imageFit?: "cover" | "contain";
-  /** Na mobile: pasek z flagą republikańską zamiast słabego zdjęcia */
-  stripeFlag?: boolean;
+  /**
+   * Na mobile: jednolity kolor z flagi republikańskiej zamiast słabego zdjęcia.
+   * red | yellow | purple
+   */
+  stripeColor?: "red" | "yellow" | "purple";
   /** Opcjonalny CTA */
   cta?: { href: string; label: string; external?: boolean };
 };
@@ -50,7 +53,7 @@ export const PROJEKTY: Projekt[] = [
     ],
     image: "/projekty/dziennik-bobrus.png",
     imageAlt: "Cytat z dziennika „Bobrusia”",
-    stripeFlag: true,
+    stripeColor: "yellow",
   },
   {
     id: "obchody",
@@ -78,7 +81,7 @@ export const PROJEKTY: Projekt[] = [
     ],
     image: "/projekty/kwerendy.jpg",
     imageAlt: "Materiały z kwerend archiwalnych",
-    stripeFlag: true,
+    stripeColor: "purple",
     cta: {
       href: "mailto:ochotnicywolnosci@gmail.com",
       label: "Napisz do nas",
@@ -100,7 +103,6 @@ export const PROJEKTY: Projekt[] = [
     ],
     image: "/projekty/koszulki.jpg",
     imageAlt: "Koszulka z serii Dąbrowszczacy",
-    stripeFlag: true,
   },
   {
     id: "archiwum",
@@ -114,7 +116,7 @@ export const PROJEKTY: Projekt[] = [
     ],
     image: "/projekty/archiwum-karta.jpg",
     imageAlt: "Dąbrowszczacy w Archiwum KARTY — strona z pisma Karta",
-    stripeFlag: true,
+    stripeColor: "red",
     cta: {
       href: "mailto:ochotnicywolnosci@gmail.com",
       label: "Napisz do nas",
