@@ -1253,32 +1253,25 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     position: relative;
     left: auto;
     top: auto;
-    /* w górę w zarezerwowany padding — bez ucięcia i bez ruszania tytułu */
     transform: translateY(-2.75rem);
-    width: clamp(6.75rem, 28vw, 8.25rem);
-    height: clamp(6.75rem, 28vw, 8.25rem);
-    margin: 0 0 3.25rem;
+    width: clamp(5.5rem, 22vw, 6.75rem);
+    height: clamp(5.5rem, 22vw, 6.75rem);
+    margin: 0 0 2.35rem;
     opacity: 0.95;
   }
 
+  /* Mobile: bez „Upowszechnianie…” — zostaje logo + mocny tytuł */
   .manifest__eyebrow-text {
-    max-width: 22rem;
-    margin: 0 0 2.5rem;
-    padding-inline: 0;
-    letter-spacing: 0.1em;
-    font-size: clamp(0.98rem, 4.2vw, 1.12rem);
-    line-height: 1.45;
-    text-align: left;
+    display: none;
   }
 
   .manifest__title {
     justify-self: start;
     margin: 0;
-    /* pełna szerokość minus padding — maksymalny czytelny rozmiar „STOWARZYSZENIE” */
-    font-size: clamp(2.4rem, calc((100vw - 2.4rem) / 8), 3.15rem);
+    font-size: clamp(2.85rem, calc((100vw - 2.2rem) / 6.6), 3.85rem);
     font-weight: 700;
-    letter-spacing: 0;
-    line-height: 1.05;
+    letter-spacing: -0.01em;
+    line-height: 0.98;
     text-align: left;
     max-width: 100%;
   }
@@ -1287,13 +1280,11 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    margin-top: 0.18em;
-    gap: 0.08em;
+    margin-top: 0.12em;
+    gap: 0.02em;
     white-space: normal;
   }
 
-  /* napisy o 4px wyżej — bez logo */
-  .manifest__eyebrow-text,
   .manifest__title,
   .manifest__lead {
     transform: translateY(-4px);
@@ -1309,10 +1300,10 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
   .manifest__lead {
     justify-self: start;
-    margin: 2.65rem 0 0;
-    max-width: 26rem;
-    font-size: clamp(1.2rem, 4.8vw, 1.35rem);
-    line-height: 1.58;
+    margin: 1.85rem 0 0;
+    max-width: 22rem;
+    font-size: clamp(1.08rem, 4.2vw, 1.22rem);
+    line-height: 1.5;
     text-align: left;
     padding-inline: 0;
     color: #1a1a1a;
