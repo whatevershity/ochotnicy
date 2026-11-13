@@ -1437,26 +1437,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 .news__ext {
   margin: auto 0 0;
   padding-top: 0.35rem;
-  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
-  font-size: clamp(0.78rem, 1.05vw, 0.86rem);
-  line-height: 1.55;
-  color: var(--ow-text);
-}
-
-.news__ext-label {
-  font: inherit;
-  color: inherit;
-}
-
-.news__ext-link {
-  font: inherit;
-  color: var(--ow-navy);
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
-}
-
-.news__ext-link:hover {
-  color: var(--ow-accent);
+  padding-inline: 0.15rem;
 }
 
 .news__thumb {
@@ -1509,8 +1490,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 }
 
 .news__card-title,
-.news__excerpt,
-.news__ext {
+.news__excerpt {
   padding-inline: 0.15rem;
 }
 
@@ -1542,23 +1522,45 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   text-wrap: pretty;
 }
 
+/* CTA na dole kart: „czytaj dalej →” / link zewnętrzny */
 .news__more-inline {
   align-self: start;
   margin-top: auto;
-  padding-top: 0.35rem;
+  padding-top: 0.45rem;
   padding-inline: 0.15rem;
   font-family: var(--font-montserrat), "Montserrat", sans-serif;
   font-size: 0.72rem;
   font-weight: 500;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.03em;
   color: var(--ow-navy);
-  text-decoration: underline;
-  text-underline-offset: 0.16em;
+  text-decoration: none;
   white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.news__more-inline::after {
+  content: " →";
+  display: inline-block;
+  transition: transform 0.25s ease;
 }
 
 .news__more-inline:hover {
-  color: var(--ow-accent);
+  color: var(--ow-accent-dark);
+}
+
+.news__more-inline:hover::after {
+  transform: translateX(5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .news__more-inline,
+  .news__more-inline::after {
+    transition: none;
+  }
+
+  .news__more-inline:hover::after {
+    transform: none;
+  }
 }
 
 .news__more {
@@ -1884,17 +1886,39 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
 .news-list__more {
   margin-top: auto;
+  padding-top: 0.45rem;
   font-family: var(--font-montserrat), "Montserrat", sans-serif;
   font-size: 0.72rem;
   font-weight: 500;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.03em;
   color: var(--ow-navy);
-  text-decoration: underline;
-  text-underline-offset: 0.16em;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.news-list__more::after {
+  content: " →";
+  display: inline-block;
+  transition: transform 0.25s ease;
 }
 
 .news-list__link:hover .news-list__more {
-  color: var(--ow-accent);
+  color: var(--ow-accent-dark);
+}
+
+.news-list__link:hover .news-list__more::after {
+  transform: translateX(5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .news-list__more,
+  .news-list__more::after {
+    transition: none;
+  }
+
+  .news-list__link:hover .news-list__more::after {
+    transform: none;
+  }
 }
 
 .news-list .news__date {

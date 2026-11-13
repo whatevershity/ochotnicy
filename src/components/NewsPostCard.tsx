@@ -42,16 +42,6 @@ export function shortenNewsExcerpt(
   return `${slice.trim()}…`;
 }
 
-function hasContinuation(post: Aktualnosc, shown: string): boolean {
-  if (post.listOnly) return false;
-  const body = post.body.replace(/\s+/g, " ").trim();
-  const full = (post.excerpt || post.body).replace(/\s+/g, " ").trim();
-  if (shown.length < full.length - 8) return true;
-  if (!body) return /…|\.\.\.\s*$/.test(full);
-  if (/…|\.\.\.\s*$/.test(full)) return true;
-  return body.length > full.length + 24;
-}
-
 type NewsPostCardProps = {
   post: Aktualnosc;
   /** np. szersze karty na archiwum */
@@ -72,7 +62,6 @@ export function NewsPostCard({
   const kindLabel = labelForKind(post.kind);
   const source = (post.excerpt || post.body).replace(/\s+/g, " ").trim();
   const excerpt = shortenNewsExcerpt(source);
-  const more = hasContinuation(post, excerpt);
   const href = `/aktualnosci/${post.slug}`;
   const TitleTag = headingLevel;
 
@@ -123,7 +112,7 @@ export function NewsPostCard({
           )}
         </TitleTag>
         {excerpt ? <p className="news__excerpt">{excerpt}</p> : null}
-        {more ? (
+        {!post.listOnly ? (
           <Link href={href} className="news__more-inline">
             czytaj dalej
           </Link>

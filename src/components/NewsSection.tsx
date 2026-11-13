@@ -67,17 +67,14 @@ function HomeGrid({
               </a>
             </h3>
             <p className="news__excerpt">{PINNED_ARTICLE.excerpt}</p>
-            <p className="news__ext">
-              <span className="news__ext-label">Przeczytaj artykuł na:</span>{" "}
-              <a
-                href={PINNED_ARTICLE.href}
-                className="news__ext-link"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {PINNED_ARTICLE.linkLabel}
-              </a>
-            </p>
+            <a
+              href={PINNED_ARTICLE.href}
+              className="news__more-inline"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {PINNED_ARTICLE.linkLabel}
+            </a>
           </article>
         </li>
       ) : null}
