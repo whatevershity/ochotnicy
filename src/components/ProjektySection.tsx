@@ -121,7 +121,8 @@ function ThumbCard({
 }
 
 /**
- * Projekty — duże zdjęcie + opis; miniatury bez przetasowania listy.
+ * Desktop: stage + thumbs.
+ * Mobile: jasne pigułki jak Cool Cat (tytuł + teaser) → podstrona.
  */
 export function ProjektySection() {
   const [activeId, setActiveId] = useState(PROJEKTY_DEFAULT_ID);
@@ -145,7 +146,7 @@ export function ProjektySection() {
   return (
     <section id="projekty" aria-labelledby="projekty-heading" className="projekty">
       <div className="projekty__inner">
-        <header className="home-head home-head--on-dark">
+        <header className="home-head home-head--on-dark projekty__head--desktop">
           <div className="home-head__bar">
             <h2 id="projekty-heading" className="home-head__title">
               Nasze projekty
@@ -175,25 +176,24 @@ export function ProjektySection() {
         </div>
       </div>
 
-      {/* Telefon: pełnoszerokościowe paski → podstrona projektu */}
-      <div className="projekty__stripes" aria-label="Lista projektów">
-        {PROJEKTY.map((project) => (
-          <Link
-            key={project.id}
-            href={`/projekty/${project.id}`}
-            className="projekty__stripe"
-          >
-            <span className="projekty__stripe-media" aria-hidden>
-              <ProjectMedia
-                project={project}
-                className="projekty__stripe-img"
-                sizes="100vw"
-              />
-              <span className="projekty__stripe-shade" />
-            </span>
-            <span className="projekty__stripe-title">{project.title}</span>
-          </Link>
-        ))}
+      {/* Mobile: pigułki kategorii (wzór Cool Cat) */}
+      <div className="projekty-m" aria-label="Lista projektów">
+        <header className="projekty-m__head">
+          <h2 className="projekty-m__title">Nasze projekty</h2>
+        </header>
+        <ul className="projekty-m__list">
+          {PROJEKTY.map((project) => (
+            <li key={project.id}>
+              <Link href={`/projekty/${project.id}`} className="projekty-m__pill">
+                <span className="projekty-m__pill-title">{project.title}</span>
+                <span className="projekty-m__pill-teaser">{project.teaser}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <Link href="/#darowizny" className="ow-btn ow-btn--solid projekty-m__cta">
+          Wesprzyj nas
+        </Link>
       </div>
     </section>
   );
