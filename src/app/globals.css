@@ -1198,7 +1198,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     height: auto;
     min-height: 100svh;
     place-items: center stretch;
-    padding-block: clamp(5.5rem, 14vw, 6.75rem) clamp(2.75rem, 8vw, 4rem);
+    padding-block: clamp(4.25rem, 11vw, 5.5rem) clamp(2.75rem, 8vw, 4rem);
   }
 
   .manifest__grid {
@@ -1211,8 +1211,8 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     width: 100%;
     gap: 0;
     padding-inline: var(--ow-page-x);
-    /* cały blok o kilka px wyżej */
-    transform: translateY(-12px);
+    /* całość hero trochę wyżej */
+    transform: translateY(-28px);
   }
 
   .manifest__grid::before {
