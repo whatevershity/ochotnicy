@@ -38,7 +38,7 @@ export const PROJEKTY: Projekt[] = [
   },
   {
     id: "obchody",
-    title: "Obchody rocznicowe",
+    title: "Obchody",
     teaser:
       "Coroczne upamiętnienie Dąbrowszczaków w rocznicę wybuchu wojny w Hiszpanii.",
     body: [
@@ -52,7 +52,7 @@ export const PROJEKTY: Projekt[] = [
   },
   {
     id: "kwerendy",
-    title: "Kwerendy archiwalne",
+    title: "Kwerendy",
     teaser:
       "Kwerendy dla rodzin Dąbrowszczaków — uzupełnianie informacji i dokumentów.",
     body: [
@@ -86,7 +86,7 @@ export const PROJEKTY: Projekt[] = [
   },
   {
     id: "dziennik",
-    title: "Dziennik Borucha Nysenbauma",
+    title: "Dziennik",
     teaser:
       "Praca nad wydaniem niepublikowanego dziennika „Bobrusia” z frontu.",
     body: [
