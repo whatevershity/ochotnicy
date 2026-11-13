@@ -23,16 +23,45 @@ const PINNED_ARTICLE = {
 /** 0-based index w siatce 4 kolumn: 3. kolumna = 2 */
 const PINNED_SLOT = 2;
 
-function hasContinuation(post: Aktualnosc): boolean {
+/** Długość opisu jak na karcie artykułu — bez ucinania w pół zdania. */
+const EXCERPT_TARGET = PINNED_ARTICLE.excerpt.length;
+
+function shortenExcerpt(text: string, target = EXCERPT_TARGET): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= target + 12) {
+    return clean.replace(/\u2026|\.{3}\s*$/, "").trim();
+  }
+
+  const slice = clean.slice(0, target + 24);
+  const sentenceEnds = [...slice.matchAll(/[.!?](?=\s|$)/g)];
+  if (sentenceEnds.length > 0) {
+    const last = sentenceEnds[sentenceEnds.length - 1];
+    const end = (last.index ?? 0) + 1;
+    if (end >= Math.floor(target * 0.55)) {
+      return slice.slice(0, end).trim();
+    }
+  }
+
+  const wordBreak = slice.lastIndexOf(" ");
+  if (wordBreak > Math.floor(target * 0.55)) {
+    return `${slice.slice(0, wordBreak).replace(/[.,;:–—-]+$/, "").trim()}…`;
+  }
+
+  return `${slice.trim()}…`;
+}
+
+function hasContinuation(post: Aktualnosc, shown: string): boolean {
   const body = post.body.replace(/\s+/g, " ").trim();
-  const excerpt = post.excerpt.replace(/\s+/g, " ").trim();
-  if (!body) return false;
-  if (/…|\.\.\.\s*$/.test(excerpt)) return true;
-  return body.length > excerpt.length + 24;
+  const full = post.excerpt.replace(/\s+/g, " ").trim();
+  if (shown.length < full.length - 8) return true;
+  if (!body) return /…|\.\.\.\s*$/.test(full);
+  if (/…|\.\.\.\s*$/.test(full)) return true;
+  return body.length > full.length + 24;
 }
 
 function NewsCard({ post }: { post: Aktualnosc }) {
-  const more = hasContinuation(post);
+  const excerpt = shortenExcerpt(post.excerpt);
+  const more = hasContinuation(post, excerpt);
 
   return (
     <li className="news__card">
@@ -60,7 +89,7 @@ function NewsCard({ post }: { post: Aktualnosc }) {
         <h3 className="news__card-title">
           <Link href={`/aktualnosci/${post.slug}`}>{post.title}</Link>
         </h3>
-        <p className="news__excerpt">{post.excerpt}</p>
+        <p className="news__excerpt">{excerpt}</p>
         {more ? (
           <Link href={`/aktualnosci/${post.slug}`} className="news__more-inline">
             czytaj dalej

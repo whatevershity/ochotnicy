@@ -1513,11 +1513,6 @@ body {
   line-height: 1.5;
   color: var(--ow-text);
   text-wrap: pretty;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  overflow: hidden;
 }
 
 .news__more-inline {
