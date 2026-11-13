@@ -17,7 +17,7 @@ export function SiteMenu() {
             className="site-menu__home-icon"
           />
         </a>
-        <a className="site-menu__link" href="/#aktualnosci">
+        <a className="site-menu__link" href="/aktualnosci">
           Aktualności
         </a>
         <a className="site-menu__link" href="/kampania">
