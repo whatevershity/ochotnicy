@@ -1,7 +1,5 @@
-import Image from "next/image";
-
 /**
- * Sekcja darowizn — wypukła, pozioma karta z danymi + zdjęcie.
+ * Sekcja darowizn — dane do przelewu (bez zdjęcia).
  * Dane ze https://www.ochotnicywolnosci.org/kontakt/
  */
 export function DarowiznySection() {
@@ -69,16 +67,6 @@ export function DarowiznySection() {
             <p className="darowizny__callout">
               W tytule przelewu napisz: <strong>Darowizna</strong>
             </p>
-          </div>
-
-          <div className="darowizny__card-media">
-            <Image
-              src="/darowizny/piec-kobiet.jpg"
-              alt="Pięć kobiet w białych fartuchach — historyczne zdjęcie archiwalne"
-              fill
-              sizes="(max-width: 900px) 100vw, 34rem"
-              className="darowizny__photo"
-            />
           </div>
         </aside>
       </div>

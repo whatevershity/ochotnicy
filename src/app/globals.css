@@ -912,6 +912,10 @@ body:has(.manifest) .site-menu {
     display: none;
   }
 
+  .site-footer {
+    background: var(--ow-accent);
+  }
+
   .site-footer__inner {
     padding-block: clamp(2.35rem, 7svh, 3.25rem) clamp(2.5rem, 8svh, 3.5rem);
     padding-inline: var(--ow-page-x);
@@ -1477,6 +1481,18 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   background: #0f1c2e;
 }
 
+/* Fala jasny → kolor: tylko mobile (desktop ukryty) */
+.historia__wave {
+  display: none;
+}
+
+.dabrow__lead--mobile,
+.historia__lead--mobile,
+.dabrow__more,
+.historia__more {
+  display: none;
+}
+
 .historia__bg {
   position: absolute;
   inset: 0;
@@ -1654,13 +1670,40 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   }
 
   .dabrow__lead-block {
-    --lead-size: clamp(1.55rem, 6.2vw, 1.95rem);
+    --lead-size: clamp(1.45rem, 5.8vw, 1.75rem);
     max-width: 100%;
     margin-left: 0;
   }
 
   .dabrow__lead {
     text-indent: 0;
+  }
+
+  .dabrow__lead--desktop {
+    display: none;
+  }
+
+  .dabrow__lead--mobile {
+    display: block;
+  }
+
+  .dabrow__more {
+    display: block;
+    margin: 1.15rem 0 0;
+  }
+
+  .dabrow__more-link {
+    font-family: var(--font-montserrat), "Montserrat", sans-serif;
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ow-accent-dark);
+  }
+
+  .dabrow__more-link::after {
+    content: " →";
   }
 
   .dabrow__label {
@@ -1670,36 +1713,66 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     font-size: 0.78rem;
   }
 
+  /* Mobile: skrót „O nas” — bez długiego aside i obrysu */
   .dabrow__aside-wrap {
-    margin-left: 0;
-    max-width: none;
-  }
-
-  .dabrow__obrys {
-    left: 36%;
-    width: min(95%, 22rem);
-    top: -10%;
-    height: calc(100% + 6rem);
-  }
-
-  .dabrow__aside {
-    max-width: none;
-    font-size: clamp(1rem, 3.8vw, 1.08rem);
-    line-height: 1.7;
-  }
-
-  .historia__lead {
-    font-size: clamp(1.55rem, 6.2vw, 1.95rem);
-  }
-
-  .historia__body {
-    font-size: clamp(1rem, 3.8vw, 1.08rem);
+    display: none;
   }
 
   .dabrow__photo {
-    grid-template-columns: minmax(0, 1fr) minmax(5.5rem, 8rem);
+    grid-template-columns: minmax(0, 1fr);
     width: 100%;
     margin-left: 0;
+  }
+
+  .dabrow__photo-cap {
+    max-width: none;
+  }
+
+  /*
+   * Historia mobile = czerwony blok z falą (jasny → czerwony).
+   * Desktop zostaje granatowy ze zdjęciem.
+   */
+  .historia {
+    margin-top: 0;
+    padding: 2.75rem var(--ow-page-x) 3.25rem;
+    background: var(--ow-accent);
+    overflow: visible;
+  }
+
+  .historia__wave {
+    display: block;
+    position: absolute;
+    top: -2.65rem;
+    left: 0;
+    width: 100%;
+    height: 2.65rem;
+    color: var(--ow-accent);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .historia__wave-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .historia__bg {
+    display: none;
+  }
+
+  .historia__card {
+    width: 100%;
+    padding: 0;
+  }
+
+  .historia__stage {
+    display: block;
+    width: 100%;
+  }
+
+  .historia__photos {
+    display: none;
   }
 
   .historia__label {
@@ -1707,41 +1780,52 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     display: block;
     height: auto;
     margin: 0 0 0.65rem;
+    color: rgba(255, 255, 255, 0.72);
   }
 
-  .historia {
-    padding-inline: var(--ow-page-x);
+  .historia__lead--desktop,
+  .historia__body {
+    display: none;
   }
 
-  .historia__bg {
-    background-attachment: scroll;
+  .historia__lead--mobile {
+    display: block;
+    font-size: clamp(1.35rem, 5.5vw, 1.7rem);
+    color: #fff;
   }
 
-  .historia__card {
-    width: 100%;
-    padding: 40px 0;
+  .historia__more {
+    display: block;
+    margin: 1.35rem 0 0;
   }
 
-  .historia__stage {
-    grid-template-columns: minmax(8.5rem, 10.5rem) minmax(0, 1fr);
-    column-gap: 1.25rem;
-    width: 100%;
+  .historia__more-link {
+    font-family: var(--font-montserrat), "Montserrat", sans-serif;
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #fff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.45);
   }
 
-  .historia__photos {
-    width: auto;
+  .historia__more-link:hover {
+    border-bottom-color: #fff;
+  }
+
+  .historia .home-head--on-dark .home-head__title {
+    color: #fff;
+  }
+
+  .historia .home-head--on-dark .home-head__bar {
+    border-bottom-color: rgba(255, 255, 255, 0.28);
   }
 }
 
 @media (max-width: 640px) {
-  .historia__stage {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 1.35rem;
-  }
-
   .historia__photos {
-    width: min(100%, 18rem);
-    margin-inline: auto;
+    display: none;
   }
 
   .dabrow__photo {
@@ -2871,14 +2955,11 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   text-wrap: pretty;
 }
 
-/* Wypukła, pozioma karta: dane + zdjęcie tej samej wysokości */
+/* Karta darowizn — same dane (bez zdjęcia) */
 .darowizny__card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(24rem, 34rem);
-  align-items: stretch;
-  gap: 0;
+  display: block;
   width: 100%;
-  max-width: 72rem;
+  max-width: 44rem;
   background: #fff;
   border: 1px solid color-mix(in srgb, var(--ow-navy) 8%, transparent);
   border-radius: 1.15rem;
@@ -2997,28 +3078,6 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 .darowizny__callout strong {
   font-weight: 700;
   color: var(--ow-accent-dark);
-}
-
-.darowizny__card-media {
-  position: relative;
-  min-height: 100%;
-  background: #d8d2c8;
-}
-
-.darowizny__photo {
-  object-fit: cover;
-  object-position: center 20%;
-}
-
-@media (max-width: 900px) {
-  .darowizny__card {
-    grid-template-columns: 1fr;
-  }
-
-  .darowizny__card-media {
-    min-height: 14rem;
-    aspect-ratio: 421 / 334;
-  }
 }
 
 @media (max-width: 640px) {
