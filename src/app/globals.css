@@ -502,7 +502,11 @@ body:has(.manifest) .site-menu {
 }
 
 .site-footer__col-name {
-  margin: 0;
+  display: inline-block;
+  max-width: 100%;
+  margin: 0 0 0.85rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid rgba(250, 250, 247, 0.28);
   font-family: var(--font-montserrat), "Montserrat", sans-serif;
   font-size: 0.68rem;
   font-weight: 600;
@@ -513,15 +517,6 @@ body:has(.manifest) .site-menu {
 
 .site-footer__col-name--stack {
   margin-top: 1.55rem;
-}
-
-.site-footer__rule {
-  display: block;
-  width: 100%;
-  height: 0;
-  margin: 0.55rem 0 0.85rem;
-  border: 0;
-  border-top: 1px solid rgba(250, 250, 247, 0.28);
 }
 
 .site-footer__links {

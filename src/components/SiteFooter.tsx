@@ -95,7 +95,6 @@ export function SiteFooter() {
           <div className="site-footer__cols">
             <div className="site-footer__col">
               <p className="site-footer__col-name">Nawigacja</p>
-              <hr className="site-footer__rule" aria-hidden />
               <ul className="site-footer__links">
                 {NAV.map((item) => (
                   <li key={item.href}>
@@ -107,7 +106,6 @@ export function SiteFooter() {
               <p className="site-footer__col-name site-footer__col-name--stack">
                 Admin
               </p>
-              <hr className="site-footer__rule" aria-hidden />
               <ul className="site-footer__links">
                 <li>
                   <a href="/admin">Dodaj wpis</a>
@@ -117,7 +115,6 @@ export function SiteFooter() {
 
             <div className="site-footer__col site-footer__col--friends">
               <p className="site-footer__col-name">Zaprzyjaźnione organizacje</p>
-              <hr className="site-footer__rule" aria-hidden />
               <ul className="site-footer__links site-footer__links--friends">
                 {FRIENDS.map((item) => (
                   <li key={item.label}>
