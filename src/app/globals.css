@@ -1890,89 +1890,85 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     var(--ow-section-gap);
 }
 
-.darowizny__stage {
-  display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
-  gap: clamp(1.75rem, 4vw, 3.25rem);
-  align-items: start;
-  max-width: 72rem;
-}
-
-.darowizny__intro {
-  max-width: 28rem;
-  padding-top: 0.35rem;
-}
-
-.darowizny__eyebrow {
-  margin: 0 0 0.85rem;
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
-  font-size: clamp(0.72rem, 1vw, 0.8rem);
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ow-accent-dark);
-}
-
 .darowizny__lead {
-  margin: 0;
+  margin: 0 0 clamp(1.5rem, 3vw, 2rem);
+  max-width: 40rem;
   font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
-  font-size: clamp(1.15rem, 1.7vw, 1.35rem);
+  font-size: clamp(1.1rem, 1.55vw, 1.25rem);
   line-height: 1.55;
   color: #1f2937;
   text-wrap: pretty;
 }
 
-.darowizny__hint {
-  margin: 1.35rem 0 0;
-  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
-  font-size: clamp(1.02rem, 1.35vw, 1.12rem);
-  line-height: 1.55;
-  color: var(--ow-text);
-}
-
-.darowizny__hint strong {
-  font-weight: 700;
-  color: #1f2937;
-}
-
-/* Panel z danymi — duży kontrast, czytelny dla seniorów */
-.darowizny__panel {
-  margin: 0;
-  padding: clamp(1.5rem, 3vw, 2.15rem) clamp(1.35rem, 2.8vw, 2rem);
+/* Wypukła, pozioma karta z danymi */
+.darowizny__card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(12rem, 0.7fr);
+  align-items: stretch;
+  gap: 0;
+  width: 100%;
+  max-width: 72rem;
   background: #fff;
-  border: 1px solid color-mix(in srgb, var(--ow-navy) 14%, transparent);
-  border-left: 4px solid var(--ow-accent-dark);
-  min-width: 0;
+  border: 1px solid color-mix(in srgb, var(--ow-navy) 8%, transparent);
+  border-radius: 1.15rem;
+  box-shadow:
+    0 1px 2px rgba(1, 22, 39, 0.04),
+    0 12px 28px rgba(1, 22, 39, 0.08),
+    0 28px 48px rgba(1, 22, 39, 0.06);
+  overflow: hidden;
 }
 
-.darowizny__panel-title {
-  margin: 0 0 0.35rem;
+.darowizny__card-main {
+  min-width: 0;
+  padding: clamp(1.45rem, 2.8vw, 2rem) clamp(1.35rem, 2.8vw, 2.15rem);
+}
+
+.darowizny__card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin: 0 0 1.35rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--ow-navy) 10%, transparent);
+}
+
+.darowizny__badge {
+  margin: 0;
+  padding: 0.35rem 0.7rem;
+  border-radius: 0.35rem;
+  background: var(--ow-accent-dark);
   font-family: var(--font-montserrat), "Montserrat", sans-serif;
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(31, 41, 55, 0.55);
+  color: #fff;
 }
 
 .darowizny__org {
-  margin: 0 0 1.5rem;
-  padding-bottom: 1.15rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--ow-navy) 12%, transparent);
+  margin: 0;
   font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: 0.02em;
   color: #1f2937;
 }
 
-.darowizny__field {
-  margin: 0 0 1.25rem;
+.darowizny__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem 1.75rem;
 }
 
-.darowizny__field:last-child {
-  margin-bottom: 0;
+.darowizny__field {
+  margin: 0;
+  min-width: 0;
+}
+
+.darowizny__field--wide {
+  grid-column: 1 / -1;
 }
 
 .darowizny__label {
@@ -1988,7 +1984,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 .darowizny__value {
   margin: 0;
   font-family: var(--font-montserrat), "Montserrat", sans-serif;
-  font-size: clamp(1.05rem, 1.45vw, 1.2rem);
+  font-size: clamp(1.05rem, 1.4vw, 1.18rem);
   font-weight: 500;
   line-height: 1.45;
   color: var(--ow-navy);
@@ -2001,7 +1997,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   white-space: nowrap;
   overflow-x: auto;
   max-width: 100%;
-  padding-bottom: 0.15rem;
+  padding-bottom: 0.1rem;
 }
 
 .darowizny__sub {
@@ -2014,42 +2010,53 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   color: var(--ow-text);
 }
 
-.darowizny__row {
-  display: grid;
-  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
-  gap: 1rem 1.5rem;
-  margin-bottom: 1.25rem;
+.darowizny__card-side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  background: color-mix(in srgb, var(--ow-accent-dark) 7%, #fff);
+  border-left: 1px solid color-mix(in srgb, var(--ow-accent-dark) 16%, transparent);
 }
 
 .darowizny__callout {
-  margin: 0.35rem 0 0;
-  padding: 1rem 1.1rem;
-  background: color-mix(in srgb, var(--ow-accent-dark) 8%, #fff);
-  border: 1px solid color-mix(in srgb, var(--ow-accent-dark) 22%, transparent);
+  margin: 0;
+  max-width: 14rem;
   font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
-  font-size: clamp(1.05rem, 1.4vw, 1.15rem);
+  font-size: clamp(1.05rem, 1.4vw, 1.18rem);
   line-height: 1.45;
   color: #1f2937;
+  text-align: center;
+  text-wrap: balance;
 }
 
 .darowizny__callout strong {
+  display: block;
+  margin-top: 0.45rem;
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.55rem, 2.2vw, 1.9rem);
   font-weight: 700;
+  letter-spacing: 0.02em;
   color: var(--ow-accent-dark);
 }
 
 @media (max-width: 900px) {
-  .darowizny__stage {
+  .darowizny__card {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
   }
 
-  .darowizny__intro {
-    max-width: 36rem;
+  .darowizny__card-side {
+    border-left: none;
+    border-top: 1px solid color-mix(in srgb, var(--ow-accent-dark) 16%, transparent);
+  }
+
+  .darowizny__callout {
+    max-width: none;
   }
 }
 
 @media (max-width: 640px) {
-  .darowizny__row {
+  .darowizny__grid {
     grid-template-columns: 1fr;
   }
 

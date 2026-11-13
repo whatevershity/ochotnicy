@@ -1,5 +1,5 @@
 /**
- * Sekcja darowizn — czytelna dla osób starszych.
+ * Sekcja darowizn — wypukła, pozioma karta z danymi do przelewu.
  * Dane ze https://www.ochotnicywolnosci.org/kontakt/
  */
 export function DarowiznySection() {
@@ -18,42 +18,38 @@ export function DarowiznySection() {
           </div>
         </header>
 
-        <div className="darowizny__stage">
-          <div className="darowizny__intro">
-            <p className="darowizny__eyebrow">Wsparcie stowarzyszenia</p>
-            <p className="darowizny__lead">
-              Każda wpłata pomaga nam dbać o pamięć o Dąbrowszczakach —
-              o dokumentach, uroczystościach i codziennej pracy Stowarzyszenia.
-            </p>
-            <p className="darowizny__hint">
-              Przelew na konto poniżej. W tytule wpisz słowo{" "}
-              <strong>„Darowizna”</strong>.
-            </p>
-          </div>
+        <p className="darowizny__lead">
+          Każda wpłata pomaga nam dbać o pamięć o Dąbrowszczakach —
+          o dokumentach, uroczystościach i codziennej pracy Stowarzyszenia.
+        </p>
 
-          <aside className="darowizny__panel" aria-label="Dane do przelewu">
-            <p className="darowizny__panel-title">Dane do przelewu</p>
-            <p className="darowizny__org">Stowarzyszenie Ochotnicy Wolności</p>
-
-            <div className="darowizny__field">
-              <p className="darowizny__label">Numer konta</p>
-              <p className="darowizny__value darowizny__value--account">
-                79&nbsp;1750&nbsp;0012&nbsp;0000&nbsp;0000&nbsp;3781&nbsp;8399
-              </p>
+        <aside className="darowizny__card" aria-label="Dane do przelewu">
+          <div className="darowizny__card-main">
+            <div className="darowizny__card-head">
+              <p className="darowizny__badge">Przelew</p>
+              <p className="darowizny__org">Stowarzyszenie Ochotnicy Wolności</p>
             </div>
 
-            <div className="darowizny__field">
-              <p className="darowizny__label">IBAN</p>
-              <p className="darowizny__value darowizny__value--account">
-                PL79&nbsp;1750&nbsp;0012&nbsp;0000&nbsp;0000&nbsp;3781&nbsp;8399
-              </p>
-            </div>
+            <div className="darowizny__grid">
+              <div className="darowizny__field darowizny__field--wide">
+                <p className="darowizny__label">Numer konta</p>
+                <p className="darowizny__value darowizny__value--account">
+                  79&nbsp;1750&nbsp;0012&nbsp;0000&nbsp;0000&nbsp;3781&nbsp;8399
+                </p>
+              </div>
 
-            <div className="darowizny__row">
+              <div className="darowizny__field darowizny__field--wide">
+                <p className="darowizny__label">IBAN</p>
+                <p className="darowizny__value darowizny__value--account">
+                  PL79&nbsp;1750&nbsp;0012&nbsp;0000&nbsp;0000&nbsp;3781&nbsp;8399
+                </p>
+              </div>
+
               <div className="darowizny__field">
                 <p className="darowizny__label">BIC (SWIFT)</p>
                 <p className="darowizny__value">PPABPLPKXXX</p>
               </div>
+
               <div className="darowizny__field">
                 <p className="darowizny__label">Bank</p>
                 <p className="darowizny__value">
@@ -64,12 +60,15 @@ export function DarowiznySection() {
                 </p>
               </div>
             </div>
+          </div>
 
+          <div className="darowizny__card-side">
             <p className="darowizny__callout">
-              W tytule przelewu napisz: <strong>Darowizna</strong>
+              W tytule przelewu napisz:
+              <strong>Darowizna</strong>
             </p>
-          </aside>
-        </div>
+          </div>
+        </aside>
       </div>
     </section>
   );
