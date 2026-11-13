@@ -28,7 +28,7 @@ export function isArtykulyKind(kind: AktualnoscKind): boolean {
   return kind === "artykul" || kind === "historia" || kind === "recenzja";
 }
 
-export function labelForKind(kind: AktualnoscKind): string | null {
+export function labelForKind(kind: AktualnoscKind): string {
   switch (kind) {
     case "artykul":
       return "Artykuł";
@@ -37,8 +37,18 @@ export function labelForKind(kind: AktualnoscKind): string | null {
     case "recenzja":
       return "Recenzja";
     default:
-      return null;
+      return "Aktualność";
   }
+}
+
+/** Przybliżony czas czytania (PL ≈ 180 słów/min). */
+export function readingTimeMinutes(text: string): number {
+  const words = text
+    .replace(/\s+/g, " ")
+    .trim()
+    .split(" ")
+    .filter(Boolean).length;
+  return Math.max(1, Math.round(words / 180));
 }
 
 function parseKind(raw: unknown): AktualnoscKind {
