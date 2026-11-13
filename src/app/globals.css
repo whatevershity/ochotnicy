@@ -1081,16 +1081,18 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   .manifest {
     height: auto;
     min-height: 100svh;
-    place-items: start stretch;
-    padding-block: clamp(5.75rem, 18vw, 7.25rem) clamp(2.75rem, 9vw, 4.25rem);
+    place-items: center stretch;
+    padding-block: clamp(5.25rem, 14vw, 6.5rem) clamp(2.5rem, 8vw, 3.75rem);
   }
 
   .manifest__grid {
     justify-items: start;
-    align-content: start;
+    align-content: center;
     text-align: left;
     max-width: none;
-    padding-inline: clamp(1.15rem, 5.5vw, 1.65rem) clamp(1.35rem, 8vw, 2.5rem);
+    width: 100%;
+    row-gap: 0;
+    padding-inline: clamp(1.2rem, 5vw, 1.55rem) clamp(1rem, 5vw, 1.45rem);
   }
 
   .manifest__eyebrow {
@@ -1099,9 +1101,9 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     width: auto;
     max-width: 100%;
     min-height: 0;
-    margin-bottom: 1.55rem;
+    margin-bottom: clamp(1.85rem, 6vw, 2.55rem);
     overflow: visible;
-    padding-top: 0.35rem;
+    padding-top: 0;
   }
 
   .manifest__mark {
@@ -1109,27 +1111,27 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     left: auto;
     top: auto;
     transform: none;
-    width: clamp(3.85rem, 16vw, 4.85rem);
-    height: clamp(3.85rem, 16vw, 4.85rem);
-    margin-bottom: 0.75rem;
-    opacity: 0.92;
+    width: clamp(5.75rem, 24vw, 7.25rem);
+    height: clamp(5.75rem, 24vw, 7.25rem);
+    margin-bottom: clamp(1.15rem, 4vw, 1.55rem);
+    opacity: 0.95;
   }
 
   .manifest__eyebrow-text {
-    max-width: 18rem;
+    max-width: 22rem;
     padding-inline: 0;
-    letter-spacing: 0.09em;
-    font-size: clamp(0.86rem, 3.8vw, 0.98rem);
-    line-height: 1.4;
+    letter-spacing: 0.1em;
+    font-size: clamp(0.98rem, 4.2vw, 1.12rem);
+    line-height: 1.45;
     text-align: left;
   }
 
   .manifest__title {
     justify-self: start;
-    /* skrócone do długości „STOWARZYSZENIE”, żeby nie ucinało słowa */
-    font-size: clamp(2.2rem, calc((100vw - 2.6rem) / 8.6), 2.95rem);
-    letter-spacing: 0.01em;
-    line-height: 1.02;
+    /* pełna szerokość minus padding — maksymalny czytelny rozmiar „STOWARZYSZENIE” */
+    font-size: clamp(2.55rem, calc((100vw - 2.4rem) / 7.55), 3.35rem);
+    letter-spacing: 0;
+    line-height: 1.05;
     text-align: left;
     max-width: 100%;
   }
@@ -1138,7 +1140,8 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    margin-top: 0.02em;
+    margin-top: 0.12em;
+    gap: 0.04em;
     white-space: normal;
   }
 
@@ -1151,16 +1154,16 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   }
 
   .manifest__rule {
-    width: min(9.5rem, 42vw);
-    margin: 1.65rem 0 1.55rem;
+    width: min(11rem, 48vw);
+    margin: clamp(2rem, 6.5vw, 2.65rem) 0 clamp(1.85rem, 5.5vw, 2.35rem);
     justify-self: start;
   }
 
   .manifest__lead {
     justify-self: start;
-    max-width: 23rem;
-    font-size: clamp(1.08rem, 4.4vw, 1.2rem);
-    line-height: 1.55;
+    max-width: 26rem;
+    font-size: clamp(1.2rem, 4.8vw, 1.35rem);
+    line-height: 1.58;
     text-align: left;
     padding-inline: 0;
   }
