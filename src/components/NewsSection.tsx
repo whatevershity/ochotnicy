@@ -38,7 +38,7 @@ function HomeGrid({
   return (
     <ul className="news__grid">
       {prependPinned ? (
-        <li className="news__card news__card--feature news__card--pinned">
+        <li className="news__card news__card--pinned">
           <article className="news__card-inner">
             <a
               href={PINNED_ARTICLE.href}

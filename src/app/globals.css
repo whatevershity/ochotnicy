@@ -1424,21 +1424,6 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   border-color: color-mix(in srgb, var(--ow-navy) 22%, transparent);
 }
 
-.news__card--feature .news__card-inner {
-  background: #d6e6f5;
-  border-color: color-mix(in srgb, var(--ow-navy) 12%, transparent);
-}
-
-.news__card--feature:hover .news__card-inner,
-.news__card--feature:focus-within .news__card-inner {
-  outline-color: color-mix(in srgb, var(--ow-navy) 35%, transparent);
-}
-
-.news__ext {
-  margin: auto 0 0;
-  padding-top: 0.35rem;
-  padding-inline: 0.15rem;
-}
 
 .news__thumb {
   display: block;
