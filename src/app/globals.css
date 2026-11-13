@@ -1745,6 +1745,11 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   opacity: 0.72;
 }
 
+/* Pięść za 2–3 literą „Artykuły”, nie za slashem */
+.news-page__tab--artykuly .news-page__tab-mark {
+  left: calc(1.22em + 0.28em + 1.05ch);
+}
+
 .news-page__tab:focus-visible {
   outline: 2px solid color-mix(in srgb, var(--ow-navy) 45%, transparent);
   outline-offset: 4px;

@@ -46,7 +46,7 @@ export function AktualnosciTabs({
             aria-selected={tab === "artykuly"}
             aria-controls="panel-artykuly"
             tabIndex={tab === "artykuly" ? 0 : -1}
-            className={`news-page__tab news__title${
+            className={`news-page__tab news-page__tab--artykuly news__title${
               tab === "artykuly" ? " is-active" : ""
             }`}
             onClick={() => setTab("artykuly")}
