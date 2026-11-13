@@ -968,7 +968,8 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 }
 
 .dabrow__intro > .home-head {
-  margin-left: 0;
+  /* Równo z lewym brzegiem bloku tekstu (etykieta „o nas”), bez wcięcia akapitowego */
+  margin-left: -4ch;
   padding-left: 0;
   text-indent: 0;
 }
