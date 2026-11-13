@@ -556,16 +556,18 @@ body:has(.manifest) .site-menu {
     pointer-events: auto;
   }
 
-  /* Paski jak Projekty — wysuwają się pod EN / hamburgerem */
+  /* Panel ~3/5 szerokości, do prawej, pod EN / hamburgerem */
   .site-menu.is-open .site-menu__panel {
     display: block;
     position: fixed;
-    top: 0;
-    left: 0;
+    top: 4.1rem;
     right: 0;
+    left: auto;
+    width: 60%;
+    max-width: 60%;
     z-index: 2;
     margin: 0;
-    padding: 4.1rem 0 0;
+    padding: 0;
     background: transparent;
     border: 0;
     pointer-events: auto;
@@ -576,7 +578,8 @@ body:has(.manifest) .site-menu {
     display: flex;
     flex-direction: column;
     width: 100%;
-    border-top: 3px solid var(--ow-accent);
+    border-top: 2.5px solid var(--ow-accent);
+    border-left: 2.5px solid var(--ow-accent);
   }
 
   .site-menu__panel-list li {
@@ -592,22 +595,22 @@ body:has(.manifest) .site-menu {
   .site-menu__panel-link.ow-btn {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-end;
     width: 100%;
     max-width: none;
-    min-height: 4.75rem;
+    min-height: 3.65rem;
     margin: 0;
-    padding: 1.25rem 1.25rem;
+    padding: 0.95rem 1.15rem;
     border: 0;
-    border-bottom: 3px solid var(--ow-accent);
+    border-bottom: 2.5px solid var(--ow-accent);
     border-radius: 0;
     font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-    font-size: clamp(1.35rem, 5.5vw, 1.75rem);
+    font-size: clamp(1.05rem, 4vw, 1.25rem);
     font-weight: 700;
     letter-spacing: 0.04em;
-    line-height: 1.1;
+    line-height: 1.15;
     text-transform: uppercase;
-    text-align: center;
+    text-align: right;
   }
 
   .site-menu__panel-link.ow-btn--sweep:hover,
