@@ -658,14 +658,14 @@ body:has(.manifest) .site-menu {
   align-items: center;
   gap: 1rem;
   list-style: none;
-  margin: calc(2.75rem + 12px) 0 0;
+  margin: 2.85rem 0 0;
   padding: 0;
 }
 
 .site-footer__legal {
   width: fit-content;
   max-width: 100%;
-  margin-top: 2.75rem;
+  margin-top: 2.85rem;
   padding-top: 1rem;
   border-top: 1px solid rgba(250, 250, 247, 0.28);
   padding-inline: 0.55rem;
