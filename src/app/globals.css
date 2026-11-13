@@ -1744,7 +1744,8 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   .dabrow-m__copy {
     position: relative;
     z-index: 1;
-    max-width: 23rem;
+    max-width: none;
+    width: 100%;
   }
 
   .dabrow-m__eyebrow {
