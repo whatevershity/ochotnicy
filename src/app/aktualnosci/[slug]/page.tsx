@@ -6,7 +6,6 @@ import {
   captionForPost,
   compactLead,
   externalSourceLabel,
-  findRelatedPost,
   formatAktualnoscDate,
   getAktualnosc,
   getPagedAktualnosci,
@@ -61,22 +60,12 @@ function bodyWithoutLead(body: string, lead: string): string {
   return body.trim();
 }
 
-function shortenTitle(title: string, max = 42): string {
-  const clean = title.replace(/\s+/g, " ").trim();
-  if (clean.length <= max) return clean;
-  const cut = clean.slice(0, max - 1);
-  const space = cut.lastIndexOf(" ");
-  return `${(space > 18 ? cut.slice(0, space) : cut).trim()}…`;
-}
-
 export default async function AktualnoscPage({ params }: Props) {
   await connection();
   const { slug } = await params;
   const post = await getAktualnosc(slug);
   if (!post) notFound();
 
-  const all = await getPagedAktualnosci();
-  const related = findRelatedPost(post, all);
   const category = labelForKind(post.kind);
   const rawLead =
     post.excerpt.replace(/\s+/g, " ").trim() || firstParagraph(post.body);
@@ -90,12 +79,6 @@ export default async function AktualnoscPage({ params }: Props) {
   const hasImage = Boolean(post.image);
   const caption = captionForPost(post);
   const source = post.source?.trim() || null;
-
-  const followLead = source
-    ? "Tekst ma też wersję na stronie zewnętrznej — albo wróć do pełnego archiwum."
-    : related
-      ? `Polecamy też „${shortenTitle(related.title, 52)}” — albo pełną listę materiałów.`
-      : "Więcej relacji, sylwetek i komentarzy znajdziesz w archiwum.";
 
   return (
     <main className="post-page">
@@ -137,11 +120,14 @@ export default async function AktualnoscPage({ params }: Props) {
           <div className="post__body">{renderSimpleMarkdown(bodySource)}</div>
         ) : null}
 
-        <aside className="post__follow">
-          <h2 className="post__follow-title">Czytaj dalej</h2>
-          <p className="post__follow-lead">{followLead}</p>
-          <p className="post__follow-actions">
-            {source ? (
+        {source ? (
+          <aside className="post__follow">
+            <h2 className="post__follow-title">Czytaj dalej</h2>
+            <p className="post__follow-lead">
+              Tekst ma też wersję na stronie zewnętrznej — albo wróć do pełnego
+              archiwum.
+            </p>
+            <p className="post__follow-actions">
               <a
                 className="post__follow-link"
                 href={source}
@@ -150,22 +136,27 @@ export default async function AktualnoscPage({ params }: Props) {
               >
                 {externalSourceLabel(source)}
               </a>
-            ) : related ? (
               <Link
-                className="post__follow-link"
-                href={`/aktualnosci/${related.slug}`}
+                className="post__follow-link post__follow-link--ghost"
+                href={`/aktualnosci${archiveHash}`}
               >
-                {shortenTitle(related.title)}
+                {archiveLabel}
               </Link>
-            ) : null}
-            <Link
-              className="post__follow-link post__follow-link--ghost"
-              href={`/aktualnosci${archiveHash}`}
-            >
-              {archiveLabel}
-            </Link>
-          </p>
-        </aside>
+            </p>
+          </aside>
+        ) : (
+          <aside className="post__follow">
+            <h2 className="post__follow-title">Lorem ipsum</h2>
+            <p className="post__follow-actions">
+              <Link
+                className="post__follow-link post__follow-link--ghost"
+                href={`/aktualnosci${archiveHash}`}
+              >
+                {archiveLabel}
+              </Link>
+            </p>
+          </aside>
+        )}
       </article>
     </main>
   );
