@@ -1115,10 +1115,11 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     position: relative;
     left: auto;
     top: auto;
-    transform: none;
+    /* tylko wizualnie w górę — layout reszty bez zmian */
+    transform: translateY(-2.75rem);
     width: clamp(6.75rem, 28vw, 8.25rem);
     height: clamp(6.75rem, 28vw, 8.25rem);
-    margin: -3.25rem 0 3.25rem;
+    margin: 0 0 3.25rem;
     opacity: 0.95;
   }
 
