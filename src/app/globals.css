@@ -634,7 +634,7 @@ body:has(.manifest) .site-menu {
 .site-footer__mail {
   display: inline-block;
   font-family: var(--font-montserrat), "Montserrat", sans-serif;
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   font-weight: 400;
   letter-spacing: 0.03em;
   line-height: 1.4;
@@ -651,7 +651,7 @@ body:has(.manifest) .site-menu {
 .site-footer__address {
   margin: 0;
   font-family: var(--font-montserrat), "Montserrat", sans-serif;
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   font-weight: 400;
   font-style: normal;
   letter-spacing: 0.03em;
