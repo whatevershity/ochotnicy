@@ -139,7 +139,7 @@ export function DabrowszczacySection() {
             na pielęgnowanie.
           </p>
           <Link href="/#projekty" className="ow-btn ow-btn--solid">
-            Nasze projekty
+            NASZE PROJEKTY
           </Link>
         </div>
       </div>
