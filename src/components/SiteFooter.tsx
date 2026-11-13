@@ -8,7 +8,7 @@ const NAV = [
   { href: "/#historia", label: "Dąbrowszczacy" },
   { href: "/#projekty", label: "Projekty" },
   { href: "/kampania", label: "„Łapy precz…”" },
-  { href: "/#kontakt", label: "Kontakt" },
+  { href: "#kontakt", label: "Kontakt" },
 ] as const;
 
 const MEDIA = [

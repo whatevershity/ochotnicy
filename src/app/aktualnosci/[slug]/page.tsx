@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
+import { SiteFooter } from "@/components/SiteFooter";
 import {
   captionForPost,
   compactLead,
@@ -157,6 +158,7 @@ export default async function AktualnoscPage({ params }: Props) {
           </p>
         )}
       </article>
+      <SiteFooter />
     </main>
   );
 }

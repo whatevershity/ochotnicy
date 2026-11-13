@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { SiteFooter } from "@/components/SiteFooter";
 import { readingTimeMinutes } from "@/lib/aktualnosci";
 
 export const metadata = {
@@ -329,6 +330,7 @@ export default function KampaniaPage() {
           </p>
         </aside>
       </div>
+      <SiteFooter />
     </main>
   );
 }

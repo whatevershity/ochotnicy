@@ -1,6 +1,7 @@
 import { connection } from "next/server";
 import { AktualnosciTabs } from "@/components/AktualnosciTabs";
 import { NewsPostCard } from "@/components/NewsPostCard";
+import { SiteFooter } from "@/components/SiteFooter";
 import { getAllAktualnosci, isArtykulyKind } from "@/lib/aktualnosci";
 
 /** Wersja pozioma (lista wierszy) zapisana w: `@/components/AktualnosciListPoziom` */
@@ -57,6 +58,7 @@ export default async function AktualnosciPage() {
           }
         />
       </div>
+      <SiteFooter />
     </main>
   );
 }
