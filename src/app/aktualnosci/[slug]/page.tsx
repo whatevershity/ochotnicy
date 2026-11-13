@@ -6,7 +6,6 @@ import { SiteFooter } from "@/components/SiteFooter";
 import {
   captionForPost,
   compactLead,
-  externalSourceLabel,
   formatAktualnoscDate,
   getAktualnosc,
   getPagedAktualnosci,
@@ -74,12 +73,8 @@ export default async function AktualnoscPage({ params }: Props) {
   const bodySource = bodyWithoutLead(post.body, lead);
   const minutes = readingTimeMinutes(`${lead}\n${post.body}`);
   const archiveHash = isArtykulyKind(post.kind) ? "#artykuly" : "#aktualnosci";
-  const archiveLabel = isArtykulyKind(post.kind)
-    ? "Wszystkie artykuły"
-    : "Wszystkie aktualności";
   const hasImage = Boolean(post.image);
   const caption = captionForPost(post);
-  const source = post.source?.trim() || null;
 
   return (
     <main className="post-page">
@@ -121,42 +116,13 @@ export default async function AktualnoscPage({ params }: Props) {
           <div className="post__body">{renderSimpleMarkdown(bodySource)}</div>
         ) : null}
 
-        {source ? (
-          <aside className="post__follow">
-            <h2 className="post__follow-title">Czytaj dalej</h2>
-            <p className="post__follow-lead">
-              Tekst ma też wersję na stronie zewnętrznej — albo wróć do pełnego
-              archiwum.
-            </p>
-            <p className="post__follow-actions">
-              <a
-                className="post__follow-link"
-                href={source}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {externalSourceLabel(source)}
-              </a>
-              <Link
-                className="post__follow-link post__follow-link--ghost"
-                href={`/aktualnosci${archiveHash}`}
-              >
-                {archiveLabel}
-              </Link>
-            </p>
-          </aside>
-        ) : (
-          <p className="post__back">
-            <Link
-              className="post__back-link"
-              href={`/aktualnosci${archiveHash}`}
-            >
-              {isArtykulyKind(post.kind)
-                ? "Wróć do artykułów"
-                : "Wróć do aktualności"}
-            </Link>
-          </p>
-        )}
+        <p className="post__back">
+          <Link className="post__back-link" href={`/aktualnosci${archiveHash}`}>
+            {isArtykulyKind(post.kind)
+              ? "Wróć do artykułów"
+              : "Wróć do aktualności"}
+          </Link>
+        </p>
       </article>
       <SiteFooter />
     </main>

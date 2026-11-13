@@ -257,12 +257,3 @@ export function findRelatedPost(
   );
 }
 
-export function externalSourceLabel(url: string): string {
-  try {
-    const host = new URL(url).hostname.replace(/^www\./, "");
-    if (host.length > 28) return "Źródło zewnętrzne";
-    return `Źródło: ${host}`;
-  } catch {
-    return "Źródło zewnętrzne";
-  }
-}
