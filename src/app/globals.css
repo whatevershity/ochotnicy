@@ -1967,7 +1967,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     width: 100%;
   }
 
-  .projekty-m__btn {
+  .projekty-m__btn.ow-btn {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1983,19 +1983,22 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     background: #fff;
     text-align: center;
     text-decoration: none;
-    font-family: var(--font-montserrat), "Montserrat", sans-serif;
-    font-size: clamp(1.18rem, 4.8vw, 1.35rem);
+    font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(1.55rem, 6.2vw, 1.95rem);
     font-weight: 700;
     letter-spacing: 0.06em;
+    line-height: 1.1;
     text-transform: uppercase;
     color: var(--ow-accent);
-    transition: background 0.2s ease;
   }
 
-  .projekty-m__btn:hover,
-  .projekty-m__btn:focus-visible {
-    background: #fafaf7;
-    color: var(--ow-accent-deep);
+  .projekty-m__btn.ow-btn--sweep:hover,
+  .projekty-m__btn.ow-btn--sweep:focus,
+  .projekty-m__btn.ow-btn--sweep:focus-visible,
+  .projekty-m__btn.ow-btn--sweep:active {
+    border-color: transparent;
+    border-bottom-color: #fafaf7;
+    color: #fff;
   }
 
 }

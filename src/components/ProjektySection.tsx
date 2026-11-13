@@ -184,8 +184,11 @@ export function ProjektySection() {
         <ul className="projekty-m__list" aria-label="Lista projektów">
           {PROJEKTY.map((project) => (
             <li key={project.id}>
-              <Link href={`/projekty/${project.id}`} className="projekty-m__btn">
-                {project.title}
+              <Link
+                href={`/projekty/${project.id}`}
+                className="ow-btn ow-btn--sweep projekty-m__btn"
+              >
+                <span className="ow-btn__label">{project.title}</span>
               </Link>
             </li>
           ))}
