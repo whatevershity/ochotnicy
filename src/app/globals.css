@@ -1729,13 +1729,15 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   }
 
   /*
-   * fill → obraz wypełnia całą sekcję (nie 1/8).
-   * object-position right → głowa obok tytułu, nie na nim.
+   * Przycięty obrys → fill sekcji na wysokość.
+   * W prawo (głowa nie na tytule).
    */
   .dabrow-m__obrys {
     object-fit: contain !important;
-    object-position: 85% 50% !important;
-    opacity: 0.55;
+    object-position: 110% 45% !important;
+    transform: scale(1.15);
+    transform-origin: right center;
+    opacity: 0.6;
   }
 
   .dabrow-m__copy {
