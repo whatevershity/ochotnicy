@@ -96,8 +96,9 @@ export const PROJEKTY: Projekt[] = [
       "W przeciwieństwie do dotychczas wydanych wspomnień byłych Dąbrowszczaków „Bobruś” zapisywał swoje przemyślenia bezpośrednio we frontowych okopach, co czyni jego dziennik autentycznym i pozbawionym zewnętrznej ingerencji cenzorskiej lub redaktorskiej.",
       "Publikacja będzie opatrzona przypisami, objaśnieniami oraz materiałami uzupełniającymi.",
     ],
-    image: null,
-    imageAlt: "Dziennik Borucha Nysenbauma — zdjęcie w przygotowaniu",
+    image: "/projekty/dziennik-bobrus.png",
+    imageAlt: "Cytat z dziennika „Bobrusia”",
+    imageFit: "contain",
   },
   {
     id: "koszulki",
