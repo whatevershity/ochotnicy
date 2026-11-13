@@ -112,15 +112,7 @@ function HomeMobileList({
       {prependPinned ? (
         <li className="news__row">
           <div className="news__row-copy">
-            <h3 className="news__row-title">
-              <a
-                href={PINNED_ARTICLE.href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {PINNED_ARTICLE.title}
-              </a>
-            </h3>
+            <h3 className="news__row-title">{PINNED_ARTICLE.title}</h3>
             <a
               href={PINNED_ARTICLE.href}
               className="news__row-more"
@@ -130,14 +122,7 @@ function HomeMobileList({
               Czytaj dalej
             </a>
           </div>
-          <a
-            href={PINNED_ARTICLE.href}
-            className="news__row-thumb"
-            tabIndex={-1}
-            aria-hidden
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <div className="news__row-thumb" aria-hidden>
             <Image
               src={PINNED_ARTICLE.image}
               alt=""
@@ -145,7 +130,7 @@ function HomeMobileList({
               className="news__row-img"
               sizes="9rem"
             />
-          </a>
+          </div>
         </li>
       ) : null}
 
@@ -154,19 +139,12 @@ function HomeMobileList({
         return (
           <li key={post.slug} className="news__row">
             <div className="news__row-copy">
-              <h3 className="news__row-title">
-                <Link href={href}>{post.title}</Link>
-              </h3>
+              <h3 className="news__row-title">{post.title}</h3>
               <Link href={href} className="news__row-more">
                 Czytaj dalej
               </Link>
             </div>
-            <Link
-              href={href}
-              className="news__row-thumb"
-              tabIndex={-1}
-              aria-hidden
-            >
+            <div className="news__row-thumb" aria-hidden>
               <Image
                 src={post.image}
                 alt=""
@@ -178,7 +156,7 @@ function HomeMobileList({
                   post.image.startsWith("http")
                 }
               />
-            </Link>
+            </div>
           </li>
         );
       })}

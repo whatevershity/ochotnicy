@@ -2745,16 +2745,6 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   text-wrap: balance;
 }
 
-.news__row-title a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.news__row-title a:hover,
-.news__row-title a:focus-visible {
-  color: var(--ow-accent-dark);
-}
-
 .news__row-more {
   font-family: var(--font-montserrat), "Montserrat", sans-serif;
   font-size: 0.78rem;
