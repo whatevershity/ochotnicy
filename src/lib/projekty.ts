@@ -81,23 +81,6 @@ export const PROJEKTY: Projekt[] = [
     },
   },
   {
-    id: "archiwum",
-    title: "Archiwum",
-    teaser:
-      "Zasób archiwalny Dąbrowszczaków we współpracy z Fundacją Ośrodek KARTA.",
-    body: [
-      "Dzięki współpracy z Fundacją Ośrodek Karta otworzyliśmy zasób archiwalny poświęcony Dąbrowszczakom w ramach archiwum fundacji.",
-      "Jeśli dysponujesz oryginalnymi dokumentami lub fotografiami związanymi z Dąbrowszczakami i chciałbyś/chciałabyś przekazać je do naszego zasobu archiwalnego, gdzie zostaną one poddane profesjonalnej archiwizacji – napisz do nas!",
-      "Jeśli posiadasz materiały, które chcesz zachować, również zachęcamy do kontaktu – zajmujemy się digitalizacją fotografii oraz dokumentów.",
-    ],
-    image: "/projekty/archiwum-karta.jpg",
-    imageAlt: "Dąbrowszczacy w Archiwum KARTY — strona z pisma Karta",
-    cta: {
-      href: "mailto:ochotnicywolnosci@gmail.com",
-      label: "Napisz do nas",
-    },
-  },
-  {
     id: "koszulki",
     title: "Koszulki",
     teaser:
@@ -113,6 +96,23 @@ export const PROJEKTY: Projekt[] = [
     ],
     image: "/projekty/koszulki.jpg",
     imageAlt: "Koszulka z serii Dąbrowszczacy",
+  },
+  {
+    id: "archiwum",
+    title: "Archiwum",
+    teaser:
+      "Zasób archiwalny Dąbrowszczaków we współpracy z Fundacją Ośrodek KARTA.",
+    body: [
+      "Dzięki współpracy z Fundacją Ośrodek Karta otworzyliśmy zasób archiwalny poświęcony Dąbrowszczakom w ramach archiwum fundacji.",
+      "Jeśli dysponujesz oryginalnymi dokumentami lub fotografiami związanymi z Dąbrowszczakami i chciałbyś/chciałabyś przekazać je do naszego zasobu archiwalnego, gdzie zostaną one poddane profesjonalnej archiwizacji – napisz do nas!",
+      "Jeśli posiadasz materiały, które chcesz zachować, również zachęcamy do kontaktu – zajmujemy się digitalizacją fotografii oraz dokumentów.",
+    ],
+    image: "/projekty/archiwum-karta.jpg",
+    imageAlt: "Dąbrowszczacy w Archiwum KARTY — strona z pisma Karta",
+    cta: {
+      href: "mailto:ochotnicywolnosci@gmail.com",
+      label: "Napisz do nas",
+    },
   },
 ];
 
