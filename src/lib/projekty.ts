@@ -18,7 +18,7 @@ export type Projekt = {
 export const PROJEKTY: Projekt[] = [
   {
     id: "mural",
-    title: "Mural Dąbrowszczaków",
+    title: "Mural",
     teaser:
       "Mural na elewacji Skłotu Przychodnia — 85. rocznica wybuchu wojny w Hiszpanii.",
     body: [
@@ -44,19 +44,34 @@ export const PROJEKTY: Projekt[] = [
     imageAlt: "Obchody rocznicowe przy kwaterze Dąbrowszczaków",
   },
   {
-    id: "kwerendy-archiwum",
-    title: "Kwerendy i archiwum",
+    id: "kwerendy",
+    title: "Kwerendy archiwalne",
     teaser:
-      "Kwerendy dla rodzin oraz zasób archiwalny Dąbrowszczaków z Ośrodkiem KARTA.",
+      "Kwerendy dla rodzin Dąbrowszczaków — uzupełnianie informacji i dokumentów.",
     body: [
       "Przeprowadzamy regularne kwerendy archiwalne na zlecenie krewnych Dąbrowszczaków, umożliwiające uzupełnienie informacji i odnalezienie dokumentów dotyczących poszczególnych interbrygadzistów.",
       "Dzięki naszym kwerendom pomogliśmy dotychczas kilkudziesięciu krewnym Dąbrowszczaków w uzupełnieniu rodzinnych informacji i odkryciu wcześniej nieznanych losów hiszpańskich.",
       "Jeśli Twój krewny lub krewna walczyli w Hiszpanii w szeregach Dąbrowszczaków, napisz do nas: ochotnicywolnosci@gmail.com.",
+    ],
+    image: "/projekty/kwerendy.jpg",
+    imageAlt: "Kwerendy archiwalne dotyczące Dąbrowszczaków",
+    cta: {
+      href: "mailto:ochotnicywolnosci@gmail.com",
+      label: "Napisz do nas",
+    },
+  },
+  {
+    id: "archiwum",
+    title: "Archiwum",
+    teaser:
+      "Zasób archiwalny Dąbrowszczaków we współpracy z Fundacją Ośrodek KARTA.",
+    body: [
       "Dzięki współpracy z Fundacją Ośrodek Karta otworzyliśmy zasób archiwalny poświęcony Dąbrowszczakom w ramach archiwum fundacji.",
-      "Jeśli dysponujesz oryginalnymi dokumentami lub fotografiami związanymi z Dąbrowszczakami i chciałbyś lub chciałabyś przekazać je do naszego zasobu archiwalnego — napisz do nas. Zajmujemy się też digitalizacją fotografii oraz dokumentów.",
+      "Jeśli dysponujesz oryginalnymi dokumentami lub fotografiami związanymi z Dąbrowszczakami i chciałbyś lub chciałabyś przekazać je do naszego zasobu archiwalnego, gdzie zostaną one poddane profesjonalnej archiwizacji — napisz do nas!",
+      "Jeśli posiadasz materiały, które chcesz zachować, również zachęcamy do kontaktu — zajmujemy się digitalizacją fotografii oraz dokumentów.",
     ],
     image: "/projekty/archiwum.jpg",
-    imageAlt: "Materiały archiwalne związane z Dąbrowszczakami",
+    imageAlt: "Zasób archiwalny Dąbrowszczaków",
     cta: {
       href: "mailto:ochotnicywolnosci@gmail.com",
       label: "Napisz do nas",
@@ -64,9 +79,9 @@ export const PROJEKTY: Projekt[] = [
   },
   {
     id: "dziennik",
-    title: "Dziennik Bobrusia",
+    title: "Dziennik Borucha Nysenbauma",
     teaser:
-      "Praca nad wydaniem niepublikowanego dziennika Borucha Nysenbauma z frontu.",
+      "Praca nad wydaniem niepublikowanego dziennika „Bobrusia” z frontu.",
     body: [
       "Od 2019 roku pracujemy nad wydaniem dziennika Borucha Nysenbauma „Bobrusia”, Dąbrowszczaka z Warszawy, który poległ podczas walk w Hiszpanii.",
       "Dziennik przechowywany w Archiwum Akt Nowych, dotychczas nigdzie nie publikowany, jest cennym zapisem obserwacji i przemyśleń nastoletniego żydowsko-polskiego komunisty, który postanowił wyruszyć do Hiszpanii, by dołączyć do Brygad Międzynarodowych.",
@@ -78,13 +93,13 @@ export const PROJEKTY: Projekt[] = [
   },
   {
     id: "koszulki",
-    title: "Koszulki i pamiątki",
+    title: "Koszulki",
     teaser:
       "Seria grafik Adama Walasa we współpracy z Lewacką Szmatą.",
     body: [
       "W 2021 roku podjęliśmy współpracę z Lewacką Szmatą, firmą produkującą ubrania zawierające lewicowy przekaz.",
       "W ramach współpracy powstały oryginalne grafiki autorstwa Adama Walasa, członka naszego stowarzyszenia, nawiązujące do Dąbrowszczaków.",
-      "W ramach serii koszulek (oraz innych przedmiotów) dostępne są trzy wzory: nawiązujący do muralu w Warszawie, upamiętniający XIII Brygadę Międzynarodową im. J. Dąbrowskiego oraz żydowsko-polskich ochotników z kompanii im. N. Botwina. W planach są kolejne wzory.",
+      "W ramach serii koszulek (oraz innych przedmiotów dostępnych w ofercie Lewackiej Szmaty) dostępne są trzy wzory: nawiązujący do muralu w Warszawie, upamiętniający XIII Brygadę Międzynarodową im. J. Dąbrowskiego oraz żydowsko-polskich ochotników z kompanii im. N. Botwina. W planach są kolejne wzory.",
     ],
     image: "/projekty/koszulki.jpg",
     imageAlt: "Koszulki z serii Dąbrowszczacy",
@@ -97,6 +112,3 @@ export const PROJEKTY: Projekt[] = [
 ];
 
 export const PROJEKTY_DEFAULT_ID = "mural";
-
-/** Cytat z dziennika — traktowany jako obraz (jak na rysunku). */
-export const PROJEKTY_QUOTE_IMAGE = "/projekty/cytat-bobrus.png";

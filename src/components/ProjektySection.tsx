@@ -2,14 +2,11 @@
 
 import Image from "next/image";
 import { useMemo, useState } from "react";
-import {
-  PROJEKTY,
-  PROJEKTY_DEFAULT_ID,
-  PROJEKTY_QUOTE_IMAGE,
-  type Projekt,
-} from "@/lib/projekty";
+import { PROJEKTY, PROJEKTY_DEFAULT_ID, type Projekt } from "@/lib/projekty";
 
 function FeaturePanel({ project }: { project: Projekt }) {
+  const [lead, ...rest] = project.body;
+
   return (
     <div className="projekty__feature">
       <div className="projekty__feature-media">
@@ -22,13 +19,18 @@ function FeaturePanel({ project }: { project: Projekt }) {
           priority
         />
       </div>
+
       <div className="projekty__feature-copy">
+        <p className="projekty__feature-label">Projekt</p>
         <h3 className="projekty__feature-title">{project.title}</h3>
-        <div className="projekty__feature-body">
-          {project.body.map((p) => (
-            <p key={p.slice(0, 48)}>{p}</p>
-          ))}
-        </div>
+        {lead ? <p className="projekty__feature-lead">{lead}</p> : null}
+        {rest.length ? (
+          <div className="projekty__feature-body">
+            {rest.map((p) => (
+              <p key={p.slice(0, 48)}>{p}</p>
+            ))}
+          </div>
+        ) : null}
         {project.cta ? (
           <p className="projekty__feature-cta">
             <a
@@ -49,19 +51,16 @@ function FeaturePanel({ project }: { project: Projekt }) {
 
 function ThumbCard({
   project,
-  active,
   onSelect,
 }: {
   project: Projekt;
-  active: boolean;
   onSelect: () => void;
 }) {
   return (
     <button
       type="button"
-      className={`projekty__thumb${active ? " is-active" : ""}`}
+      className="projekty__thumb"
       onClick={onSelect}
-      aria-pressed={active}
       aria-label={`Pokaż projekt: ${project.title}`}
     >
       <span className="projekty__thumb-media">
@@ -80,8 +79,8 @@ function ThumbCard({
 }
 
 /**
- * Sekcja Projekty — duży wyróżniony projekt (domyślnie mural),
- * obok miniatury + cytat jako obraz; klik zamienia wyróżnienie.
+ * Projekty — duże zdjęcie + opis w stylu wpisu,
+ * obok miniatury (jak na początku); klik zamienia wyróżnienie.
  */
 export function ProjektySection() {
   const [activeId, setActiveId] = useState(PROJEKTY_DEFAULT_ID);
@@ -111,23 +110,11 @@ export function ProjektySection() {
           <FeaturePanel project={active} />
 
           <aside className="projekty__side">
-            <figure className="projekty__quote">
-              <Image
-                src={PROJEKTY_QUOTE_IMAGE}
-                alt="Cytat z dziennika Bobrusia"
-                width={694}
-                height={713}
-                className="projekty__quote-img"
-                sizes="(max-width: 900px) 94vw, 28vw"
-              />
-            </figure>
-
             <div className="projekty__thumbs">
               {thumbs.map((project) => (
                 <ThumbCard
                   key={project.id}
                   project={project}
-                  active={false}
                   onSelect={() => setActiveId(project.id)}
                 />
               ))}

@@ -1391,17 +1391,47 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   object-position: center;
 }
 
+.projekty__feature-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-width: 40rem;
+}
+
+/* Tekst jak we wpisie kampanii — bez powiększania zdjęcia */
+.projekty__feature-label {
+  margin: 0 0 10px;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-size: clamp(0.68rem, 1vw, 0.75rem);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ow-accent-dark);
+}
+
 .projekty__feature-title {
   margin: 0;
   font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   font-size: clamp(1.55rem, 2.4vw, 2rem);
   font-weight: 700;
   line-height: 1.15;
-  letter-spacing: 0.02em;
-  color: #181818;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #1f2937;
+  text-wrap: balance;
+}
+
+.projekty__feature-lead {
+  margin: 1rem 0 0;
+  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-size: clamp(1rem, 1.3vw, 1.12rem);
+  line-height: 1.55;
+  color: #1f2937;
+  text-wrap: pretty;
 }
 
 .projekty__feature-body {
+  margin: 0.95rem 0 0;
   font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
   font-size: clamp(0.92rem, 1.2vw, 1.02rem);
   line-height: 1.7;
@@ -1418,7 +1448,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 }
 
 .projekty__feature-cta {
-  margin: 0.35rem 0 0;
+  margin: 0.85rem 0 0;
 }
 
 .projekty__side {
@@ -1447,6 +1477,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   text-align: left;
   cursor: pointer;
   color: inherit;
+  min-width: 0;
 }
 
 .projekty__thumb-media {
@@ -1485,19 +1516,6 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   color: var(--ow-text);
 }
 
-.projekty__quote {
-  margin: 0;
-  width: 100%;
-  background: #fff;
-  border: 1px solid color-mix(in srgb, var(--ow-navy) 10%, transparent);
-}
-
-.projekty__quote-img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .projekty__thumb-img {
     transition: none;
@@ -1516,10 +1534,6 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
   .projekty__thumbs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .projekty__quote {
-    max-width: 28rem;
   }
 }
 
