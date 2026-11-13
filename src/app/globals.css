@@ -1091,6 +1091,8 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     width: 100%;
     gap: 0;
     padding-inline: clamp(1.2rem, 5vw, 1.55rem) clamp(1rem, 5vw, 1.45rem);
+    /* cały blok o kilka px wyżej */
+    transform: translateY(-12px);
   }
 
   .manifest__eyebrow {
