@@ -119,3 +119,7 @@ export const PROJEKTY: Projekt[] = [
 
 /** Tymczasowo Archiwum na wierzchu — żeby było widać nowe zdjęcie z „Karty”. */
 export const PROJEKTY_DEFAULT_ID = "archiwum";
+
+export function getProjekt(id: string): Projekt | undefined {
+  return PROJEKTY.find((p) => p.id === id);
+}

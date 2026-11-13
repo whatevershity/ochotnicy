@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { PROJEKTY, PROJEKTY_DEFAULT_ID, type Projekt } from "@/lib/projekty";
 import { renderInlineMarkdown } from "@/lib/simple-markdown";
@@ -163,6 +164,26 @@ export function ProjektySection() {
             </div>
           </aside>
         </div>
+      </div>
+
+      {/* Telefon: pełnoszerokościowe paski → podstrona projektu */}
+      <div className="projekty__stripes" aria-label="Lista projektów">
+        {PROJEKTY.map((project) => (
+          <Link
+            key={project.id}
+            href={`/projekty/${project.id}`}
+            className="projekty__stripe"
+          >
+            <span className="projekty__stripe-title">{project.title}</span>
+            <span className="projekty__stripe-media">
+              <ProjectMedia
+                project={project}
+                className="projekty__stripe-img"
+                sizes="100vw"
+              />
+            </span>
+          </Link>
+        ))}
       </div>
     </section>
   );
