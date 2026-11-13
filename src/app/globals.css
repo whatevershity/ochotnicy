@@ -829,7 +829,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   align-items: stretch;
   gap: clamp(2.75rem, 6vw, 4.5rem);
   width: 100%;
-  max-width: none;
+  max-width: 1120px;
   margin-inline: auto;
   padding:
     clamp(2.25rem, 4.5svh, 3.25rem)
@@ -839,7 +839,6 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
 .dabrow__intro {
   width: 100%;
-  max-width: 1120px;
 }
 
 .dabrow__prose {
@@ -909,7 +908,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   margin-bottom: 0;
 }
 
-/* Zdjęcie z flagami — większe, mocniej w lewo */
+/* Zdjęcie z flagami — większe, wysunięte w lewo (tekst zostaje w kolumnie) */
 .dabrow__photo {
   position: relative;
   z-index: 1;
@@ -921,6 +920,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   width: min(94vw, 1100px);
   max-width: none;
   align-self: flex-start;
+  margin-left: calc(-1 * var(--dabrow-side) + clamp(0.75rem, 2vw, 1.25rem));
 }
 
 .dabrow__photo-frame {
@@ -1145,6 +1145,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   .dabrow__photo {
     grid-template-columns: minmax(0, 1fr) minmax(5.5rem, 8rem);
     width: 100%;
+    margin-left: 0;
   }
 
   .historia__label {
