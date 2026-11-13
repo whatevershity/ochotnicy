@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
@@ -34,6 +35,8 @@ export default async function AktualnoscPage({ params }: Props) {
   const post = await getAktualnosc(slug);
   if (!post) notFound();
 
+  const hasImage = Boolean(post.image);
+
   return (
     <main className="news-page">
       <article className="news-article">
@@ -44,8 +47,34 @@ export default async function AktualnoscPage({ params }: Props) {
           {formatAktualnoscDate(post.date)}
         </time>
         <h1 className="news-article__title">{post.title}</h1>
-        <div className="news-article__body">
-          {renderSimpleMarkdown(post.body)}
+
+        <div
+          className={
+            hasImage
+              ? "news-article__layout"
+              : "news-article__layout news-article__layout--text"
+          }
+        >
+          {hasImage ? (
+            <figure className="news-article__figure">
+              <Image
+                src={post.image}
+                alt=""
+                width={1200}
+                height={900}
+                className="news-article__img"
+                sizes="(max-width: 900px) 92vw, 420px"
+                priority
+                unoptimized={
+                  post.image.startsWith("/api/") ||
+                  post.image.startsWith("http")
+                }
+              />
+            </figure>
+          ) : null}
+          <div className="news-article__body">
+            {renderSimpleMarkdown(post.body)}
+          </div>
         </div>
       </article>
     </main>
