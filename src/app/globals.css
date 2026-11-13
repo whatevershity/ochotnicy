@@ -1614,8 +1614,28 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 }
 
 .news-page__inner--list {
-  max-width: 72rem;
-  padding-inline: clamp(1.15rem, 3vw, 2.35rem);
+  max-width: 84rem;
+  padding-inline: clamp(1.15rem, 3vw, 2.5rem);
+}
+
+/* Archiwum: te same karty co na głównej, 3 w rzędzie, nieco szersze */
+.news__grid--archive {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.4vw, 1.15rem);
+}
+
+.news__grid--archive .news__card-inner {
+  padding: clamp(0.65rem, 1.25vw, 0.9rem);
+  padding-bottom: clamp(0.85rem, 1.5vw, 1.1rem);
+  gap: 0.65rem;
+}
+
+.news__grid--archive .news__thumb {
+  border-radius: 1.05rem;
+}
+
+.news__grid--archive .news__card-title {
+  font-size: clamp(1.12rem, 1.55vw, 1.32rem);
 }
 
 .news-page__back {
@@ -2049,10 +2069,18 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   .news__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .news__grid--archive {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 560px) {
   .news__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .news__grid--archive {
     grid-template-columns: 1fr;
   }
 }

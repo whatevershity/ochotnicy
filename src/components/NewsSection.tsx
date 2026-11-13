@@ -1,10 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  formatAktualnoscDate,
-  getPagedAktualnosci,
-  type Aktualnosc,
-} from "@/lib/aktualnosci";
+import { NewsPostCard } from "@/components/NewsPostCard";
+import { getPagedAktualnosci } from "@/lib/aktualnosci";
 
 /** 7 aktualności + 1 stały artykuł = 8 kart (2 rzędy × 4), jak wcześniej. */
 const HOME_COUNT = 7;
@@ -22,83 +19,6 @@ const PINNED_ARTICLE = {
 
 /** 0-based index w siatce 4 kolumn: 3. kolumna = 2 */
 const PINNED_SLOT = 2;
-
-/** Długość opisu jak na karcie artykułu — bez ucinania w pół zdania. */
-const EXCERPT_TARGET = PINNED_ARTICLE.excerpt.length;
-
-function shortenExcerpt(text: string, target = EXCERPT_TARGET): string {
-  const clean = text.replace(/\s+/g, " ").trim();
-  if (clean.length <= target + 12) {
-    return clean.replace(/\u2026|\.{3}\s*$/, "").trim();
-  }
-
-  const slice = clean.slice(0, target + 24);
-  const sentenceEnds = [...slice.matchAll(/[.!?](?=\s|$)/g)];
-  if (sentenceEnds.length > 0) {
-    const last = sentenceEnds[sentenceEnds.length - 1];
-    const end = (last.index ?? 0) + 1;
-    if (end >= Math.floor(target * 0.55)) {
-      return slice.slice(0, end).trim();
-    }
-  }
-
-  const wordBreak = slice.lastIndexOf(" ");
-  if (wordBreak > Math.floor(target * 0.55)) {
-    return `${slice.slice(0, wordBreak).replace(/[.,;:–—-]+$/, "").trim()}…`;
-  }
-
-  return `${slice.trim()}…`;
-}
-
-function hasContinuation(post: Aktualnosc, shown: string): boolean {
-  const body = post.body.replace(/\s+/g, " ").trim();
-  const full = post.excerpt.replace(/\s+/g, " ").trim();
-  if (shown.length < full.length - 8) return true;
-  if (!body) return /…|\.\.\.\s*$/.test(full);
-  if (/…|\.\.\.\s*$/.test(full)) return true;
-  return body.length > full.length + 24;
-}
-
-function NewsCard({ post }: { post: Aktualnosc }) {
-  const excerpt = shortenExcerpt(post.excerpt);
-  const more = hasContinuation(post, excerpt);
-
-  return (
-    <li className="news__card">
-      <article className="news__card-inner">
-        <Link
-          href={`/aktualnosci/${post.slug}`}
-          className="news__thumb"
-          tabIndex={-1}
-          aria-hidden
-        >
-          <Image
-            src={post.image}
-            alt=""
-            fill
-            className="news__thumb-img"
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-            unoptimized={
-              post.image.startsWith("/api/") || post.image.startsWith("http")
-            }
-          />
-        </Link>
-        <time className="news__date" dateTime={post.date}>
-          {formatAktualnoscDate(post.date)}
-        </time>
-        <h3 className="news__card-title">
-          <Link href={`/aktualnosci/${post.slug}`}>{post.title}</Link>
-        </h3>
-        <p className="news__excerpt">{excerpt}</p>
-        {more ? (
-          <Link href={`/aktualnosci/${post.slug}`} className="news__more-inline">
-            czytaj dalej
-          </Link>
-        ) : null}
-      </article>
-    </li>
-  );
-}
 
 /**
  * Sekcja 4 — 8 aktualności w siatce 4 kolumn;
@@ -132,7 +52,7 @@ export async function NewsSection() {
         ) : (
           <ul className="news__grid">
             {before.map((post) => (
-              <NewsCard key={post.slug} post={post} />
+              <NewsPostCard key={post.slug} post={post} />
             ))}
 
             <li className="news__card news__card--feature news__card--pinned">
@@ -179,7 +99,7 @@ export async function NewsSection() {
             </li>
 
             {after.map((post) => (
-              <NewsCard key={post.slug} post={post} />
+              <NewsPostCard key={post.slug} post={post} />
             ))}
           </ul>
         )}
