@@ -1118,7 +1118,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     transform: none;
     width: clamp(6.75rem, 28vw, 8.25rem);
     height: clamp(6.75rem, 28vw, 8.25rem);
-    margin: -1.35rem 0 3.25rem;
+    margin: -3.25rem 0 3.25rem;
     opacity: 0.95;
   }
 
