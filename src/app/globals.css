@@ -436,31 +436,41 @@ body:has(.manifest) .site-menu {
   gap: 0.85rem;
 }
 
-.site-menu__burger {
-  appearance: none;
-  display: inline-flex;
+.site-menu__burger.ow-btn {
+  width: 2.55rem;
+  min-height: 2.55rem;
+  height: 2.55rem;
+  margin: 0;
+  padding: 0.55rem;
+  border-radius: 999px;
+}
+
+.site-menu__burger-icon {
+  display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 0.28rem;
-  width: 2.35rem;
-  height: 2.35rem;
-  margin: 0;
-  padding: 0.45rem;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: 0.35rem;
-  background: transparent;
-  cursor: pointer;
+  width: 100%;
+  height: 100%;
 }
 
 .site-menu__burger-line {
   display: block;
   width: 100%;
   height: 1.5px;
-  background: #fff;
+  background: var(--ow-accent);
   transition:
-    transform 0.2s ease,
-    opacity 0.2s ease;
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   transform-origin: center;
+}
+
+.site-menu__burger.ow-btn--sweep:hover .site-menu__burger-line,
+.site-menu__burger.ow-btn--sweep:focus .site-menu__burger-line,
+.site-menu__burger.ow-btn--sweep:focus-visible .site-menu__burger-line,
+.site-menu__burger.ow-btn--sweep:active .site-menu__burger-line {
+  background: #fff;
 }
 
 .site-menu.is-open .site-menu__burger-line:nth-child(1) {
@@ -473,11 +483,6 @@ body:has(.manifest) .site-menu {
 
 .site-menu.is-open .site-menu__burger-line:nth-child(3) {
   transform: translateY(-5px) rotate(-45deg);
-}
-
-.site-menu__burger:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 3px;
 }
 
 .site-menu__panel {
@@ -545,12 +550,6 @@ body:has(.manifest) .site-menu {
     pointer-events: auto;
   }
 
-  .site-menu__burger,
-  .lang-toggle {
-    background: var(--ow-accent);
-    border-color: #fff;
-  }
-
   /* Na mobile otwarte menu zawsze nad treścią (także na stronie z hero) */
   body:has(.manifest) .site-menu.is-open,
   .site-menu.is-open {
@@ -577,39 +576,17 @@ body:has(.manifest) .site-menu {
   }
 }
 
-.lang-toggle {
-  appearance: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 2.15rem;
-  height: 1.7rem;
+.lang-toggle.ow-btn {
+  min-width: 2.55rem;
+  min-height: 2.55rem;
+  height: 2.55rem;
   margin: 0;
-  padding: 0 0.45rem;
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  border-radius: 0.35rem;
-  background: transparent;
-  cursor: pointer;
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
-  font-size: 0.72rem;
-  font-weight: 600;
+  padding: 0 0.7rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #fff;
   line-height: 1;
-  transition:
-    background 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.lang-toggle:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: #fff;
-}
-
-.lang-toggle:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 3px;
 }
 
 /* —— Stopka: granat + grid kolumn (zgrabnie, do lewej) —— */

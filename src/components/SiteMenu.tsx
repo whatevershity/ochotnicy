@@ -76,15 +76,17 @@ export function SiteMenu() {
           <LangToggle />
           <button
             type="button"
-            className="site-menu__burger"
+            className="ow-btn ow-btn--sweep site-menu__burger"
             aria-expanded={open}
             aria-controls={panelId}
             aria-label={open ? "Zamknij menu" : "Otwórz menu"}
             onClick={() => setOpen((v) => !v)}
           >
-            <span className="site-menu__burger-line" aria-hidden />
-            <span className="site-menu__burger-line" aria-hidden />
-            <span className="site-menu__burger-line" aria-hidden />
+            <span className="ow-btn__label site-menu__burger-icon" aria-hidden>
+              <span className="site-menu__burger-line" />
+              <span className="site-menu__burger-line" />
+              <span className="site-menu__burger-line" />
+            </span>
           </button>
         </div>
       </div>

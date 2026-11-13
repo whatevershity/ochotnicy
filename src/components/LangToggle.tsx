@@ -27,11 +27,11 @@ export function LangToggle() {
   return (
     <button
       type="button"
-      className="lang-toggle"
+      className="ow-btn ow-btn--sweep lang-toggle"
       aria-label={lang === "pl" ? "Switch to English" : "Przełącz na polski"}
       onClick={switchLang}
     >
-      {label}
+      <span className="ow-btn__label">{label}</span>
     </button>
   );
 }
