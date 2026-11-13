@@ -1017,8 +1017,8 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 .dabrow__aside-wrap {
   position: relative;
   width: 100%;
-  max-width: 34rem;
-  margin: 0 0 0 34%;
+  max-width: 36rem;
+  margin: 0 0 0 22%;
   align-self: flex-start;
   overflow: visible;
 }
@@ -1026,10 +1026,10 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 .dabrow__obrys {
   position: absolute;
   z-index: 0;
-  right: -18%;
-  top: 42%;
-  transform: translateY(-50%);
-  width: min(58%, 15.5rem);
+  left: 42%;
+  top: -8%;
+  bottom: -6%;
+  width: min(78%, 22rem);
   height: auto;
   pointer-events: none;
   user-select: none;
@@ -1038,10 +1038,11 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 .dabrow__obrys-img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  min-height: 22rem;
   object-fit: contain;
   object-position: center top;
-  opacity: 0.22;
+  opacity: 0.16;
   filter: brightness(0);
 }
 
@@ -1301,9 +1302,9 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   }
 
   .dabrow__obrys {
-    right: -8%;
-    width: min(42%, 11rem);
-    opacity: 0.9;
+    left: 48%;
+    width: min(62%, 16rem);
+    top: -4%;
   }
 
   .dabrow__aside {
