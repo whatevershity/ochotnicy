@@ -117,10 +117,10 @@ export function SiteMenu() {
             <li key={item.href}>
               <a
                 href={item.href}
-                className={`ow-btn ow-btn--sweep site-menu__panel-link site-menu__panel-link--${item.tracking}`}
+                className={`site-menu__panel-link site-menu__panel-link--${item.tracking}`}
                 onClick={() => setOpen(false)}
               >
-                <span className="ow-btn__label">{item.label}</span>
+                {item.label}
               </a>
             </li>
           ))}

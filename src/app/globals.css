@@ -552,11 +552,11 @@ body:has(.manifest) .site-menu {
     position: fixed;
     inset: 0;
     z-index: 1;
-    background: rgba(1, 22, 39, 0.18);
+    background: rgba(1, 22, 39, 0.22);
     pointer-events: auto;
   }
 
-  /* Pełna szerokość — paski jak Projekty */
+  /* Pełna szerokość, czerwone tło jak na początku */
   .site-menu.is-open .site-menu__panel {
     display: block;
     position: fixed;
@@ -565,8 +565,8 @@ body:has(.manifest) .site-menu {
     right: 0;
     z-index: 2;
     margin: 0;
-    padding: 4.1rem 0 0;
-    background: transparent;
+    padding: 4.1rem 0 0.35rem;
+    background: var(--ow-accent);
     border: 0;
     pointer-events: auto;
     animation: site-menu-drop 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -576,7 +576,7 @@ body:has(.manifest) .site-menu {
     display: flex;
     flex-direction: column;
     width: 100%;
-    border-top: 3px solid var(--ow-accent);
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
   }
 
   .site-menu__panel-list li {
@@ -586,21 +586,20 @@ body:has(.manifest) .site-menu {
   }
 
   .site-menu__panel-list li + li {
-    border-top: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
   }
 
-  .site-menu__panel-link.ow-btn {
+  .site-menu__panel-link {
     display: flex;
     align-items: center;
     justify-content: center;
     width: 100%;
-    max-width: none;
-    min-height: 4.75rem;
+    box-sizing: border-box;
+    min-height: 4.5rem;
     margin: 0;
-    padding: 1.25rem 1.1rem;
+    padding: 1.15rem 1.1rem;
     border: 0;
-    border-bottom: 3px solid var(--ow-accent);
-    border-radius: 0;
+    background: transparent;
     font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
     font-size: clamp(1.35rem, 5.5vw, 1.75rem);
     font-weight: 700;
@@ -608,6 +607,9 @@ body:has(.manifest) .site-menu {
     line-height: 1.1;
     text-transform: uppercase;
     text-align: center;
+    text-decoration: none;
+    color: #fff;
+    transition: background 0.25s ease;
   }
 
   .site-menu__panel-link--normal {
@@ -622,12 +624,11 @@ body:has(.manifest) .site-menu {
     letter-spacing: 0.42em;
   }
 
-  .site-menu__panel-link.ow-btn--sweep:hover,
-  .site-menu__panel-link.ow-btn--sweep:focus,
-  .site-menu__panel-link.ow-btn--sweep:focus-visible,
-  .site-menu__panel-link.ow-btn--sweep:active {
-    border-color: transparent;
-    border-bottom-color: #fafaf7;
+  .site-menu__panel-link:hover,
+  .site-menu__panel-link:focus-visible {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    text-decoration: none;
   }
 }
 
