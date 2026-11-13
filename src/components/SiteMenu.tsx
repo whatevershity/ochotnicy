@@ -23,10 +23,8 @@ export function SiteMenu() {
       if (e.key === "Escape") setOpen(false);
     };
     document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
     };
   }, [open]);
 
@@ -90,6 +88,15 @@ export function SiteMenu() {
           </button>
         </div>
       </div>
+
+      <button
+        type="button"
+        className="site-menu__scrim"
+        aria-label="Zamknij menu"
+        tabIndex={open ? 0 : -1}
+        hidden={!open}
+        onClick={() => setOpen(false)}
+      />
 
       <div
         id={panelId}
