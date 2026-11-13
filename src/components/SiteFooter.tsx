@@ -62,16 +62,24 @@ function MediaIcon({ name }: { name: (typeof MEDIA)[number]["icon"] }) {
 
 const FRIENDS = [
   {
-    href: "https://www.brigadasinternacionales.org/",
-    label: "AABI — Hiszpania",
+    href: "https://www.facebook.com/przywrocmypamiecopatronachwykletych",
+    label: "Przywróćmy pamięć o Patronach Wyklętych",
   },
   {
-    href: "https://www.international-brigades.org.uk/",
-    label: "IBMT — Wielka Brytania",
+    href: "https://www.facebook.com/pg/RazemwWarszawie/",
+    label: "Partia Razem – Okręg Warszawski",
   },
   {
-    href: "https://alba-valb.org/",
-    label: "ALBA — USA",
+    href: "https://www.facebook.com/warkomsrod",
+    label: "Inicjatywa Pracownicza Warszawska",
+  },
+  {
+    href: "https://www.facebook.com/slaskzbuntowany/",
+    label: "Zbuntowany Śląsk",
+  },
+  {
+    href: "http://www.a-filmfest.org",
+    label: "Anarchistyczny Festiwal Filmowy",
   },
 ] as const;
 
@@ -119,7 +127,7 @@ export function SiteFooter() {
             </div>
 
             <div className="site-footer__col site-footer__col--quiet">
-              <p className="site-footer__col-name">Przyjaciele</p>
+              <p className="site-footer__col-name">Zaprzyjaźnione organizacje</p>
               <hr className="site-footer__rule" aria-hidden />
               <ul className="site-footer__links site-footer__links--quiet">
                 {FRIENDS.map((item) => (
