@@ -1933,7 +1933,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   background-image: url("/brand/projekty-tlo.jpg");
   background-size: cover;
   background-position: center 42%;
-  background-attachment: fixed;
+  background-attachment: scroll;
   background-repeat: no-repeat;
 }
 
@@ -1960,6 +1960,25 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   gap: clamp(1.25rem, 2.5vw, 2rem);
   align-items: start;
+}
+
+.projekty__feature-wrap {
+  min-width: 0;
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.projekty__feature-wrap.is-out {
+  opacity: 0;
+  transform: translateY(0.35rem);
+}
+
+.projekty__feature-wrap.is-in {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .projekty__feature {

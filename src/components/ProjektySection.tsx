@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { PROJEKTY, PROJEKTY_DEFAULT_ID, type Projekt } from "@/lib/projekty";
 import { renderInlineMarkdown } from "@/lib/simple-markdown";
 
@@ -47,7 +47,7 @@ function FeaturePanel({ project }: { project: Projekt }) {
   const [lead, ...rest] = project.body;
 
   return (
-    <div className="projekty__feature">
+    <div className="projekty__feature" key={project.id}>
       <div className="projekty__feature-media">
         <ProjectMedia
           project={project}
@@ -92,16 +92,19 @@ function FeaturePanel({ project }: { project: Projekt }) {
 
 function ThumbCard({
   project,
+  active,
   onSelect,
 }: {
   project: Projekt;
+  active: boolean;
   onSelect: () => void;
 }) {
   return (
     <button
       type="button"
-      className="projekty__thumb"
+      className={`projekty__thumb${active ? " is-active" : ""}`}
       onClick={onSelect}
+      aria-pressed={active}
       aria-label={`Pokaż projekt: ${project.title}`}
     >
       <span className="projekty__thumb-media">
@@ -118,21 +121,26 @@ function ThumbCard({
 }
 
 /**
- * Projekty — duże zdjęcie + opis w stylu wpisu,
- * obok miniatury; klik zamienia wyróżnienie.
+ * Projekty — duże zdjęcie + opis; miniatury bez przetasowania listy.
  */
 export function ProjektySection() {
   const [activeId, setActiveId] = useState(PROJEKTY_DEFAULT_ID);
+  const [fade, setFade] = useState(true);
 
-  const active = useMemo(
-    () => PROJEKTY.find((p) => p.id === activeId) ?? PROJEKTY[0],
-    [activeId],
-  );
+  const active = PROJEKTY.find((p) => p.id === activeId) ?? PROJEKTY[0];
 
-  const thumbs = useMemo(
-    () => PROJEKTY.filter((p) => p.id !== active.id),
-    [active.id],
-  );
+  function selectProject(id: string) {
+    if (id === activeId) return;
+    setFade(false);
+    window.setTimeout(() => {
+      setActiveId(id);
+      setFade(true);
+    }, 140);
+  }
+
+  useEffect(() => {
+    setFade(true);
+  }, []);
 
   return (
     <section id="projekty" aria-labelledby="projekty-heading" className="projekty">
@@ -150,15 +158,20 @@ export function ProjektySection() {
         </header>
 
         <div className="projekty__stage">
-          <FeaturePanel project={active} />
+          <div
+            className={`projekty__feature-wrap${fade ? " is-in" : " is-out"}`}
+          >
+            <FeaturePanel project={active} />
+          </div>
 
           <aside className="projekty__side">
             <div className="projekty__thumbs">
-              {thumbs.map((project) => (
+              {PROJEKTY.map((project) => (
                 <ThumbCard
                   key={project.id}
                   project={project}
-                  onSelect={() => setActiveId(project.id)}
+                  active={project.id === active.id}
+                  onSelect={() => selectProject(project.id)}
                 />
               ))}
             </div>
