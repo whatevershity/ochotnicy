@@ -1,6 +1,6 @@
 /**
- * Sekcja darowizn — treść ze
- * https://www.ochotnicywolnosci.org/kontakt/
+ * Sekcja darowizn — czytelna dla osób starszych.
+ * Dane ze https://www.ochotnicywolnosci.org/kontakt/
  */
 export function DarowiznySection() {
   return (
@@ -18,52 +18,57 @@ export function DarowiznySection() {
           </div>
         </header>
 
-        <div className="darowizny__layout">
-          <p className="darowizny__lead">
-            Jeśli chcesz wesprzeć naszą pracę na rzecz pamięci o Dąbrowszczakach,
-            możesz przekazać darowiznę na działalność statutową Stowarzyszenia.
-          </p>
-
-          <div className="darowizny__card">
-            <p className="darowizny__org">Stowarzyszenie Ochotnicy Wolności</p>
-
-            <dl className="darowizny__facts">
-              <div className="darowizny__fact">
-                <dt>Numer konta</dt>
-                <dd>
-                  <span className="darowizny__account">
-                    79&nbsp;1750&nbsp;0012&nbsp;0000&nbsp;0000&nbsp;3781&nbsp;8399
-                  </span>
-                </dd>
-              </div>
-              <div className="darowizny__fact">
-                <dt>IBAN</dt>
-                <dd>
-                  <span className="darowizny__account">
-                    PL79&nbsp;1750&nbsp;0012&nbsp;0000&nbsp;0000&nbsp;3781&nbsp;8399
-                  </span>
-                </dd>
-              </div>
-              <div className="darowizny__fact">
-                <dt>BIC (SWIFT)</dt>
-                <dd>PPABPLPKXXX</dd>
-              </div>
-              <div className="darowizny__fact">
-                <dt>Bank</dt>
-                <dd>
-                  BNP Paribas Bank Polska S.A.
-                  <br />
-                  Kasprzaka 2
-                  <br />
-                  01-211 Warszawa
-                </dd>
-              </div>
-            </dl>
-
-            <p className="darowizny__note">
-              Prosimy o zawarcie w tytule przelewu słowa „Darowizna”.
+        <div className="darowizny__stage">
+          <div className="darowizny__intro">
+            <p className="darowizny__eyebrow">Wsparcie stowarzyszenia</p>
+            <p className="darowizny__lead">
+              Każda wpłata pomaga nam dbać o pamięć o Dąbrowszczakach —
+              o dokumentach, uroczystościach i codziennej pracy Stowarzyszenia.
+            </p>
+            <p className="darowizny__hint">
+              Przelew na konto poniżej. W tytule wpisz słowo{" "}
+              <strong>„Darowizna”</strong>.
             </p>
           </div>
+
+          <aside className="darowizny__panel" aria-label="Dane do przelewu">
+            <p className="darowizny__panel-title">Dane do przelewu</p>
+            <p className="darowizny__org">Stowarzyszenie Ochotnicy Wolności</p>
+
+            <div className="darowizny__field">
+              <p className="darowizny__label">Numer konta</p>
+              <p className="darowizny__value darowizny__value--account">
+                79&nbsp;1750&nbsp;0012&nbsp;0000&nbsp;0000&nbsp;3781&nbsp;8399
+              </p>
+            </div>
+
+            <div className="darowizny__field">
+              <p className="darowizny__label">IBAN</p>
+              <p className="darowizny__value darowizny__value--account">
+                PL79&nbsp;1750&nbsp;0012&nbsp;0000&nbsp;0000&nbsp;3781&nbsp;8399
+              </p>
+            </div>
+
+            <div className="darowizny__row">
+              <div className="darowizny__field">
+                <p className="darowizny__label">BIC (SWIFT)</p>
+                <p className="darowizny__value">PPABPLPKXXX</p>
+              </div>
+              <div className="darowizny__field">
+                <p className="darowizny__label">Bank</p>
+                <p className="darowizny__value">
+                  BNP Paribas Bank Polska S.A.
+                  <span className="darowizny__sub">
+                    Kasprzaka 2, 01-211 Warszawa
+                  </span>
+                </p>
+              </div>
+            </div>
+
+            <p className="darowizny__callout">
+              W tytule przelewu napisz: <strong>Darowizna</strong>
+            </p>
+          </aside>
         </div>
       </div>
     </section>
