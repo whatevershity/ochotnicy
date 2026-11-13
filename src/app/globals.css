@@ -1144,8 +1144,8 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 .historia__bg-shade {
   position: absolute;
   inset: 0;
-  /* ~92% — mniej jasnych prześwitów fotografii pod tekstem */
-  background: rgba(15, 28, 46, 0.92);
+  /* jaśniej — widać więcej tła, tekst nadal czytelny */
+  background: rgba(15, 28, 46, 0.78);
 }
 
 .historia__inner {
@@ -1546,7 +1546,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 .projekty__bg-shade {
   position: absolute;
   inset: 0;
-  background: rgba(15, 28, 46, 0.9);
+  background: rgba(15, 28, 46, 0.78);
 }
 
 .projekty__inner {
