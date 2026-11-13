@@ -8,8 +8,11 @@ import {
   type Aktualnosc,
 } from "@/lib/aktualnosci";
 
-/** Karty na home w każdej zakładce (2 rzędy × 3). */
+/** Karty na home w każdej zakładce (desktop: 2 rzędy × 3). */
 const HOME_COUNT = 6;
+
+/** Na telefonie: 3 w każdej sekcji. */
+const HOME_MOBILE_COUNT = 3;
 
 /** Stały baner artykułu zewnętrznego — w zakładce Artykuły. */
 const PINNED_ARTICLE = {
@@ -91,18 +94,20 @@ function HomeGrid({
 }
 
 /**
- * Sekcja home — zakładki Aktualności / Artykuły jak na /aktualnosci.
+ * Sekcja home — desktop: zakładki; telefon: Aktualności → Artykuły osobno.
  */
 export async function NewsSection() {
   const all = (await getPagedAktualnosci()).filter(
     (p) => p.slug !== "wpis-z-panelu",
   );
-  const aktualnosci = all
-    .filter((p) => !isArtykulyKind(p.kind))
-    .slice(0, HOME_COUNT);
-  const artykuly = all
-    .filter((p) => isArtykulyKind(p.kind))
-    .slice(0, HOME_COUNT - 1);
+  const aktualnosciAll = all.filter((p) => !isArtykulyKind(p.kind));
+  const artykulyAll = all.filter((p) => isArtykulyKind(p.kind));
+
+  const aktualnosci = aktualnosciAll.slice(0, HOME_COUNT);
+  const artykuly = artykulyAll.slice(0, HOME_COUNT - 1);
+
+  const aktualnosciMobile = aktualnosciAll.slice(0, HOME_MOBILE_COUNT);
+  const artykulyMobile = artykulyAll.slice(0, HOME_MOBILE_COUNT - 1);
 
   return (
     <section
@@ -111,27 +116,76 @@ export async function NewsSection() {
       className="news"
     >
       <div className="news__inner">
-        <AktualnosciTabs
-          panelAktualnosci={
+        <div className="news__desktop">
+          <AktualnosciTabs
+            panelAktualnosci={
+              <HomeGrid
+                posts={aktualnosci}
+                emptyLabel="Brak aktualności. Dodaj wpis w panelu /admin."
+              />
+            }
+            panelArtykuly={
+              <HomeGrid
+                posts={artykuly}
+                emptyLabel="Brak artykułów."
+                prependPinned
+              />
+            }
+          />
+
+          <p className="news__more">
+            <Link href="/aktualnosci" className="news__more-link">
+              Zobacz wszystkie
+            </Link>
+          </p>
+        </div>
+
+        <div className="news__mobile">
+          <section className="news__block" aria-labelledby="news-mobile-akt">
+            <header className="home-head">
+              <div className="home-head__bar">
+                <h2 id="news-mobile-akt" className="home-head__title">
+                  Aktualności
+                </h2>
+              </div>
+            </header>
             <HomeGrid
-              posts={aktualnosci}
+              posts={aktualnosciMobile}
               emptyLabel="Brak aktualności. Dodaj wpis w panelu /admin."
             />
-          }
-          panelArtykuly={
+            <p className="news__more">
+              <Link
+                href="/aktualnosci#aktualnosci"
+                className="news__more-link"
+              >
+                Zobacz więcej
+              </Link>
+            </p>
+          </section>
+
+          <section
+            className="news__block news__block--artykuly"
+            aria-labelledby="news-mobile-art"
+          >
+            <header className="home-head">
+              <div className="home-head__bar">
+                <h2 id="news-mobile-art" className="home-head__title">
+                  Artykuły
+                </h2>
+              </div>
+            </header>
             <HomeGrid
-              posts={artykuly}
+              posts={artykulyMobile}
               emptyLabel="Brak artykułów."
               prependPinned
             />
-          }
-        />
-
-        <p className="news__more">
-          <Link href="/aktualnosci" className="news__more-link">
-            Zobacz wszystkie
-          </Link>
-        </p>
+            <p className="news__more">
+              <Link href="/aktualnosci#artykuly" className="news__more-link">
+                Zobacz więcej
+              </Link>
+            </p>
+          </section>
+        </div>
       </div>
     </section>
   );
