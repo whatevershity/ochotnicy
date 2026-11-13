@@ -473,7 +473,7 @@ body:has(.manifest) .site-menu {
   display: none;
   border-top: 1px solid rgba(255, 255, 255, 0.18);
   background: color-mix(in srgb, var(--ow-accent) 92%, #000);
-  padding: 0.85rem 1.15rem 1.25rem;
+  padding: 0.35rem 0 0.55rem;
 }
 
 .site-menu.is-open .site-menu__panel {
@@ -492,7 +492,8 @@ body:has(.manifest) .site-menu {
 
 .site-menu__panel-link {
   display: block;
-  padding: 1.05rem 0.15rem;
+  width: 100%;
+  padding: 1.05rem 1.15rem;
   font-family: var(--font-montserrat), "Montserrat", sans-serif;
   font-size: 1.05rem;
   font-weight: 500;
@@ -500,12 +501,14 @@ body:has(.manifest) .site-menu {
   text-transform: uppercase;
   text-decoration: none;
   color: #fff;
+  background: transparent;
+  transition: background 0.18s ease;
 }
 
 .site-menu__panel-link:hover,
 .site-menu__panel-link:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 0.22em;
+  background: color-mix(in srgb, #fff 14%, transparent);
+  text-decoration: none;
 }
 
 @media (max-width: 820px) {
