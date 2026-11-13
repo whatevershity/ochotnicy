@@ -63,7 +63,7 @@ type NewsPostCardProps = {
  */
 export function NewsPostCard({
   post,
-  sizes = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw",
+  sizes = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw",
   headingLevel = "h3",
 }: NewsPostCardProps) {
   const isArtykul = post.kind === "artykul";

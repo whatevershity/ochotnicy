@@ -3,8 +3,8 @@ import Link from "next/link";
 import { NewsPostCard } from "@/components/NewsPostCard";
 import { getPagedAktualnosci } from "@/lib/aktualnosci";
 
-/** 7 aktualności + 1 stały artykuł = 8 kart (2 rzędy × 4), jak wcześniej. */
-const HOME_COUNT = 7;
+/** 5 aktualności + 1 stały artykuł = 6 kart (2 rzędy × 3). */
+const HOME_COUNT = 5;
 
 /** Stały baner artykułu — zawsze w 3. kolumnie pierwszego rzędu. */
 const PINNED_ARTICLE = {
@@ -17,11 +17,11 @@ const PINNED_ARTICLE = {
   linkLabel: "tygodnikprzeglad.pl",
 } as const;
 
-/** 0-based index w siatce 4 kolumn: 3. kolumna = 2 */
+/** 0-based index w siatce 3 kolumn: 3. kolumna = 2 */
 const PINNED_SLOT = 2;
 
 /**
- * Sekcja 4 — 8 aktualności w siatce 4 kolumn;
+ * Sekcja 4 — 6 aktualności w siatce 3 kolumn;
  * stały artykuł wstawiony w 3. kolumnie pierwszego rzędu.
  */
 export async function NewsSection() {
@@ -52,7 +52,11 @@ export async function NewsSection() {
         ) : (
           <ul className="news__grid">
             {before.map((post) => (
-              <NewsPostCard key={post.slug} post={post} />
+              <NewsPostCard
+                key={post.slug}
+                post={post}
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              />
             ))}
 
             <li className="news__card news__card--feature news__card--pinned">
@@ -70,7 +74,7 @@ export async function NewsSection() {
                     alt=""
                     fill
                     className="news__thumb-img"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
                 </a>
                 <p className="news__date news__date--kind">Artykuł</p>
@@ -99,7 +103,11 @@ export async function NewsSection() {
             </li>
 
             {after.map((post) => (
-              <NewsPostCard key={post.slug} post={post} />
+              <NewsPostCard
+                key={post.slug}
+                post={post}
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              />
             ))}
           </ul>
         )}
