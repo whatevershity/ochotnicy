@@ -1664,10 +1664,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   }
 
   .dabrow__label {
-    position: static;
-    transform: none;
-    margin: 0 0 0.55rem;
-    font-size: 0.78rem;
+    display: none;
   }
 
   .dabrow__aside-wrap {
@@ -1703,10 +1700,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   }
 
   .historia__label {
-    float: none;
-    display: block;
-    height: auto;
-    margin: 0 0 0.65rem;
+    display: none;
   }
 
   .historia {
