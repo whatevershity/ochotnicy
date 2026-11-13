@@ -1900,10 +1900,10 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   text-wrap: pretty;
 }
 
-/* Wypukła, pozioma karta z danymi */
+/* Wypukła, pozioma karta: dane + zdjęcie tej samej wysokości */
 .darowizny__card {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(12rem, 0.7fr);
+  grid-template-columns: minmax(0, 1.35fr) minmax(18rem, 26rem);
   align-items: stretch;
   gap: 0;
   width: 100%;
@@ -2006,34 +2006,32 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   color: var(--ow-text);
 }
 
-.darowizny__card-side {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: clamp(1.25rem, 2.5vw, 1.75rem);
-  background: color-mix(in srgb, var(--ow-accent-dark) 7%, #fff);
-  border-left: 1px solid color-mix(in srgb, var(--ow-accent-dark) 16%, transparent);
-}
-
 .darowizny__callout {
-  margin: 0;
-  max-width: 14rem;
+  margin: 1.75rem 0 0;
+  padding: 0.95rem 1.1rem;
+  background: color-mix(in srgb, var(--ow-accent-dark) 8%, #fff);
+  border: 1px solid color-mix(in srgb, var(--ow-accent-dark) 20%, transparent);
+  border-radius: 0.55rem;
   font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
-  font-size: clamp(1.05rem, 1.4vw, 1.18rem);
+  font-size: clamp(1.02rem, 1.3vw, 1.12rem);
   line-height: 1.45;
   color: #1f2937;
-  text-align: center;
-  text-wrap: balance;
 }
 
 .darowizny__callout strong {
-  display: block;
-  margin-top: 0.45rem;
-  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(1.55rem, 2.2vw, 1.9rem);
   font-weight: 700;
-  letter-spacing: 0.02em;
   color: var(--ow-accent-dark);
+}
+
+.darowizny__card-media {
+  position: relative;
+  min-height: 100%;
+  background: #d8d2c8;
+}
+
+.darowizny__photo {
+  object-fit: cover;
+  object-position: center 20%;
 }
 
 @media (max-width: 900px) {
@@ -2041,13 +2039,9 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     grid-template-columns: 1fr;
   }
 
-  .darowizny__card-side {
-    border-left: none;
-    border-top: 1px solid color-mix(in srgb, var(--ow-accent-dark) 16%, transparent);
-  }
-
-  .darowizny__callout {
-    max-width: none;
+  .darowizny__card-media {
+    min-height: 14rem;
+    aspect-ratio: 421 / 334;
   }
 }
 
