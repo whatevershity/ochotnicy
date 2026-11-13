@@ -799,17 +799,22 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 }
 
 .dabrow__lead-block {
+  --lead-size: 28px;
+  --lead-lh: 1.35;
   position: relative;
   width: 100%;
-  max-width: 540px;
-  margin: 0;
+  max-width: calc(540px + 4ch);
+  margin: 0 0 0 -4ch;
   align-self: flex-start;
   text-align: left;
 }
 
 .dabrow__label {
-  display: block;
-  margin: 0 0 0.75rem;
+  position: absolute;
+  left: 0;
+  top: calc(var(--lead-size) * var(--lead-lh) * 0.5);
+  margin: 0;
+  transform: translateY(-50%);
   font-family: var(--font-montserrat), "Montserrat", sans-serif;
   font-size: clamp(0.65rem, 1vw, 0.75rem);
   font-weight: 500;
@@ -821,11 +826,11 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
 .dabrow__lead {
   margin: 0;
-  text-indent: 0;
+  text-indent: 4ch;
   font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  font-size: 28px;
+  font-size: var(--lead-size);
   font-weight: 500;
-  line-height: 1.35;
+  line-height: var(--lead-lh);
   letter-spacing: 0.01em;
   color: #181818;
   text-align: left;
@@ -1086,8 +1091,9 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     padding-inline: clamp(1.25rem, 5vw, 2rem);
   }
 
-  .dabrow__lead {
-    font-size: clamp(1.35rem, 5.5vw, 1.75rem);
+  .dabrow__lead-block {
+    --lead-size: clamp(1.35rem, 5.5vw, 1.75rem);
+    max-width: calc(100% + 4ch);
   }
 
   .dabrow__aside {
