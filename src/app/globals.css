@@ -483,7 +483,7 @@ body:has(.manifest) .site-menu {
 
 .site-footer__cols {
   display: grid;
-  grid-template-columns: minmax(8.5rem, 0.45fr) minmax(16.5rem, 1.15fr) minmax(16.5rem, 1.15fr);
+  grid-template-columns: minmax(8.5rem, 0.4fr) repeat(2, minmax(18rem, 1fr));
   column-gap: clamp(1.25rem, 2.8vw, 2.5rem);
   row-gap: clamp(2rem, 4vw, 2.75rem);
   align-items: start;
@@ -733,7 +733,7 @@ body:has(.manifest) .site-menu {
   }
 
   .site-footer__cols {
-    grid-template-columns: minmax(0, 0.45fr) minmax(0, 1.15fr) minmax(0, 1.15fr);
+    grid-template-columns: minmax(0, 0.4fr) repeat(2, minmax(0, 1fr));
   }
 }
 
