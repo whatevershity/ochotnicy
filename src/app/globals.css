@@ -1481,6 +1481,11 @@ body {
   padding-inline: 0.15rem;
 }
 
+.news__date--kind {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
 .news__card-title,
 .news__excerpt,
 .news__ext {
