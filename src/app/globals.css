@@ -1965,8 +1965,8 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     justify-content: center;
     width: 100%;
     box-sizing: border-box;
-    min-height: 4.25rem;
-    padding: 1.05rem 1.25rem;
+    min-height: 5.15rem;
+    padding: 1.35rem 1.5rem;
     border: 0;
     border-bottom: 2.5px solid var(--ow-accent);
     border-radius: 0;
@@ -1974,7 +1974,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     text-align: center;
     text-decoration: none;
     font-family: var(--font-montserrat), "Montserrat", sans-serif;
-    font-size: clamp(1.05rem, 4.2vw, 1.2rem);
+    font-size: clamp(1.1rem, 4.4vw, 1.28rem);
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
