@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { readingTimeMinutes } from "@/lib/aktualnosci";
 
 export const metadata = {
   title: "Kampania „Łapy precz od ul. Dąbrowszczaków” — Ochotnicy Wolności",
@@ -145,14 +146,29 @@ const TIMELINE: TimelineItem[] = [
  * Kalendarium w układzie osi czasu jak na starej stronie.
  */
 export default function KampaniaPage() {
+  const readingSource = [
+    ...INTRO,
+    ...HOW,
+    ...COURT,
+    ...TIMELINE.map((item) => item.text),
+  ].join(" ");
+  const minutes = readingTimeMinutes(readingSource);
+
   return (
     <main className="kampania">
       <div className="kampania__inner">
         <header className="kampania__header">
           <p className="news__eyebrow">Kampania 2015–2019</p>
-          <h1 className="kampania__title news__title">
+          <h1 className="kampania__title">
             Łapy precz od ul. Dąbrowszczaków
           </h1>
+          <p className="post__meta">
+            <time dateTime="2019-04-25">25 kwietnia 2019</time>
+            <span className="post__meta-sep" aria-hidden>
+              ·
+            </span>
+            <span>{minutes} min czytania</span>
+          </p>
           <p className="kampania__lead">
             Cztery lata obrony pamięci na warszawskiej Pradze — od pierwszej
             komisji, przez petycje i sądy, aż do powrotu tabliczek.
@@ -187,9 +203,6 @@ export default function KampaniaPage() {
           <h2 id="o-kampanii" className="kampania__subtitle">
             O kampanii
           </h2>
-          <p className="kampania__section-lead">
-            Skąd wzięła się inicjatywa i czym stała się dla stowarzyszenia.
-          </p>
           <div className="kampania__prose">
             {INTRO.map((p) => (
               <p key={p.slice(0, 48)}>{p}</p>
@@ -201,9 +214,6 @@ export default function KampaniaPage() {
           <h2 id="jak-dzialalismy" className="kampania__subtitle">
             Jak działaliśmy
           </h2>
-          <p className="kampania__section-lead">
-            Petycje, komisje, media i pamięć w przestrzeni miasta.
-          </p>
           <div className="kampania__prose">
             {HOW.map((p) => (
               <p key={p.slice(0, 48)}>{p}</p>
@@ -239,9 +249,6 @@ export default function KampaniaPage() {
           <h2 id="droga-sadowa" className="kampania__subtitle">
             Droga sądowa
           </h2>
-          <p className="kampania__section-lead">
-            Od zarządzenia wojewody do prawomocnego wyroku NSA.
-          </p>
           <div className="kampania__prose">
             {COURT.map((p) => (
               <p key={p.slice(0, 48)}>{p}</p>
@@ -256,10 +263,6 @@ export default function KampaniaPage() {
           <h2 id="kalendarium" className="kampania__subtitle">
             Kalendarium wydarzeń
           </h2>
-          <p className="kampania__section-lead">
-            Od zawiązania inicjatywy do dnia, w którym tabliczki wróciły na
-            swoje miejsce.
-          </p>
 
           <ol className="kampania__axis">
             {TIMELINE.map((item, index) => {
@@ -318,7 +321,7 @@ export default function KampaniaPage() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Facebook: Łapy precz…
+              FB: Łapy precz…
             </a>
             <Link className="kampania__follow-link kampania__follow-link--ghost" href="/aktualnosci">
               Aktualności stowarzyszenia

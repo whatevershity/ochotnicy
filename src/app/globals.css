@@ -2006,6 +2006,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 }
 
 /* —— Szablon wpisu (aktualności / artykuły / historia) —— */
+/* Hero jak kampania: lewa kolumna tekstu, szersze zdjęcie, ostre rogi */
 .post-page {
   min-height: 100svh;
   background: #fafaf7;
@@ -2013,25 +2014,26 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
 .post {
   width: 100%;
-  max-width: 52.5rem; /* ~840px — hero szersze od tekstu */
+  max-width: 58rem;
   margin-inline: auto;
   padding:
-    clamp(4.25rem, 9svh, 6.5rem)
-    clamp(1.15rem, 4vw, 2rem)
+    clamp(4.5rem, 10svh, 7rem)
+    clamp(1.25rem, 4vw, 2.5rem)
     clamp(4rem, 10svh, 6.5rem);
 }
 
 .post__header {
-  max-width: 42rem; /* ~672px / ~65ch przy 18–20px */
-  margin-inline: auto;
+  max-width: 40rem;
+  margin: 0 0 clamp(0.15rem, 1vw, 0.35rem);
+  text-align: left;
 }
 
 .post__category {
-  margin: 0 0 0.65rem;
+  margin: 0 0 12px;
   font-family: var(--font-montserrat), "Montserrat", sans-serif;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-size: clamp(0.68rem, 1vw, 0.75rem);
+  font-weight: 500;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ow-accent-dark);
 }
@@ -2039,11 +2041,12 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 .post__title {
   margin: 0;
   font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(2rem, 4vw, 2.85rem);
+  font-size: clamp(1.85rem, 3.6vw, 2.65rem);
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.12;
   letter-spacing: 0.01em;
   color: #1f2937;
+  text-align: left;
   text-wrap: balance;
 }
 
@@ -2052,7 +2055,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.35rem 0.15rem;
-  margin: 1rem 0 0;
+  margin: 16px 0 0;
   font-family: var(--font-montserrat), "Montserrat", sans-serif;
   font-size: 0.78rem;
   letter-spacing: 0.02em;
@@ -2065,40 +2068,55 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 }
 
 .post__lead {
-  max-width: 42rem;
-  margin: 1.5rem auto 0;
+  max-width: 40rem;
+  margin: 28px 0 0;
   font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
-  font-size: clamp(1.12rem, 1.55vw, 1.28rem);
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
   line-height: 1.55;
   color: #1f2937;
+  text-align: left;
 }
 
 .post__hero {
-  margin: 1.75rem 0 2rem;
+  margin: 1.5rem 0 clamp(2rem, 5vw, 2.75rem);
 }
 
 .post__hero-img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: center;
-  border-radius: 0.65rem;
+  border-radius: 0;
   background: #e8e8e4;
 }
 
+.post__hero-cap {
+  margin: 0.55rem 0 0;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: rgba(24, 24, 24, 0.5);
+}
+
 .post__body {
-  max-width: 42rem; /* ~65ch */
-  margin-inline: auto;
+  max-width: 40rem; /* ~65ch */
+  margin: 0;
   font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
   font-size: clamp(1.05rem, 1.35vw, 1.2rem); /* ~18–20px */
-  line-height: 1.7;
+  line-height: 1.65;
   color: #1f2937;
+  text-align: left;
+}
+
+.post__header + .post__body {
+  margin-top: 28px;
 }
 
 .post__body p {
   margin: 0 0 1.5em;
+  line-height: 1.65;
 }
 
 .post__body p:last-child {
@@ -2161,44 +2179,61 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   line-height: 1.6;
 }
 
-.post__footer {
-  max-width: 42rem;
-  margin: 2.75rem auto 0;
-  padding-top: 1.5rem;
+.post__follow {
+  max-width: 40rem;
+  margin: 2.75rem 0 0;
+  padding-top: clamp(1.5rem, 4vw, 2.25rem);
   border-top: 1px solid color-mix(in srgb, var(--ow-navy) 14%, transparent);
 }
 
-.post__tags {
-  margin: 0 0 1rem;
-}
-
-.post__tag {
-  display: inline-block;
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ow-accent-dark);
-  border: 1px solid color-mix(in srgb, var(--ow-accent) 35%, transparent);
-  padding: 0.35rem 0.65rem;
-}
-
-.post__back {
+.post__follow-title {
   margin: 0;
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ow-heading);
+}
+
+.post__follow-lead {
+  margin: 0.55rem 0 0;
+  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+  line-height: 1.45;
+  color: color-mix(in srgb, var(--ow-heading) 62%, transparent);
+}
+
+.post__follow-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.25rem;
+  margin: 1.15rem 0 0;
+}
+
+.post__follow-link {
   font-family: var(--font-montserrat), "Montserrat", sans-serif;
-  font-size: 0.8rem;
-}
-
-.post__back a {
-  color: rgba(31, 41, 55, 0.55);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   text-decoration: none;
+  color: #fff;
+  background: var(--ow-accent);
+  padding: 0.65rem 1.1rem;
 }
 
-.post__back a:hover {
-  color: #1f2937;
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
+.post__follow-link:hover {
+  background: var(--ow-accent-light);
+}
+
+.post__follow-link--ghost {
+  color: var(--ow-heading);
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--ow-navy) 22%, transparent);
+}
+
+.post__follow-link--ghost:hover {
+  background: color-mix(in srgb, var(--ow-navy) 6%, transparent);
 }
 
 /* —— Podstrona Kampania „Łapy precz…” —— */
@@ -2224,14 +2259,33 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
 .kampania__title {
   margin: 0;
+  width: 100%;
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.55rem, 2.85vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ow-heading);
+  text-align: left;
+  text-wrap: nowrap;
+}
+
+@media (max-width: 720px) {
+  .kampania__title {
+    text-wrap: balance;
+    white-space: normal;
+    font-size: clamp(1.45rem, 6.2vw, 1.85rem);
+    letter-spacing: 0.02em;
+  }
 }
 
 .kampania__lead {
-  margin: 0.85rem 0 0;
+  margin: 1.15rem 0 0;
   font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
-  font-size: clamp(1rem, 1.4vw, 1.12rem);
-  line-height: 1.5;
-  color: color-mix(in srgb, var(--ow-heading) 68%, transparent);
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  line-height: 1.55;
+  color: #1f2937;
 }
 
 .kampania__hero-fig {
@@ -2244,6 +2298,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   height: auto;
   aspect-ratio: 16 / 10;
   object-fit: cover;
+  object-position: center;
 }
 
 .kampania__hero-cap {
@@ -2298,7 +2353,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 }
 
 .kampania__subtitle {
-  margin: 0;
+  margin: 0 0 1.15rem;
   font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   font-size: clamp(1.45rem, 2.6vw, 1.9rem);
   font-weight: 700;
@@ -2308,11 +2363,15 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 }
 
 .kampania__section-lead {
-  margin: 0.55rem 0 1.15rem;
+  margin: 0.55rem 0 0;
   font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
   font-size: clamp(0.95rem, 1.2vw, 1.05rem);
   line-height: 1.45;
   color: color-mix(in srgb, var(--ow-heading) 62%, transparent);
+}
+
+.kampania__follow .kampania__subtitle {
+  margin-bottom: 0;
 }
 
 .kampania__prose {
@@ -2354,8 +2413,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   margin-bottom: clamp(2.5rem, 6vw, 3.5rem);
 }
 
-.kampania__timeline > .kampania__subtitle,
-.kampania__timeline > .kampania__section-lead {
+.kampania__timeline > .kampania__subtitle {
   max-width: 40rem;
 }
 

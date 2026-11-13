@@ -51,6 +51,39 @@ export function readingTimeMinutes(text: string): number {
   return Math.max(1, Math.round(words / 180));
 }
 
+/**
+ * Lead pod tytułem: naturalna długość (ok. 1–3 zdania).
+ * Nie ucinamy na siłę — tylko gdy excerpt jest wyraźnie za długi.
+ */
+export function compactLead(text: string): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= 280) return clean;
+
+  const window = clean.slice(0, 320);
+  const ends = [...window.matchAll(/[.!?…](?=\s|$)/g)];
+  const last = ends.at(-1);
+  if (last && last.index != null && last.index >= 120) {
+    return window.slice(0, last.index + 1).trim();
+  }
+  const space = window.lastIndexOf(" ");
+  return `${(space > 120 ? window.slice(0, space) : window).trim()}…`;
+}
+
+/** Krótki podpis pod zdjęciem hero (magazynowy sznyt). */
+export function captionForPost(post: Pick<Aktualnosc, "title" | "kind">): string {
+  const title = post.title.replace(/[!?.…]+$/u, "").trim();
+  switch (post.kind) {
+    case "historia":
+      return `Sylwetka z archiwum — ${title}`;
+    case "recenzja":
+      return `Ilustracja do recenzji „${title}”`;
+    case "artykul":
+      return `Do artykułu „${title}”`;
+    default:
+      return `Z materiału „${title}”`;
+  }
+}
+
 function parseKind(raw: unknown): AktualnoscKind {
   const v = String(raw ?? "")
     .normalize("NFC")
@@ -201,4 +234,35 @@ export function formatAktualnoscDate(iso: string): string {
 
 export function layoutForIndex(index: number): AktualnoscLayout {
   return index % 2 === 0 ? "image-left" : "image-right";
+}
+
+/** Najbliższy datą wpis z tej samej kategorii (albo dowolny, jeśli brak). */
+export function findRelatedPost(
+  current: Pick<Aktualnosc, "slug" | "kind" | "date">,
+  all: Aktualnosc[],
+): Aktualnosc | null {
+  const others = all.filter((p) => p.slug !== current.slug && !p.listOnly);
+  if (!others.length) return null;
+
+  const sameKind = others.filter((p) => p.kind === current.kind);
+  const pool = sameKind.length ? sameKind : others;
+  const currentMs = Date.parse(`${current.date}T12:00:00`);
+
+  return (
+    [...pool].sort((a, b) => {
+      const da = Math.abs(Date.parse(`${a.date}T12:00:00`) - currentMs);
+      const db = Math.abs(Date.parse(`${b.date}T12:00:00`) - currentMs);
+      return da - db;
+    })[0] ?? null
+  );
+}
+
+export function externalSourceLabel(url: string): string {
+  try {
+    const host = new URL(url).hostname.replace(/^www\./, "");
+    if (host.length > 28) return "Źródło zewnętrzne";
+    return `Źródło: ${host}`;
+  } catch {
+    return "Źródło zewnętrzne";
+  }
 }

@@ -3,6 +3,10 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import {
+  captionForPost,
+  compactLead,
+  externalSourceLabel,
+  findRelatedPost,
   formatAktualnoscDate,
   getAktualnosc,
   getPagedAktualnosci,
@@ -33,12 +37,14 @@ export async function generateMetadata({ params }: Props) {
 }
 
 function firstParagraph(body: string): string {
-  return body
-    .replace(/\r\n/g, "\n")
-    .trim()
-    .split(/\n{2,}/)[0]
-    ?.replace(/\n/g, " ")
-    .trim() ?? "";
+  return (
+    body
+      .replace(/\r\n/g, "\n")
+      .trim()
+      .split(/\n{2,}/)[0]
+      ?.replace(/\n/g, " ")
+      .trim() ?? ""
+  );
 }
 
 function bodyWithoutLead(body: string, lead: string): string {
@@ -55,19 +61,41 @@ function bodyWithoutLead(body: string, lead: string): string {
   return body.trim();
 }
 
+function shortenTitle(title: string, max = 42): string {
+  const clean = title.replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  const space = cut.lastIndexOf(" ");
+  return `${(space > 18 ? cut.slice(0, space) : cut).trim()}…`;
+}
+
 export default async function AktualnoscPage({ params }: Props) {
   await connection();
   const { slug } = await params;
   const post = await getAktualnosc(slug);
   if (!post) notFound();
 
+  const all = await getPagedAktualnosci();
+  const related = findRelatedPost(post, all);
   const category = labelForKind(post.kind);
-  const lead =
+  const rawLead =
     post.excerpt.replace(/\s+/g, " ").trim() || firstParagraph(post.body);
+  const lead = compactLead(rawLead);
   const bodySource = bodyWithoutLead(post.body, lead);
   const minutes = readingTimeMinutes(`${lead}\n${post.body}`);
   const archiveHash = isArtykulyKind(post.kind) ? "#artykuly" : "#aktualnosci";
+  const archiveLabel = isArtykulyKind(post.kind)
+    ? "Wszystkie artykuły"
+    : "Wszystkie aktualności";
   const hasImage = Boolean(post.image);
+  const caption = captionForPost(post);
+  const source = post.source?.trim() || null;
+
+  const followLead = source
+    ? "Tekst ma też wersję na stronie zewnętrznej — albo wróć do pełnego archiwum."
+    : related
+      ? `Polecamy też „${shortenTitle(related.title, 52)}” — albo pełną listę materiałów.`
+      : "Więcej relacji, sylwetek i komentarzy znajdziesz w archiwum.";
 
   return (
     <main className="post-page">
@@ -81,10 +109,6 @@ export default async function AktualnoscPage({ params }: Props) {
               ·
             </span>
             <span>{minutes} min czytania</span>
-            <span className="post__meta-sep" aria-hidden>
-              ·
-            </span>
-            <span>{category}</span>
           </p>
         </header>
 
@@ -94,17 +118,18 @@ export default async function AktualnoscPage({ params }: Props) {
           <figure className="post__hero">
             <Image
               src={post.image}
-              alt=""
+              alt={caption}
               width={1200}
-              height={675}
+              height={750}
               className="post__hero-img"
-              sizes="(max-width: 900px) 94vw, 840px"
+              sizes="(max-width: 960px) 94vw, 880px"
               priority
               unoptimized={
                 post.image.startsWith("/api/") ||
                 post.image.startsWith("http")
               }
             />
+            <figcaption className="post__hero-cap">{caption}</figcaption>
           </figure>
         ) : null}
 
@@ -112,16 +137,35 @@ export default async function AktualnoscPage({ params }: Props) {
           <div className="post__body">{renderSimpleMarkdown(bodySource)}</div>
         ) : null}
 
-        <footer className="post__footer">
-          <p className="post__tags">
-            <span className="post__tag">{category}</span>
-          </p>
-          <p className="post__back">
-            <Link href={`/aktualnosci${archiveHash}`}>
-              ← Wróć do {isArtykulyKind(post.kind) ? "artykułów" : "aktualności"}
+        <aside className="post__follow">
+          <h2 className="post__follow-title">Czytaj dalej</h2>
+          <p className="post__follow-lead">{followLead}</p>
+          <p className="post__follow-actions">
+            {source ? (
+              <a
+                className="post__follow-link"
+                href={source}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {externalSourceLabel(source)}
+              </a>
+            ) : related ? (
+              <Link
+                className="post__follow-link"
+                href={`/aktualnosci/${related.slug}`}
+              >
+                {shortenTitle(related.title)}
+              </Link>
+            ) : null}
+            <Link
+              className="post__follow-link post__follow-link--ghost"
+              href={`/aktualnosci${archiveHash}`}
+            >
+              {archiveLabel}
             </Link>
           </p>
-        </footer>
+        </aside>
       </article>
     </main>
   );
