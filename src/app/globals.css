@@ -1536,8 +1536,8 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   vertical-align: middle;
   position: relative;
   overflow: hidden;
-  background: #fff;
-  color: var(--ow-accent);
+  background: var(--ow-accent);
+  color: #fff;
   border: 2px solid var(--ow-accent);
   transform: perspective(1px) translateZ(0);
   box-shadow: 0 0 1px rgba(0, 0, 0, 0);
@@ -1553,7 +1553,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   left: 0;
   right: 0;
   bottom: 0;
-  background: var(--ow-accent);
+  background: #fafaf7;
   transform: scaleX(0);
   transform-origin: 0 50%;
   transition-property: transform;
@@ -1571,8 +1571,8 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 .ow-btn--sweep:focus,
 .ow-btn--sweep:focus-visible,
 .ow-btn--sweep:active {
-  color: #fff;
-  background: #fff;
+  color: var(--ow-accent);
+  background: var(--ow-accent);
   border-color: var(--ow-accent);
 }
 
