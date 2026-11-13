@@ -2015,10 +2015,8 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
 .darowizny__callout {
   margin: 1.75rem 0 0;
-  padding: 0.95rem 1.1rem;
-  background: color-mix(in srgb, var(--ow-accent-dark) 8%, #fff);
-  border: 1px solid color-mix(in srgb, var(--ow-accent-dark) 20%, transparent);
-  border-radius: 0.55rem;
+  padding: 1.15rem 0 0;
+  border-top: 1px solid color-mix(in srgb, var(--ow-navy) 12%, transparent);
   font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
   font-size: clamp(1.02rem, 1.3vw, 1.12rem);
   line-height: 1.45;
