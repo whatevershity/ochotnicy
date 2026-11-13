@@ -563,17 +563,13 @@ body:has(.manifest) .site-menu {
   color: #ffffff;
 }
 
-.site-footer__col--friends .site-footer__col-name {
-  white-space: nowrap;
-}
-
 .site-footer__links--friends a {
   display: inline-block;
   font-size: 0.72rem;
   letter-spacing: 0.03em;
   line-height: 1.4;
   color: #ffffff;
-  white-space: nowrap;
+  text-wrap: pretty;
 }
 
 .site-footer__muted {
@@ -710,19 +706,11 @@ body:has(.manifest) .site-menu {
     grid-template-columns: minmax(0, 0.55fr) minmax(0, 1fr) minmax(0, 1fr);
   }
 
-  .site-footer__links--friends a {
-    white-space: normal;
-  }
 }
 
 @media (max-width: 780px) {
   .site-footer__cols {
     grid-template-columns: 1fr;
-  }
-
-  .site-footer__col--friends .site-footer__col-name,
-  .site-footer__links--friends a {
-    white-space: normal;
   }
 }
 
