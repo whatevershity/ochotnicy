@@ -135,65 +135,63 @@ export function SiteFooter() {
     >
       <div className="site-footer__inner">
         <div className="site-footer__layout">
-          <div className="site-footer__cols">
-            <div className="site-footer__col">
-              <p className="site-footer__col-name">Nawigacja</p>
-              <ul className="site-footer__links">
-                {NAV.map((item) => (
-                  <li key={item.href}>
-                    <a href={item.href}>{item.label}</a>
-                  </li>
-                ))}
-              </ul>
-
-              <p className="site-footer__col-name site-footer__col-name--stack">
-                Admin
-              </p>
-              <ul className="site-footer__links">
-                <li>
-                  <a href="/admin">Dodaj wpis</a>
+          <div className="site-footer__col">
+            <p className="site-footer__col-name">Nawigacja</p>
+            <ul className="site-footer__links">
+              {NAV.map((item) => (
+                <li key={item.href}>
+                  <a href={item.href}>{item.label}</a>
                 </li>
-              </ul>
-            </div>
+              ))}
+            </ul>
 
-            <div className="site-footer__col site-footer__col--friends">
-              <p className="site-footer__col-name">Przyjaciele Brygad</p>
-              <ul className="site-footer__links site-footer__links--friends">
-                {BRIGADE_FRIENDS.map((item) => (
-                  <li key={item.label}>
-                    <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <p className="site-footer__col-name site-footer__col-name--stack">
+              Admin
+            </p>
+            <ul className="site-footer__links">
+              <li>
+                <a href="/admin">Dodaj wpis</a>
+              </li>
+            </ul>
+          </div>
 
-            <div className="site-footer__col site-footer__col--friends">
-              <p className="site-footer__col-name">Zaprzyjaźnione organizacje</p>
-              <ul className="site-footer__links site-footer__links--friends">
-                {FRIENDS.map((item) => (
-                  <li key={item.label}>
-                    <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div className="site-footer__col site-footer__col--friends">
+            <p className="site-footer__col-name">Przyjaciele Brygad</p>
+            <ul className="site-footer__links site-footer__links--friends">
+              {BRIGADE_FRIENDS.map((item) => (
+                <li key={item.label}>
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="site-footer__col site-footer__col--friends">
+            <p className="site-footer__col-name">Zaprzyjaźnione organizacje</p>
+            <ul className="site-footer__links site-footer__links--friends">
+              {FRIENDS.map((item) => (
+                <li key={item.label}>
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className="site-footer__divider" aria-hidden />
 
-          <div className="site-footer__contact">
+          <div className="site-footer__contact site-footer__col--wide">
             <h2 id="kontakt-heading" className="site-footer__contact-title">
               Kontakt
             </h2>
