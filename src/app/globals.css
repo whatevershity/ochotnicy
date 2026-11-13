@@ -656,6 +656,30 @@ body:has(.manifest) .site-menu {
   padding: 0;
 }
 
+.site-footer__contact-rule {
+  display: block;
+  width: 100%;
+  height: 0;
+  margin: 1.45rem 0 1rem;
+  border: 0;
+  border-top: 1px solid rgba(250, 250, 247, 0.28);
+}
+
+.site-footer__legal-link {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 1.4;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.site-footer__legal-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
 .site-footer__media-link {
   display: inline-flex;
   align-items: center;
@@ -3382,4 +3406,71 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 .admin-form__field input,
 .admin-form__field textarea {
   background: #fafaf7;
+}
+
+/* —— Polityka prywatności —— */
+.legal-page {
+  position: relative;
+  z-index: 1;
+  background: #fafaf7;
+  flex: 1;
+}
+
+.legal-page__inner {
+  width: 100%;
+  max-width: 48rem;
+  margin-inline: auto;
+  padding:
+    clamp(5.5rem, 12vw, 7.5rem)
+    clamp(1.15rem, 3vw, 2.35rem)
+    var(--ow-section-gap);
+}
+
+.legal-page__eyebrow {
+  margin: 0 0 1.35rem;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ow-accent-dark);
+}
+
+.legal-page__list {
+  margin: 0;
+  padding: 0 0 0 1.25rem;
+  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-size: clamp(0.98rem, 1.25vw, 1.08rem);
+  line-height: 1.7;
+  color: var(--ow-text);
+}
+
+.legal-page__list > li {
+  margin: 0 0 1.15rem;
+  padding-left: 0.35rem;
+  text-wrap: pretty;
+}
+
+.legal-page__list > li:last-child {
+  margin-bottom: 0;
+}
+
+.legal-page__list ul {
+  margin: 0.85rem 0 0;
+  padding: 0 0 0 1.1rem;
+}
+
+.legal-page__list ul li {
+  margin: 0 0 0.65rem;
+}
+
+.legal-page__list a {
+  color: var(--ow-navy);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+.legal-page__list a:hover {
+  color: var(--ow-accent-dark);
 }
