@@ -1892,7 +1892,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
 .darowizny__lead {
   margin: 0 0 clamp(1.5rem, 3vw, 2rem);
-  max-width: 40rem;
+  max-width: 72rem;
   font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
   font-size: clamp(1.1rem, 1.55vw, 1.25rem);
   line-height: 1.55;
