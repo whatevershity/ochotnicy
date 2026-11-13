@@ -37,6 +37,8 @@
   --foreground: var(--ow-text);
 
   --space-section-x: clamp(1.75rem, 6vw, 5.5rem);
+  /* Przerwa jak między zdjęciem „o nas” a tłem historii */
+  --ow-section-gap: clamp(4.5rem, 10vw, 7.5rem);
 }
 
 @theme inline {
@@ -834,7 +836,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   padding:
     clamp(2.25rem, 4.5svh, 3.25rem)
     var(--dabrow-side)
-    clamp(3.5rem, 8svh, 6rem);
+    calc(var(--ow-section-gap) * 0.35);
 }
 
 .dabrow__intro {
@@ -958,7 +960,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   position: relative;
   z-index: 1;
   width: 100%;
-  margin-top: clamp(4.5rem, 10vw, 7.5rem);
+  margin-top: var(--ow-section-gap);
   padding: 48px clamp(1.25rem, 4vw, 2.5rem);
   overflow: visible;
   background: #0f1c2e;
@@ -1359,9 +1361,9 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   max-width: 80rem;
   margin-inline: auto;
   padding:
-    clamp(3.25rem, 7svh, 5rem)
+    var(--ow-section-gap)
     clamp(1.15rem, 3vw, 2.35rem)
-    clamp(2.5rem, 6svh, 4rem);
+    calc(var(--ow-section-gap) * 0.35);
 }
 
 .projekty__stage {
@@ -1587,9 +1589,14 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   max-width: 80rem;
   margin-inline: auto;
   padding:
-    clamp(3.5rem, 9svh, 6rem)
+    var(--ow-section-gap)
     clamp(1.15rem, 3vw, 2.35rem)
-    clamp(4rem, 10svh, 6.5rem);
+    calc(var(--ow-section-gap) * 0.35);
+}
+
+.news-page__inner,
+.news-article {
+  padding-bottom: var(--ow-section-gap);
 }
 
 .news__header {
@@ -1819,7 +1826,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
 .news__more {
   margin: clamp(2.25rem, 5vw, 3.25rem) 0 0;
-  text-align: left;
+  text-align: right;
 }
 
 .news__more-link {
@@ -1863,6 +1870,129 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   margin: 0;
   font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
   color: var(--ow-text);
+}
+
+/* —— Sekcja Darowizny (pod aktualnościami) —— */
+.darowizny {
+  position: relative;
+  z-index: 1;
+  background: #fafaf7;
+  scroll-margin-top: 2rem;
+}
+
+.darowizny__inner {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding:
+    var(--ow-section-gap)
+    clamp(1.15rem, 3vw, 2.35rem)
+    var(--ow-section-gap);
+}
+
+.darowizny__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  align-items: start;
+  max-width: 52rem;
+}
+
+.darowizny__lead {
+  margin: 0;
+  max-width: 22rem;
+  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  line-height: 1.55;
+  color: #1f2937;
+  text-wrap: pretty;
+}
+
+.darowizny__card {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.darowizny__org {
+  margin: 0 0 1.35rem;
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: #1f2937;
+}
+
+.darowizny__facts {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.darowizny__fact {
+  display: grid;
+  grid-template-columns: minmax(7rem, 9rem) minmax(0, 1fr);
+  gap: 0.65rem 1.25rem;
+  align-items: baseline;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--ow-navy) 12%, transparent);
+}
+
+.darowizny__fact:last-of-type {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.darowizny__fact dt {
+  margin: 0;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(31, 41, 55, 0.5);
+}
+
+.darowizny__fact dd {
+  margin: 0;
+  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+  line-height: 1.55;
+  color: #1f2937;
+}
+
+.darowizny__account {
+  display: inline-block;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ow-navy);
+}
+
+.darowizny__note {
+  margin: 1.65rem 0 0;
+  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-size: 0.95rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: rgba(31, 41, 55, 0.72);
+}
+
+@media (max-width: 720px) {
+  .darowizny__layout {
+    grid-template-columns: 1fr;
+    gap: 1.35rem;
+  }
+
+  .darowizny__fact {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
 }
 
 .news__empty code {

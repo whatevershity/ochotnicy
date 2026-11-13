@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { DabrowszczacySection } from "@/components/DabrowszczacySection";
+import { DarowiznySection } from "@/components/DarowiznySection";
 import { ManifestSection } from "@/components/ManifestSection";
 import { NewsSection } from "@/components/NewsSection";
 import { ProjektySection } from "@/components/ProjektySection";
@@ -23,6 +24,7 @@ export default function Home() {
       >
         <NewsSection />
       </Suspense>
+      <DarowiznySection />
       <SiteFooter />
     </main>
   );
