@@ -1352,18 +1352,37 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 .projekty {
   position: relative;
   z-index: 1;
-  background: #fafaf7;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--ow-navy) 5%, #f3efe6) 0%,
+      #efe9de 48%,
+      color-mix(in srgb, var(--ow-navy) 4%, #f2ede4) 100%
+    );
   scroll-margin-top: 2rem;
 }
 
+.projekty::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.55), transparent 42%),
+    radial-gradient(circle at 88% 72%, rgba(1, 22, 39, 0.05), transparent 46%);
+}
+
 .projekty__inner {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 80rem;
   margin-inline: auto;
   padding:
     var(--ow-section-gap)
     clamp(1.15rem, 3vw, 2.35rem)
-    calc(var(--ow-section-gap) * 0.35);
+    var(--ow-section-gap);
 }
 
 .projekty__stage {
