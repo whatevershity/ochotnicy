@@ -1357,11 +1357,11 @@ body {
 .news-page__inner,
 .news-article {
   width: 100%;
-  max-width: 78rem;
+  max-width: 80rem;
   margin-inline: auto;
   padding:
     clamp(3.5rem, 9svh, 6rem)
-    clamp(1.35rem, 3.5vw, 2.75rem)
+    clamp(1.15rem, 3vw, 2.35rem)
     clamp(4rem, 10svh, 6.5rem);
 }
 
@@ -1408,7 +1408,7 @@ body {
   padding: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(0.65rem, 1.25vw, 0.95rem);
+  gap: clamp(0.55rem, 1.1vw, 0.85rem);
 }
 
 .news__card {
