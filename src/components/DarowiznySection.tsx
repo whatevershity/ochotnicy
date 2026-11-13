@@ -1,6 +1,7 @@
 /**
  * Sekcja darowizn — treść ze
  * https://www.ochotnicywolnosci.org/kontakt/
+ * Układ jak opis projektu (np. Mural): kreseczka + spokojna typografia.
  */
 export function DarowiznySection() {
   return (
@@ -18,44 +19,29 @@ export function DarowiznySection() {
           </div>
         </header>
 
-        <div className="darowizny__layout">
+        <div className="darowizny__copy">
           <p className="darowizny__lead">
-            Darowizny na działalność statutową przyjmujemy na konto:
+            Jeśli chcesz wesprzeć naszą pracę na rzecz pamięci o Dąbrowszczakach,
+            możesz przekazać darowiznę na działalność statutową Stowarzyszenia
+            Ochotnicy Wolności.
           </p>
 
-          <div className="darowizny__card">
-            <p className="darowizny__org">Stowarzyszenie Ochotnicy Wolności</p>
-
-            <dl className="darowizny__facts">
-              <div className="darowizny__fact">
-                <dt>Numer konta</dt>
-                <dd>
-                  <span className="darowizny__account">
-                    79 1750 0012 0000 0000 3781 8399
-                  </span>
-                </dd>
-              </div>
-              <div className="darowizny__fact">
-                <dt>IBAN</dt>
-                <dd>PL79 1750 0012 0000 0000 3781 8399</dd>
-              </div>
-              <div className="darowizny__fact">
-                <dt>BIC (SWIFT)</dt>
-                <dd>PPABPLPKXXX</dd>
-              </div>
-              <div className="darowizny__fact">
-                <dt>Bank</dt>
-                <dd>
-                  BNP Paribas Bank Polska S.A.
-                  <br />
-                  Kasprzaka 2
-                  <br />
-                  01-211 Warszawa
-                </dd>
-              </div>
-            </dl>
-
-            <p className="darowizny__note">
+          <div className="darowizny__body">
+            <p>
+              Numer konta:{" "}
+              <span className="darowizny__account">
+                79 1750 0012 0000 0000 3781 8399
+              </span>
+            </p>
+            <p>
+              IBAN: PL79 1750 0012 0000 0000 3781 8399
+              <br />
+              BIC (SWIFT): PPABPLPKXXX
+            </p>
+            <p>
+              BNP Paribas Bank Polska S.A., Kasprzaka 2, 01-211 Warszawa.
+            </p>
+            <p>
               Prosimy o zawarcie w tytule przelewu słowa „Darowizna”.
             </p>
           </div>
