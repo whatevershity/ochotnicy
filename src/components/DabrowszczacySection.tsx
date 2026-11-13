@@ -121,9 +121,24 @@ export function DabrowszczacySection() {
           <h2 id="dabrowszczacy-heading-m" className="dabrow-m__title">
             Ochotnicy <span>Wolności</span>
           </h2>
-          <p className="dabrow-m__lead">{LEAD}</p>
-          <p className="dabrow-m__lead">{ASIDE[0]}</p>
-          <p className="dabrow-m__lead dabrow-m__lead--last">{ASIDE[2]}</p>
+          <p className="dabrow-m__lead">
+            W centrum naszej działalności znajdują się Dąbrowszczacy – polskie
+            ochotniczki i ochotnicy, którzy walczyli z faszyzmem w obronie
+            Republiki Hiszpańskiej podczas wojny domowej w latach 1936–1939.
+          </p>
+          <p className="dabrow-m__lead">
+            Działamy od 2015 roku, kiedy powstała inicjatywa „Łapy precz od ul.
+            Dąbrowszczaków”, sprzeciwiająca się zmianie nazwy ulicy w ramach tzw.
+            dekomunizacji. Organizowaliśmy protesty, debaty, pokazy filmowe i
+            wydarzenia rocznicowe, angażując się w przywracanie pamięci o
+            Dąbrowszczakach także we współpracy z organizacjami zagranicznymi.
+          </p>
+          <p className="dabrow-m__lead dabrow-m__lead--last">
+            Ich odwaga i walka o wolność pozostają dla nas ważne, szczególnie
+            wobec narastającego nacjonalizmu, uprzedzeń i nierówności. Pamięć o
+            Dąbrowszczakach i ich idei „za wolność waszą i naszą” zasługuje na
+            pielęgnowanie.
+          </p>
           <Link href="/o-nas" className="ow-btn ow-btn--solid">
             Czytaj więcej
           </Link>
