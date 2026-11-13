@@ -21,9 +21,9 @@ export function DarowiznySection() {
         </header>
 
         <p className="darowizny__lead">
-          Jeśli chcesz wesprzeć naszą pracę — badania archiwalne, uroczystości
-          i opiekę nad dziedzictwem&nbsp;Dąbrowszczaków — możesz przekazać
-          darowiznę przelewem na konto poniżej.
+          Jeśli chcesz wesprzeć opiekę nad dziedzictwem&nbsp;Dąbrowszczaków —
+          badania archiwalne, uroczystości i codzienną pracę Stowarzyszenia —
+          możesz przekazać darowiznę przelewem na konto poniżej.
         </p>
 
         <aside className="darowizny__card" aria-label="Dane do przelewu">
