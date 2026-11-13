@@ -3053,6 +3053,23 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     display: block;
   }
 
+  /* Nagłówki jak O nas / Historia — duże */
+  .news__mobile .home-head {
+    margin-bottom: 1.65rem;
+  }
+
+  .news__mobile .home-head__bar {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .news__mobile .home-head__title {
+    font-size: clamp(2.55rem, 11vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: 0.02em;
+  }
+
   .news__more {
     margin-top: 1.65rem;
     text-align: left;
