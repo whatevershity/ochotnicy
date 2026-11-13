@@ -1,0 +1,283 @@
+.historia {
+  --lead-size: clamp(1.2rem, 2.15vw, 1.85rem);
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin-top: clamp(4.5rem, 10vw, 7.5rem);
+  /* Lżejsze granatowe pasy nad/pod ramką — tylko padding, bez przebudowy siatki */
+  padding: 48px clamp(1.25rem, 4vw, 2.5rem);
+  overflow: visible;
+  background: var(--ow-navy);
+}
+
+.historia__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("/brand/historia/tlo-granat.jpg");
+  background-size: cover;
+  background-position: center 35%;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+.historia__bg-shade {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--ow-navy) 58%, transparent);
+}
+
+.historia__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 82rem;
+  margin-inline: auto;
+  overflow: visible;
+}
+
+.historia__card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: max-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 64px 72px;
+  background: #f5f4f0;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.historia__title {
+  margin: 0 0 clamp(2.35rem, 4.75vw, 3.15rem);
+  width: 100%;
+  max-width: none;
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.85rem, 3.6vw, 2.65rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  color: var(--ow-heading);
+  text-align: left;
+  text-wrap: balance;
+}
+
+/* Zdjęcia = wysokość tekstu (stretch); tekst szerszy, zdjęcia trochę węższe */
+.historia__stage {
+  display: grid;
+  grid-template-columns: 13.5rem 44rem;
+  column-gap: 48px;
+  align-items: stretch;
+  width: max-content;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.historia__photos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
+  width: 13.5rem;
+  height: 100%;
+  min-height: 0;
+  align-self: stretch;
+}
+
+.historia__photo {
+  position: relative;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+  background: transparent;
+}
+
+.historia__photo-img {
+  object-fit: cover;
+  object-position: center;
+  filter: grayscale(1) contrast(1.05) brightness(0.97);
+}
+
+.historia__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: color-mix(in srgb, var(--ow-navy) 12%, transparent);
+  pointer-events: none;
+}
+
+.historia__copy {
+  --lead-size: clamp(1.2rem, 2.15vw, 1.85rem);
+  position: relative;
+  isolation: isolate;
+  padding: 0;
+  min-width: 0;
+  overflow: visible;
+  background: #f5f4f0;
+}
+
+/* Obrys przezroczysty w tle — bez wypełnienia */
+.historia__obrys-wrap {
+  position: absolute;
+  z-index: 0;
+  left: 48%;
+  top: 50%;
+  transform: translate(-18%, calc(-50% - 26px));
+  display: grid;
+  justify-items: start;
+  height: calc(100% + (4.75 * var(--lead-size)));
+  width: auto;
+  pointer-events: none;
+}
+
+.historia__obrys {
+  grid-area: 1 / 1;
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
+  user-select: none;
+}
+
+.historia__obrys--fill {
+  display: none;
+}
+
+.historia__obrys--stroke {
+  z-index: 0;
+  opacity: 0.38;
+  filter: brightness(0);
+}
+
+.historia__copy-inner {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  max-width: none;
+  width: 100%;
+}
+
+.historia__lead-block {
+  --lead-size: clamp(1.2rem, 2.15vw, 1.85rem);
+  --lead-lh: 1.3;
+  display: flow-root;
+  width: 100%;
+  margin: 0 0 clamp(1.65rem, 3.5vw, 2.35rem);
+}
+
+.historia__label {
+  float: left;
+  margin: 0 2ch 0 0;
+  height: calc(var(--lead-size) * var(--lead-lh));
+  display: flex;
+  align-items: center;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-size: clamp(0.65rem, 1vw, 0.75rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(24, 24, 24, 0.4);
+  line-height: 1;
+}
+
+.historia__lead {
+  margin: 0;
+  text-indent: 0;
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-size: var(--lead-size);
+  font-weight: 500;
+  line-height: var(--lead-lh);
+  letter-spacing: 0.01em;
+  color: #181818;
+  text-wrap: pretty;
+}
+
+.historia__body {
+  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-size: clamp(0.88rem, 1.25vw, 0.98rem);
+  line-height: 1.75;
+  color: var(--ow-text);
+}
+
+.historia__body p {
+  margin: 0 0 20px;
+  text-wrap: pretty;
+}
+
+.historia__body p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 860px) {
+  .dabrow__lead-block,
+  .dabrow__aside,
+  .dabrow__photo {
+    grid-column: 1 / -1;
+    max-width: none;
+    margin-left: 0;
+  }
+
+  .dabrow__photo {
+    grid-template-columns: minmax(0, 1fr) minmax(5.5rem, 8rem);
+    max-width: none;
+  }
+
+  .dabrow__label {
+    position: static;
+    transform: none;
+    display: block;
+    width: auto;
+    margin-bottom: 0.65rem;
+  }
+
+  .dabrow__lead {
+    text-indent: 0;
+  }
+
+  .historia {
+    padding-inline: clamp(1rem, 4vw, 1.35rem);
+  }
+
+  .historia__bg {
+    background-attachment: scroll;
+  }
+
+  .historia__card {
+    width: 100%;
+    padding: 40px clamp(1.25rem, 4vw, 1.85rem);
+  }
+
+  .historia__stage {
+    grid-template-columns: minmax(8.5rem, 10.5rem) minmax(0, 1fr);
+    column-gap: 1.25rem;
+    width: 100%;
+  }
+
+  .historia__photos {
+    width: auto;
+  }
+
+  .historia__label {
+    float: none;
+    display: block;
+    height: auto;
+    margin: 0 0 0.65rem;
+  }
+
+  .historia__obrys-wrap {
+    left: 48%;
+  }
+}

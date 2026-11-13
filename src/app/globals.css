@@ -894,14 +894,14 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 /* Sekcja 3: reka + tło żołnierzy — szerszy kontener, więcej powietrza */
 .historia {
   --lead-size: clamp(1.2rem, 2.15vw, 1.85rem);
+  --historia-ink: #f5f4f0;
   position: relative;
   z-index: 1;
   width: 100%;
   margin-top: clamp(4.5rem, 10vw, 7.5rem);
-  /* Lżejsze granatowe pasy nad/pod ramką — tylko padding, bez przebudowy siatki */
   padding: 48px clamp(1.25rem, 4vw, 2.5rem);
   overflow: visible;
-  background: var(--ow-navy);
+  background: #0f1c2e;
 }
 
 .historia__bg {
@@ -919,7 +919,8 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 .historia__bg-shade {
   position: absolute;
   inset: 0;
-  background: color-mix(in srgb, var(--ow-navy) 58%, transparent);
+  /* Mocna nakładka jak stopka — czytelność jasnego tekstu */
+  background: rgba(15, 28, 46, 0.9);
 }
 
 .historia__inner {
@@ -928,7 +929,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   display: flex;
   justify-content: center;
   width: 100%;
-  max-width: 82rem;
+  max-width: 1120px;
   margin-inline: auto;
   overflow: visible;
 }
@@ -937,11 +938,11 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  width: max-content;
-  max-width: 100%;
+  width: 100%;
+  max-width: 1120px;
   margin: 0;
   padding: 64px 72px;
-  background: #f5f4f0;
+  background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 0;
   box-shadow: none;
@@ -958,7 +959,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   line-height: 1.12;
   letter-spacing: 0.045em;
   text-transform: uppercase;
-  color: var(--ow-heading);
+  color: var(--historia-ink);
   text-align: left;
   text-wrap: balance;
 }
@@ -966,10 +967,10 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 /* Zdjęcia = wysokość tekstu (stretch); tekst szerszy, zdjęcia trochę węższe */
 .historia__stage {
   display: grid;
-  grid-template-columns: 13.5rem 44rem;
-  column-gap: 48px;
+  grid-template-columns: 13.5rem minmax(0, 1fr);
+  column-gap: 56px;
   align-items: stretch;
-  width: max-content;
+  width: 100%;
   max-width: 100%;
   overflow: visible;
 }
@@ -1017,7 +1018,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   padding: 0;
   min-width: 0;
   overflow: visible;
-  background: #f5f4f0;
+  background: transparent;
 }
 
 /* Obrys przezroczysty w tle — bez wypełnienia */
@@ -1052,8 +1053,8 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
 .historia__obrys--stroke {
   z-index: 0;
-  opacity: 0.38;
-  filter: brightness(0);
+  opacity: 0.08;
+  filter: brightness(0) invert(1);
 }
 
 .historia__copy-inner {
@@ -1083,7 +1084,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: rgba(24, 24, 24, 0.4);
+  color: color-mix(in srgb, var(--historia-ink) 45%, transparent);
   line-height: 1;
 }
 
@@ -1095,7 +1096,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   font-weight: 500;
   line-height: var(--lead-lh);
   letter-spacing: 0.01em;
-  color: #181818;
+  color: var(--historia-ink);
   text-wrap: pretty;
 }
 
@@ -1103,12 +1104,13 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
   font-size: clamp(0.88rem, 1.25vw, 0.98rem);
   line-height: 1.75;
-  color: var(--ow-text);
+  color: var(--historia-ink);
 }
 
 .historia__body p {
   margin: 0 0 20px;
   text-wrap: pretty;
+  color: var(--historia-ink);
 }
 
 .historia__body p:last-child {
