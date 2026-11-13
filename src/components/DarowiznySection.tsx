@@ -47,19 +47,21 @@ export function DarowiznySection() {
                 </p>
               </div>
 
-              <div className="darowizny__field">
-                <p className="darowizny__label">BIC (SWIFT)</p>
-                <p className="darowizny__value">PPABPLPKXXX</p>
-              </div>
+              <div className="darowizny__row">
+                <div className="darowizny__field">
+                  <p className="darowizny__label">Bank</p>
+                  <p className="darowizny__value">
+                    BNP Paribas Bank Polska S.A.
+                    <span className="darowizny__sub">
+                      Kasprzaka 2, 01-211 Warszawa
+                    </span>
+                  </p>
+                </div>
 
-              <div className="darowizny__field">
-                <p className="darowizny__label">Bank</p>
-                <p className="darowizny__value">
-                  BNP Paribas Bank Polska S.A.
-                  <span className="darowizny__sub">
-                    Kasprzaka 2, 01-211 Warszawa
-                  </span>
-                </p>
+                <div className="darowizny__field">
+                  <p className="darowizny__label">BIC (SWIFT)</p>
+                  <p className="darowizny__value">PPABPLPKXXX</p>
+                </div>
               </div>
             </div>
 
