@@ -1158,6 +1158,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     margin-top: 0.18em;
     gap: 0.08em;
     white-space: normal;
+    transform: translateY(-2px);
   }
 
   .manifest__title-word {
