@@ -1207,10 +1207,12 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     align-items: stretch;
     justify-content: center;
     text-align: left;
-    max-width: none;
+    max-width: 100%;
     width: 100%;
+    min-width: 0;
     gap: 0;
-    padding-inline: clamp(1.35rem, 6vw, 1.85rem);
+    padding-inline: var(--ow-page-x);
+    box-sizing: border-box;
     /* całość hero trochę wyżej */
     transform: translateY(-28px);
   }
@@ -1267,33 +1269,36 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
   .manifest__title {
     width: 100%;
-    margin: 0;
-    font-size: clamp(2.65rem, calc((100vw - 2.8rem) / 7), 3.55rem);
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    line-height: 1;
-    text-align: justify;
-    text-align-last: justify;
     max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    /* mieści „Stowarzyszenie” w szerokości ekranu minus marginesy */
+    font-size: clamp(1.9rem, 8.2vw, 2.65rem);
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.05;
+    text-align: justify;
+    overflow-wrap: anywhere;
+    word-break: normal;
     box-sizing: border-box;
   }
 
   .manifest__title > .manifest__reveal--title-a {
     display: block;
     width: 100%;
-    letter-spacing: 0.06em;
-    text-align: justify;
-    text-align-last: justify;
+    max-width: 100%;
   }
 
   .manifest__title-line {
     display: flex;
+    flex-wrap: nowrap;
     justify-content: space-between;
     align-items: baseline;
     width: 100%;
-    margin-top: 0.12em;
-    gap: 0.5rem;
-    white-space: nowrap;
+    max-width: 100%;
+    min-width: 0;
+    margin-top: 0.1em;
+    gap: 0.35rem;
   }
 
   .manifest__title,
@@ -1303,6 +1308,8 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
   .manifest__title-word {
     display: inline-block;
+    min-width: 0;
+    flex: 0 1 auto;
   }
 
   .manifest__title-word + .manifest__title-word {
@@ -1311,13 +1318,15 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
   .manifest__lead {
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
     margin: 1.85rem 0 0;
-    max-width: none;
-    font-size: clamp(1.08rem, 4.2vw, 1.22rem);
+    font-size: clamp(1.02rem, 3.9vw, 1.15rem);
     line-height: 1.55;
     text-align: justify;
     hyphens: auto;
     -webkit-hyphens: auto;
+    overflow-wrap: break-word;
     text-wrap: pretty;
     color: #1a1a1a;
     box-sizing: border-box;
