@@ -4,6 +4,7 @@ date: "2021-09-10"
 excerpt: "15 grudnia 1938 Dąbrowszczacy postanowili zorganizować w miasteczku Sant Pere de Torrelló Wielki Festiwal Narodowości XIII Brygady Międzynarodowej im. J. Dąbrowskiego. W skład Brygady wchodzili ochotnicy narodowości polskiej, żydowskiej, węgierskiej, ukraińskiej,…"
 image: "/aktualnosci/sant-pere-de-torrello.jpg"
 source: "https://www.ochotnicywolnosci.org/sant-pere-de-torrello/"
+kind: "artykul"
 ---
 
 Pożegnanie Dąbrowszczaków w Sant Pere de Torelló

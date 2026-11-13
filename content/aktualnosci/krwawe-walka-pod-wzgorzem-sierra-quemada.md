@@ -4,6 +4,7 @@ date: "2021-02-17"
 excerpt: "16 lutego 1938 roku Dąbrowszczacy skierowani na front Estremadurski otrzymali zadanie zdobycia frankistowskich pozycji na wzgórzach Sierra Quemada pod miejscowością Peraleda del Zaucejo. Bitwa była jednocześnie chrztem bojowym dla nowopowstałej w ramach Batalionu Palafoxa…"
 image: "/aktualnosci/krwawe-walka-pod-wzgorzem-sierra-quemada.jpg"
 source: "https://www.ochotnicywolnosci.org/krwawe-walka-pod-wzgorzem-sierra-quemada/"
+kind: "artykul"
 ---
 
 16 lutego 1938 roku Dąbrowszczacy skierowani na front Estremadurski otrzymali zadanie zdobycia frankistowskich pozycji na wzgórzach Sierra Quemada pod miejscowością Peraleda del Zaucejo. Bitwa była jednocześnie chrztem bojowym dla nowopowstałej w ramach Batalionu Palafoxa żydowskiej Kompanii im. Naftalego Botwina (w jednostce oprócz żydowskich ochotników – w dużej mierze polskiego pochodzenia – byli także Polacy, Arabowie i Hiszpanie). Bitwa obnażyła wiele słabości Brygad Międzynarodowych i zakończyła się masakrą żydowskiej kompanii, w której zginęło – w zależności od relacji – od 50 do 80 procent żołnierzy.

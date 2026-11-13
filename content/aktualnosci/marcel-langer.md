@@ -4,6 +4,7 @@ date: "2022-01-10"
 excerpt: "Marcel (Mendel) Langer urodził się w 1903 roku w Szczucinie w ówczesnej Galicji, wychował się w Tarnowie. Jego ojciec należał do Bundu. W 1920 roku rodzina emigruje do Palestyny, gdzie Marcel podejmuje pracę w warsztatach kolejowych w Hajfie."
 image: "/aktualnosci/marcel-langer.jpg"
 source: "https://www.ochotnicywolnosci.org/marcel-langer/"
+kind: "artykul"
 ---
 
 Marcel (Mendel) Langer urodził się w 1903 roku w Szczucinie w ówczesnej Galicji, wychował się w Tarnowie. Jego ojciec należał do Bundu. W 1920 roku rodzina emigruje do Palestyny, gdzie Marcel podejmuje pracę w warsztatach kolejowych w Hajfie. Tam styka się ze środowiskami rewolucyjnymi i przystępuje do Komunistycznej Partii Palestyny oraz do związków zawodowych. Za swoją działalność polityczną trafia do więzienia, po którego opuszczeniu wyjeżdża w 1930 roku do Francji, gdzie aktywnie kontynuuje działalność w związkach zawodowych.

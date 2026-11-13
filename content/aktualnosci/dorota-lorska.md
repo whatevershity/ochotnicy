@@ -4,6 +4,7 @@ date: "2021-03-08"
 excerpt: "Dorota Lorska (z d. Goldszajder) urodziła się w 1913 roku w Kielcach. W 1930 roku wyjechała na studia do Pragi, gdzie ukończyła wydział lekarski na Uniwersytecie Karola. Od wczesnych lat młodości przejawiała zainteresowanie walką ruchu robotniczego, pozostawała jednak…"
 image: "/aktualnosci/dorota-lorska.jpg"
 source: "https://www.ochotnicywolnosci.org/dorota-lorska/"
+kind: "artykul"
 ---
 
 Dorota Lorska (z d. Goldszajder) urodziła się w 1913 roku w Kielcach. W 1930 roku wyjechała na studia do Pragi, gdzie ukończyła wydział lekarski na Uniwersytecie Karola. Od wczesnych lat młodości przejawiała zainteresowanie walką ruchu robotniczego, pozostawała jednak bezpartyjna. W 1937 roku wzięła fikcyjny ślub, aby jako Dora Klein móc zmienić obywatelstwo i wyjechać legalnie do Hiszpanii ze szpitalem polowym im. Jana Amosa Komeńskiego.

@@ -4,6 +4,7 @@ date: "2021-02-09"
 excerpt: "24 stycznia 1939, po raz drugi powołano do życia XIII Brygadę Międzynarodową im. Jarosława Dąbrowskiego. Gdy większość międzynarodowych ochotników i ochotniczek wskutek demobilizacji dotarła do swoich ojczyzn, wielu – nie mogąc opuścić Hiszpanii – powróciło do walk."
 image: "/aktualnosci/polscy-ochotnicy-po-raz-drugi_.jpg"
 source: "https://www.ochotnicywolnosci.org/polscy-ochotnicy-po-raz-drugi_/"
+kind: "artykul"
 ---
 
 24 stycznia 1939, po raz drugi powołano do życia XIII Brygadę Międzynarodową im. Jarosława Dąbrowskiego. Gdy większość międzynarodowych ochotników i ochotniczek wskutek demobilizacji dotarła do swoich ojczyzn, wielu – nie mogąc opuścić Hiszpanii – powróciło do walk. To zapomniany końcowy epizod historii bohaterek i bohaterów Brygad Międzynarodowych.
