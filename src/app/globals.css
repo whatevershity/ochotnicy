@@ -552,66 +552,77 @@ body:has(.manifest) .site-menu {
     position: fixed;
     inset: 0;
     z-index: 1;
-    background: rgba(250, 250, 247, 0.42);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: rgba(1, 22, 39, 0.18);
     pointer-events: auto;
   }
 
+  /* Paski jak Projekty — wysuwają się pod EN / hamburgerem */
   .site-menu.is-open .site-menu__panel {
     display: block;
     position: fixed;
-    top: 4.25rem;
-    left: var(--ow-page-x);
-    right: var(--ow-page-x);
+    top: 0;
+    left: 0;
+    right: 0;
     z-index: 2;
     margin: 0;
-    padding: 0;
+    padding: 4.1rem 0 0;
     background: transparent;
     border: 0;
     pointer-events: auto;
-    animation: site-menu-fade 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: site-menu-drop 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .site-menu__panel-list {
     display: flex;
     flex-direction: column;
-    align-items: flex-end;
-    gap: 0.85rem;
+    width: 100%;
+    border-top: 3px solid var(--ow-accent);
+  }
+
+  .site-menu__panel-list li {
+    margin: 0;
+    padding: 0;
+    width: 100%;
   }
 
   .site-menu__panel-list li + li {
     border-top: 0;
   }
 
-  .site-menu__panel-link {
-    width: auto;
-    max-width: 100%;
-    padding: 0.15rem 0;
+  .site-menu__panel-link.ow-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: none;
+    min-height: 4.75rem;
+    margin: 0;
+    padding: 1.25rem 1.25rem;
+    border: 0;
+    border-bottom: 3px solid var(--ow-accent);
+    border-radius: 0;
     font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-    font-size: clamp(1.85rem, 8vw, 2.45rem);
+    font-size: clamp(1.35rem, 5.5vw, 1.75rem);
     font-weight: 700;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.04em;
     line-height: 1.1;
     text-transform: uppercase;
-    text-align: right;
-    color: var(--ow-heading);
-    background: transparent;
-    transition: color 0.25s ease;
+    text-align: center;
   }
 
-  .site-menu__panel-link:hover,
-  .site-menu__panel-link:focus-visible {
-    color: var(--ow-accent);
-    background: transparent;
-    text-decoration: none;
+  .site-menu__panel-link.ow-btn--sweep:hover,
+  .site-menu__panel-link.ow-btn--sweep:focus,
+  .site-menu__panel-link.ow-btn--sweep:focus-visible,
+  .site-menu__panel-link.ow-btn--sweep:active {
+    border-color: transparent;
+    border-bottom-color: #fafaf7;
   }
 }
 
-@keyframes site-menu-fade {
+@keyframes site-menu-drop {
   from {
     opacity: 0;
-    transform: translateY(-0.4rem);
+    transform: translateY(-0.75rem);
   }
   to {
     opacity: 1;
@@ -635,6 +646,7 @@ body:has(.manifest) .site-menu {
     animation: none;
   }
 }
+
 
 .lang-toggle.ow-btn {
   min-width: 2.55rem;

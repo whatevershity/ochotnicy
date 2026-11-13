@@ -98,20 +98,16 @@ export function SiteMenu() {
         onClick={() => setOpen(false)}
       />
 
-      <div
-        id={panelId}
-        className="site-menu__panel"
-        hidden={!open}
-      >
-        <ul className="site-menu__panel-list">
+      <div id={panelId} className="site-menu__panel" hidden={!open}>
+        <ul className="site-menu__panel-list" aria-label="Menu">
           {LINKS.map((item) => (
             <li key={item.href}>
               <a
-                className="site-menu__panel-link"
                 href={item.href}
+                className="ow-btn ow-btn--sweep site-menu__panel-link"
                 onClick={() => setOpen(false)}
               >
-                {item.label}
+                <span className="ow-btn__label">{item.label}</span>
               </a>
             </li>
           ))}
