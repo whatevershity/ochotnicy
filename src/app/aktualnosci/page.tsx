@@ -6,6 +6,7 @@ import {
   getAllAktualnosci,
   layoutForIndex,
 } from "@/lib/aktualnosci";
+import { firstSentences, hasMoreAfter } from "@/lib/excerpt";
 
 export const metadata = {
   title: "Aktualności — Stowarzyszenie Ochotnicy Wolności",
@@ -25,8 +26,7 @@ export default async function AktualnosciPage() {
           <Link href="/">← Strona główna</Link>
         </p>
         <header className="news-page__header">
-          <p className="news__eyebrow">Aktualności</p>
-          <h1 className="news-page__title">Wszystkie aktualności</h1>
+          <h1 className="news__title">Aktualności</h1>
         </header>
 
         {posts.length === 0 ? (
@@ -36,6 +36,14 @@ export default async function AktualnosciPage() {
             {posts.map((post, index) => {
               const layout = layoutForIndex(index);
               const isArtykul = post.kind === "artykul";
+              const source = (post.excerpt || post.body).replace(/\s+/g, " ").trim();
+              const teaser = firstSentences(source, 2);
+              const more =
+                !post.listOnly &&
+                (hasMoreAfter(source, teaser) ||
+                  post.body.replace(/\s+/g, " ").trim().length >
+                    teaser.length + 24);
+
               const rowClass = [
                 "news-list__row",
                 `news-list__row--${layout}`,
@@ -51,10 +59,10 @@ export default async function AktualnosciPage() {
                     <Image
                       src={post.image}
                       alt=""
-                      width={720}
-                      height={480}
+                      width={900}
+                      height={675}
                       className="news-list__img"
-                      sizes="(max-width: 768px) 100px, 120px"
+                      sizes="(max-width: 768px) 42vw, 220px"
                       unoptimized={
                         post.image.startsWith("/api/") ||
                         post.image.startsWith("http")
@@ -66,22 +74,32 @@ export default async function AktualnosciPage() {
 
               const copy = (
                 <div className="news-list__copy">
-                  <h2 className="news-list__title">{post.title}</h2>
-                  {post.listOnly ? (
-                    <div className="news-list__inline-body">
-                      {post.body.split(/\n\n+/).map((para) => (
-                        <p key={para.slice(0, 40)}>{para}</p>
-                      ))}
+                  <div className="news-list__copy-top">
+                    <div className="news-list__meta">
+                      {isArtykul ? (
+                        <span className="news__date news__date--kind">
+                          Artykuł
+                        </span>
+                      ) : (
+                        <time className="news__date" dateTime={post.date}>
+                          {formatAktualnoscDate(post.date)}
+                        </time>
+                      )}
                     </div>
-                  ) : null}
-                  <div className="news-list__meta">
-                    <time className="news__date" dateTime={post.date}>
-                      {formatAktualnoscDate(post.date)}
-                    </time>
-                    {isArtykul ? (
-                      <span className="news-list__badge">Artykuł</span>
+                    <h2 className="news-list__title">{post.title}</h2>
+                    {post.listOnly ? (
+                      <div className="news-list__inline-body">
+                        {post.body.split(/\n\n+/).map((para) => (
+                          <p key={para.slice(0, 40)}>{para}</p>
+                        ))}
+                      </div>
+                    ) : teaser ? (
+                      <p className="news-list__excerpt">{teaser}</p>
                     ) : null}
                   </div>
+                  {more ? (
+                    <span className="news-list__more">czytaj dalej</span>
+                  ) : null}
                 </div>
               );
 
