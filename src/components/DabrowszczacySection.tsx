@@ -138,7 +138,7 @@ export function DabrowszczacySection() {
             haśle „za wolność waszą i naszą”, pozostaje dla nas ważna i zasługuje
             na pielęgnowanie.
           </p>
-          <Link href="/#projekty" className="ow-btn ow-btn--solid">
+          <Link href="/#projekty" className="ow-btn ow-btn--sweep">
             NASZE PROJEKTY
           </Link>
         </div>
