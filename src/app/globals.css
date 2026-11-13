@@ -1014,52 +1014,13 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 .historia__copy {
   --lead-size: clamp(1.2rem, 2.15vw, 1.85rem);
   position: relative;
-  isolation: isolate;
   padding: 0;
   min-width: 0;
   overflow: visible;
   background: transparent;
 }
 
-/* Obrys przezroczysty w tle — bez wypełnienia */
-.historia__obrys-wrap {
-  position: absolute;
-  z-index: 0;
-  left: 48%;
-  top: 50%;
-  transform: translate(-18%, calc(-50% - 26px));
-  display: grid;
-  justify-items: start;
-  height: calc(100% + (4.75 * var(--lead-size)));
-  width: auto;
-  pointer-events: none;
-}
-
-.historia__obrys {
-  grid-area: 1 / 1;
-  display: block;
-  height: 100%;
-  width: auto;
-  max-width: none;
-  max-height: none;
-  object-fit: contain;
-  object-position: center;
-  user-select: none;
-}
-
-.historia__obrys--fill {
-  display: none;
-}
-
-.historia__obrys--stroke {
-  z-index: 0;
-  opacity: 0.08;
-  filter: brightness(0) invert(1);
-}
-
 .historia__copy-inner {
-  position: relative;
-  z-index: 1;
   margin: 0;
   max-width: none;
   width: 100%;
@@ -1171,10 +1132,6 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     display: block;
     height: auto;
     margin: 0 0 0.65rem;
-  }
-
-  .historia__obrys-wrap {
-    left: 48%;
   }
 }
 
