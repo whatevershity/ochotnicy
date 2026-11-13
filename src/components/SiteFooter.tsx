@@ -233,11 +233,11 @@ export function SiteFooter() {
               ))}
             </ul>
 
-            <hr className="site-footer__contact-rule" aria-hidden />
-
-            <a className="site-footer__legal-link" href="/polityka-prywatnosci">
-              Polityka prywatności
-            </a>
+            <div className="site-footer__legal">
+              <a className="site-footer__legal-link" href="/polityka-prywatnosci">
+                Polityka prywatności
+              </a>
+            </div>
           </div>
         </div>
       </div>

@@ -460,6 +460,8 @@ body:has(.manifest) .site-menu {
     clamp(3.25rem, 8svh, 5rem)
     clamp(1.35rem, 3.5vw, 2.75rem)
     clamp(3.5rem, 9svh, 5.25rem);
+  display: flex;
+  justify-content: center;
 }
 
 .sr-only {
@@ -476,9 +478,12 @@ body:has(.manifest) .site-menu {
 
 .site-footer__layout {
   display: grid;
+  width: fit-content;
+  max-width: 100%;
   grid-template-columns: minmax(0, 1fr) auto minmax(12rem, 0.72fr);
   column-gap: clamp(1.25rem, 2.8vw, 2.35rem);
   align-items: stretch;
+  margin-inline: auto;
 }
 
 .site-footer__cols {
@@ -652,20 +657,21 @@ body:has(.manifest) .site-menu {
   align-items: center;
   gap: 1rem;
   list-style: none;
-  margin: calc(1.35rem + 9px) 0 0;
+  margin: calc(1.85rem + 9px) 0 0;
   padding: 0;
 }
 
-.site-footer__contact-rule {
-  display: block;
-  width: 100%;
-  height: 0;
-  margin: 1.45rem 0 1rem;
-  border: 0;
+.site-footer__legal {
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 1.85rem;
+  padding-top: 1rem;
   border-top: 1px solid rgba(250, 250, 247, 0.28);
+  padding-inline: 0.55rem;
 }
 
 .site-footer__legal-link {
+  display: inline-block;
   font-family: var(--font-montserrat), "Montserrat", sans-serif;
   font-size: 0.72rem;
   font-weight: 400;
@@ -673,6 +679,7 @@ body:has(.manifest) .site-menu {
   line-height: 1.4;
   color: #ffffff;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .site-footer__legal-link:hover {
