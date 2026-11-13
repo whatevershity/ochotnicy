@@ -1276,6 +1276,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     margin: 0;
     /* pełna szerokość minus padding — maksymalny czytelny rozmiar „STOWARZYSZENIE” */
     font-size: clamp(2.4rem, calc((100vw - 2.4rem) / 8), 3.15rem);
+    font-weight: 700;
     letter-spacing: 0;
     line-height: 1.05;
     text-align: left;
