@@ -38,8 +38,8 @@ const HISTORIA_PHOTOS = [
 ] as const;
 
 /**
- * Sekcja 2: o nas + zdjęcie.
- * Sekcja 3 (reka + tło żołnierzy): tytuł, zdjęcia | tekst + obrys.
+ * Sekcja 2: o nas (asymetryczna typografia) + zdjęcie.
+ * Sekcja 3: historia.
  */
 export function DabrowszczacySection() {
   return (
@@ -49,17 +49,19 @@ export function DabrowszczacySection() {
       className="dabrow"
     >
       <div className="dabrow__inner">
-        <div className="dabrow__lead-block">
-          <p className="dabrow__label">o nas</p>
-          <h2 id="dabrowszczacy-heading" className="dabrow__lead">
-            {LEAD}
-          </h2>
-        </div>
+        <div className="dabrow__prose">
+          <div className="dabrow__lead-block">
+            <p className="dabrow__label">o nas</p>
+            <h2 id="dabrowszczacy-heading" className="dabrow__lead">
+              {LEAD}
+            </h2>
+          </div>
 
-        <div className="dabrow__aside">
-          {ASIDE.map((paragraph) => (
-            <p key={paragraph.slice(0, 32)}>{paragraph}</p>
-          ))}
+          <div className="dabrow__aside">
+            {ASIDE.map((paragraph) => (
+              <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+            ))}
+          </div>
         </div>
 
         <figure className="dabrow__photo">
