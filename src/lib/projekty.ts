@@ -108,7 +108,7 @@ export const PROJEKTY: Projekt[] = [
     body: [
       "W 2021 roku podjęliśmy współpracę z Lewacką Szmatą, firmą produkującą ubrania zawierające lewicowy przekaz.",
       "W ramach współpracy powstały oryginalne grafiki autorstwa Adama Walasa, członka naszego stowarzyszenia, nawiązujące do Dąbrowszczaków.",
-      "W ramach serii koszulek (oraz innych przedmiotów dostępnych w ofercie Lewackiej Szmaty) dostępne są na obecną chwilę trzy wzory:",
+      "Obecnie dostępne są trzy wzory:",
       "– wzór nawiązujący do naszego muralu w Warszawie",
       "– wzór upamiętniający XIII Brygadę Międzynarodową im. J. Dąbrowskiego",
       "– wzór upamiętniający żydowsko-polskich ochotników z kompanii im. N. Botwina.",
