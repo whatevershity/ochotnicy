@@ -524,16 +524,31 @@ body:has(.manifest) .site-menu {
 }
 
 @media (max-width: 820px) {
-  .site-menu__desktop {
-    display: none;
+  .site-menu {
+    background: transparent;
+    pointer-events: none;
+  }
+
+  .site-menu__desktop,
+  .site-menu__home {
+    display: none !important;
+  }
+
+  .site-menu__bar {
+    justify-content: flex-end;
+    padding: 0.65rem var(--ow-page-x);
+    pointer-events: none;
   }
 
   .site-menu__mobile-tools {
     display: inline-flex;
+    pointer-events: auto;
   }
 
-  .site-menu__bar {
-    padding-inline: var(--ow-page-x);
+  .site-menu__burger,
+  .lang-toggle {
+    background: var(--ow-accent);
+    border-color: #fff;
   }
 
   /* Na mobile otwarte menu zawsze nad treścią (także na stronie z hero) */
@@ -543,6 +558,12 @@ body:has(.manifest) .site-menu {
     top: 0;
     left: 0;
     right: 0;
+    background: var(--ow-accent);
+    pointer-events: auto;
+  }
+
+  .site-menu.is-open .site-menu__bar {
+    background: var(--ow-accent);
   }
 }
 
