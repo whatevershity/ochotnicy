@@ -82,12 +82,13 @@ export function ManifestSection() {
       >
         <div className="manifest__grid relative z-10 w-full">
           <div className="manifest__copy">
-            <p className="manifest__kicker manifest__reveal manifest__reveal--title-a">
-              Stowarzyszenie
-            </p>
             <h1 id="manifest-heading" className="manifest__title">
+              <LetterTrack
+                word="Stowarzyszenie"
+                className="manifest__reveal manifest__reveal--title-a"
+              />
               <span className="manifest__title-line manifest__reveal manifest__reveal--title-b">
-                <LetterTrack word="Ochotnicy" />
+                <LetterTrack word="Ochotnicy" spread />
                 <LetterTrack word="Wolności" spread />
               </span>
             </h1>

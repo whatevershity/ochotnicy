@@ -1293,7 +1293,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     display: none;
   }
 
-  /* Blok tytuł + opis: wyśrodkowany; szerokość = „Ochotnicy” */
+  /* Blok tytuł + opis: wyśrodkowany; szerokość = „Stowarzyszenie” */
   .manifest__copy {
     display: flex;
     flex-direction: column;
@@ -1304,21 +1304,9 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     margin-inline: auto;
   }
 
-  .manifest__kicker {
-    margin: 0 0 0.55rem;
-    font-family: var(--font-montserrat), "Montserrat", sans-serif;
-    font-size: clamp(0.72rem, 2.8vw, 0.85rem);
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    line-height: 1.2;
-    text-transform: uppercase;
-    text-align: center;
-    color: rgba(26, 26, 26, 0.55);
-  }
-
   /*
-   * Tytuł: „Ochotnicy” zadaje szerokość.
-   * „Wolności” — litery równomiernie na tę samą szerokość.
+   * Tytuł: „Stowarzyszenie” zadaje szerokość.
+   * „Ochotnicy” / „Wolności” — litery równomiernie na tę samą szerokość.
    */
   .manifest__title {
     display: flex;
@@ -1363,9 +1351,8 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    width: max-content;
-    max-width: 100%;
-    margin-top: 0;
+    width: 100%;
+    margin-top: 0.06em;
     gap: 0.02em;
     color: var(--ow-accent);
   }
