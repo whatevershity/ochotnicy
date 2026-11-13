@@ -1,5 +1,5 @@
 /**
- * Stopka: Nawigacja (+ Admin) → Darowizny → Przyjaciele | Kontakt (+ media).
+ * Stopka: Nawigacja (+ Admin) → Zaprzyjaźnione organizacje | Kontakt (+ media).
  */
 
 const NAV = [
@@ -115,21 +115,10 @@ export function SiteFooter() {
               </ul>
             </div>
 
-            <div className="site-footer__col">
-              <p className="site-footer__col-name">Darowizny</p>
-              <hr className="site-footer__rule" aria-hidden />
-              <p className="site-footer__account">
-                79 1750 0012 0000 0000 3781 8399
-              </p>
-              <p className="site-footer__muted site-footer__tiny">
-                BNP Paribas · tytuł: „Darowizna”
-              </p>
-            </div>
-
-            <div className="site-footer__col site-footer__col--quiet">
+            <div className="site-footer__col site-footer__col--friends">
               <p className="site-footer__col-name">Zaprzyjaźnione organizacje</p>
               <hr className="site-footer__rule" aria-hidden />
-              <ul className="site-footer__links site-footer__links--quiet">
+              <ul className="site-footer__links site-footer__links--friends">
                 {FRIENDS.map((item) => (
                   <li key={item.label}>
                     <a
