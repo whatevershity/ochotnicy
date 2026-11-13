@@ -1391,6 +1391,19 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   object-position: center;
 }
 
+.projekty__media-empty {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--ow-navy) 6%, #e8e8e4) 0%,
+      #e8e8e4 48%,
+      color-mix(in srgb, var(--ow-navy) 4%, #f3f3ef) 100%
+    );
+}
+
 .projekty__feature-copy {
   display: flex;
   flex-direction: column;

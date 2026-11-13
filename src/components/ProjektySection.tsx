@@ -4,16 +4,47 @@ import Image from "next/image";
 import { useMemo, useState } from "react";
 import { PROJEKTY, PROJEKTY_DEFAULT_ID, type Projekt } from "@/lib/projekty";
 
+function ProjectMedia({
+  project,
+  sizes,
+  priority = false,
+  className,
+}: {
+  project: Projekt;
+  sizes: string;
+  priority?: boolean;
+  className: string;
+}) {
+  if (!project.image) {
+    return (
+      <span
+        className={`${className} projekty__media-empty`}
+        aria-label={project.imageAlt}
+        role="img"
+      />
+    );
+  }
+
+  return (
+    <Image
+      src={project.image}
+      alt={project.imageAlt}
+      fill
+      className={className}
+      sizes={sizes}
+      priority={priority}
+    />
+  );
+}
+
 function FeaturePanel({ project }: { project: Projekt }) {
   const [lead, ...rest] = project.body;
 
   return (
     <div className="projekty__feature">
       <div className="projekty__feature-media">
-        <Image
-          src={project.image}
-          alt={project.imageAlt}
-          fill
+        <ProjectMedia
+          project={project}
           className="projekty__feature-img"
           sizes="(max-width: 900px) 94vw, 58vw"
           priority
@@ -64,10 +95,8 @@ function ThumbCard({
       aria-label={`Pokaż projekt: ${project.title}`}
     >
       <span className="projekty__thumb-media">
-        <Image
-          src={project.image}
-          alt=""
-          fill
+        <ProjectMedia
+          project={project}
           className="projekty__thumb-img"
           sizes="(max-width: 900px) 44vw, 22vw"
         />
@@ -80,7 +109,7 @@ function ThumbCard({
 
 /**
  * Projekty — duże zdjęcie + opis w stylu wpisu,
- * obok miniatury (jak na początku); klik zamienia wyróżnienie.
+ * obok miniatury; klik zamienia wyróżnienie.
  */
 export function ProjektySection() {
   const [activeId, setActiveId] = useState(PROJEKTY_DEFAULT_ID);

@@ -5,15 +5,20 @@ export type Projekt = {
   teaser: string;
   /** Pełny opis pod dużym zdjęciem (akapity ze strony) */
   body: string[];
-  image: string;
+  /**
+   * Ścieżka do zdjęcia. `null` = puste miejsce (slot zostaje).
+   * Źródła: https://www.ochotnicywolnosci.org/projekty/
+   */
+  image: string | null;
   imageAlt: string;
   /** Opcjonalny CTA */
   cta?: { href: string; label: string; external?: boolean };
 };
 
 /**
- * Treść z https://www.ochotnicywolnosci.org/projekty/
+ * Treść i zdjęcia z https://www.ochotnicywolnosci.org/projekty/
  * Domyślnie wyróżniony: mural.
+ * Dziennik — na razie bez zdjęcia (slot pusty).
  */
 export const PROJEKTY: Projekt[] = [
   {
@@ -54,7 +59,7 @@ export const PROJEKTY: Projekt[] = [
       "Jeśli Twój krewny lub krewna walczyli w Hiszpanii w szeregach Dąbrowszczaków, napisz do nas: ochotnicywolnosci@gmail.com.",
     ],
     image: "/projekty/kwerendy.jpg",
-    imageAlt: "Kwerendy archiwalne dotyczące Dąbrowszczaków",
+    imageAlt: "Materiały z kwerend archiwalnych",
     cta: {
       href: "mailto:ochotnicywolnosci@gmail.com",
       label: "Napisz do nas",
@@ -67,7 +72,7 @@ export const PROJEKTY: Projekt[] = [
       "Zasób archiwalny Dąbrowszczaków we współpracy z Fundacją Ośrodek KARTA.",
     body: [
       "Dzięki współpracy z Fundacją Ośrodek Karta otworzyliśmy zasób archiwalny poświęcony Dąbrowszczakom w ramach archiwum fundacji.",
-      "Jeśli dysponujesz oryginalnymi dokumentami lub fotografiami związanymi z Dąbrowszczakami i chciałbyś lub chciałabyś przekazać je do naszego zasobu archiwalnego, gdzie zostaną one poddane profesjonalnej archiwizacji — napisz do nas!",
+      "Jeśli dysponujesz oryginalnymi dokumentami lub fotografiami związanymi z Dąbrowszczakami i chciałbyś/chciałabyś przekazać je do naszego zasobu archiwalnego, gdzie zostaną one poddane profesjonalnej archiwizacji — napisz do nas!",
       "Jeśli posiadasz materiały, które chcesz zachować, również zachęcamy do kontaktu — zajmujemy się digitalizacją fotografii oraz dokumentów.",
     ],
     image: "/projekty/archiwum.jpg",
@@ -88,8 +93,8 @@ export const PROJEKTY: Projekt[] = [
       "W przeciwieństwie do dotychczas wydanych wspomnień byłych Dąbrowszczaków „Bobruś” zapisywał swoje przemyślenia bezpośrednio we frontowych okopach, co czyni jego dziennik autentycznym i pozbawionym zewnętrznej ingerencji cenzorskiej lub redaktorskiej.",
       "Publikacja będzie opatrzona przypisami, objaśnieniami oraz materiałami uzupełniającymi.",
     ],
-    image: "/projekty/dziennik.jpg",
-    imageAlt: "Materiały związane z dziennikiem Borucha Nysenbauma",
+    image: null,
+    imageAlt: "Dziennik Borucha Nysenbauma — zdjęcie w przygotowaniu",
   },
   {
     id: "koszulki",
@@ -99,12 +104,13 @@ export const PROJEKTY: Projekt[] = [
     body: [
       "W 2021 roku podjęliśmy współpracę z Lewacką Szmatą, firmą produkującą ubrania zawierające lewicowy przekaz.",
       "W ramach współpracy powstały oryginalne grafiki autorstwa Adama Walasa, członka naszego stowarzyszenia, nawiązujące do Dąbrowszczaków.",
-      "W ramach serii koszulek (oraz innych przedmiotów dostępnych w ofercie Lewackiej Szmaty) dostępne są trzy wzory: nawiązujący do muralu w Warszawie, upamiętniający XIII Brygadę Międzynarodową im. J. Dąbrowskiego oraz żydowsko-polskich ochotników z kompanii im. N. Botwina. W planach są kolejne wzory.",
+      "W ramach serii koszulek (oraz innych przedmiotów dostępnych w ofercie Lewackiej Szmaty) dostępne są na obecną chwilę trzy wzory: wzór nawiązujący do naszego muralu w Warszawie, wzór upamiętniający XIII Brygadę Międzynarodową im. J. Dąbrowskiego oraz wzór upamiętniający żydowsko-polskich ochotników z kompanii im. N. Botwina.",
+      "W planach są kolejne wzory. Wszystkie koszulki i inne produkty z serii „Dąbrowszczacy” dostępne są w sklepie internetowym Lewackiej Szmaty.",
     ],
     image: "/projekty/koszulki.jpg",
-    imageAlt: "Koszulki z serii Dąbrowszczacy",
+    imageAlt: "Koszulka z serii Dąbrowszczacy",
     cta: {
-      href: "https://www.lewackaszmata.pl",
+      href: "https://lewackaszmata.pl/?s=D%C4%84BROWSZCZACY&post_type=product",
       label: "Zajrzyj do sklepu",
       external: true,
     },
