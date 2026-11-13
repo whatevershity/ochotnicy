@@ -35,7 +35,9 @@ export function AktualnosciTabs({
             }`}
             onClick={() => setTab("aktualnosci")}
           >
-            <span className="news-page__tab-face">Aktualności</span>
+            <span className="news-page__tab-shell">
+              <span className="news-page__tab-face">Aktualności</span>
+            </span>
           </button>
           <button
             type="button"
@@ -49,7 +51,9 @@ export function AktualnosciTabs({
             }`}
             onClick={() => setTab("artykuly")}
           >
-            <span className="news-page__tab-face">Artykuły</span>
+            <span className="news-page__tab-shell">
+              <span className="news-page__tab-face">Artykuły</span>
+            </span>
           </button>
         </div>
       </header>

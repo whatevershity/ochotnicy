@@ -1681,8 +1681,9 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
 .news-page__tabs {
   --tab-line: color-mix(in srgb, var(--ow-navy) 18%, transparent);
-  --tab-idle: color-mix(in srgb, var(--ow-navy) 4%, #f3f2ee);
-  --tab-active: color-mix(in srgb, var(--ow-navy) 10%, #e8eef4);
+  --tab-idle: color-mix(in srgb, var(--ow-navy) 6%, #ecebe7);
+  --tab-active: #ffffff;
+  --tab-cut: 0.75rem;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -1706,11 +1707,17 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   z-index: 2;
 }
 
-.news-page__tab-face {
-  position: relative;
+/* Shell = cienka linia wzdłuż ukosu; face = wypełnienie */
+.news-page__tab-shell {
   display: block;
-  z-index: 1;
-  padding: 0.48rem 1.15rem 0.58rem;
+  background: var(--tab-line);
+  transition: background-color 0.2s ease;
+}
+
+.news-page__tab-face {
+  display: block;
+  margin: 1px 1px 0;
+  padding: 0.45rem 1.15rem 0.55rem;
   font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   font-size: clamp(1.05rem, 1.8vw, 1.35rem);
   font-weight: 700;
@@ -1719,60 +1726,57 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   text-transform: uppercase;
   color: color-mix(in srgb, var(--ow-heading) 48%, transparent);
   background: var(--tab-idle);
-  border: 1px solid var(--tab-line);
-  border-bottom-color: transparent;
   transition:
     color 0.2s ease,
-    background-color 0.2s ease,
-    border-color 0.2s ease;
+    background-color 0.2s ease;
 }
 
-/* Aktualności: ukos na końcu (wewnętrzna prawa krawędź) */
-.news-page__tab--left .news-page__tab-face {
-  border-right: none;
-  border-radius: 0.55rem 0 0 0;
-  padding-right: 1.05rem;
-}
-
-.news-page__tab--left .news-page__tab-face::after {
-  content: "";
-  position: absolute;
-  top: -1px;
-  right: -0.72rem;
-  width: 1.35rem;
-  height: calc(100% + 1px);
-  background: inherit;
-  border-top: 1px solid var(--tab-line);
-  border-right: 1px solid var(--tab-line);
-  border-radius: 0 0.45rem 0 0;
-  transform: skewX(-18deg);
-  transform-origin: bottom left;
-  z-index: -1;
-  pointer-events: none;
-}
-
-/* Artykuły: ukos na początku (wewnętrzna lewa krawędź) */
-.news-page__tab--right .news-page__tab-face {
-  border-left: none;
-  border-radius: 0 0.55rem 0 0;
-  padding-left: 1.05rem;
-}
-
-.news-page__tab--right .news-page__tab-face::after {
-  content: "";
-  position: absolute;
-  top: -1px;
-  left: -0.72rem;
-  width: 1.35rem;
-  height: calc(100% + 1px);
-  background: inherit;
-  border-top: 1px solid var(--tab-line);
-  border-left: 1px solid var(--tab-line);
+/*
+  Ukos wewnętrzny jak na szkicu: ścięty górny narożnik ~45°
+  (Aktualności — prawy; Artykuły — lewy).
+*/
+.news-page__tab--left .news-page__tab-shell {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--tab-cut)) 0,
+    100% var(--tab-cut),
+    100% 100%,
+    0 100%
+  );
   border-radius: 0.45rem 0 0 0;
-  transform: skewX(18deg);
-  transform-origin: bottom right;
-  z-index: -1;
-  pointer-events: none;
+}
+
+.news-page__tab--left .news-page__tab-face {
+  padding-right: 1.3rem;
+  clip-path: polygon(
+    0 0,
+    calc(100% - calc(var(--tab-cut) - 1px)) 0,
+    100% calc(var(--tab-cut) - 1px),
+    100% 100%,
+    0 100%
+  );
+}
+
+.news-page__tab--right .news-page__tab-shell {
+  clip-path: polygon(
+    var(--tab-cut) 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 var(--tab-cut)
+  );
+  border-radius: 0 0.45rem 0 0;
+}
+
+.news-page__tab--right .news-page__tab-face {
+  padding-left: 1.3rem;
+  clip-path: polygon(
+    calc(var(--tab-cut) - 1px) 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 calc(var(--tab-cut) - 1px)
+  );
 }
 
 .news-page__tab:hover .news-page__tab-face {
@@ -1782,17 +1786,18 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 .news-page__tab.is-active .news-page__tab-face {
   color: var(--ow-heading);
   background: var(--tab-active);
-  border-color: color-mix(in srgb, var(--ow-navy) 22%, transparent);
-  border-bottom-color: var(--tab-active);
-  box-shadow: none;
-  text-decoration: none;
+}
+
+.news-page__tab.is-active .news-page__tab-shell {
+  background: var(--tab-line);
+  box-shadow: 0 1px 0 0 var(--tab-active);
 }
 
 .news-page__tab:focus-visible {
   outline: none;
 }
 
-.news-page__tab:focus-visible .news-page__tab-face {
+.news-page__tab:focus-visible .news-page__tab-shell {
   outline: 2px solid color-mix(in srgb, var(--ow-navy) 40%, transparent);
   outline-offset: 2px;
 }
