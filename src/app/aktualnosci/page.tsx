@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { connection } from "next/server";
 import { AktualnosciTabs } from "@/components/AktualnosciTabs";
 import { NewsPostCard } from "@/components/NewsPostCard";
@@ -49,9 +48,6 @@ export default async function AktualnosciPage() {
   return (
     <main className="news-page">
       <div className="news-page__inner news-page__inner--list">
-        <p className="news-page__back">
-          <Link href="/">← Strona główna</Link>
-        </p>
         <AktualnosciTabs
           panelAktualnosci={
             <ArchiveGrid posts={aktualnosci} emptyLabel="Brak aktualności." />
