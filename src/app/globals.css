@@ -39,13 +39,18 @@
   --space-section-x: clamp(1.75rem, 6vw, 5.5rem);
   /* Przerwa jak między zdjęciem „o nas” a tłem historii */
   --ow-section-gap: clamp(4.5rem, 10vw, 7.5rem);
-  /* Boczne marginesy jak O nas / Historia (kim byli) */
-  --ow-page-x: clamp(3.75rem, 10vw, 7rem);
+  /*
+   * Boczne marginesy treści od Aktualności w dół —
+   * równo z tekstem w sekcji Historii (padding .historia + .historia__card).
+   */
+  --ow-page-x: calc(clamp(1.25rem, 4vw, 2.5rem) + 72px);
 }
 
 @media (max-width: 860px) {
   :root {
-    --ow-page-x: clamp(1.15rem, 5vw, 2rem);
+    --ow-page-x: calc(
+      clamp(1rem, 4vw, 1.35rem) + clamp(1.25rem, 4vw, 1.85rem)
+    );
   }
 }
 
