@@ -1733,6 +1733,16 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
   .dabrow__photo {
     grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.65rem;
+    align-items: stretch;
+  }
+
+  .dabrow__photo-cap {
+    max-width: none;
+    width: 100%;
+    padding: 0;
+    font-size: 0.72rem;
+    line-height: 1.45;
   }
 
   .site-footer__col--friends .site-footer__col-name {
