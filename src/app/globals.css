@@ -1676,146 +1676,63 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 }
 
 .news-page__header--tabs {
-  margin-bottom: clamp(1.5rem, 3.5vw, 2.25rem);
+  margin-bottom: clamp(1.85rem, 4.2vw, 2.75rem);
 }
 
 .news-page__tabs {
-  --tab-line: color-mix(in srgb, var(--ow-navy) 16%, transparent);
-  --tab-idle: color-mix(in srgb, var(--ow-navy) 5%, #f3f2ee);
-  --tab-active: #ffffff;
-  --tab-cut: 0.95rem;
   display: flex;
-  align-items: flex-end;
+  align-items: baseline;
   justify-content: space-between;
   gap: 1.25rem;
   width: 100%;
-  border-bottom: 1px solid var(--tab-line);
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--ow-navy) 16%, transparent);
 }
 
 .news-page__tab {
   appearance: none;
   background: none;
   border: none;
-  margin: 0 0 -1px;
-  padding: 0;
+  margin: 0;
+  padding: 0 0 0.55rem;
   cursor: pointer;
-  position: relative;
-  z-index: 0;
+  text-align: inherit;
+  color: color-mix(in srgb, var(--ow-heading) 42%, transparent);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.news-page__tab:hover {
+  color: color-mix(in srgb, var(--ow-heading) 78%, transparent);
 }
 
 .news-page__tab.is-active {
-  z-index: 2;
-}
-
-/* Shell = cienka linia wzdłuż ukosu; face = wypełnienie */
-.news-page__tab-shell {
-  display: block;
-  background: var(--tab-line);
-}
-
-.news-page__tab-face {
-  display: block;
-  margin: 1px 1px 0;
-  padding: 0.55rem 1.35rem 0.7rem;
-  /* jak .news__title na początku */
-  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(1.85rem, 3.6vw, 2.65rem);
-  font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: 0.045em;
-  text-transform: uppercase;
-  text-wrap: balance;
-  color: color-mix(in srgb, var(--ow-heading) 78%, transparent);
-  background: var(--tab-idle);
-  transition:
-    color 0.2s ease,
-    background-color 0.2s ease;
-}
-
-/*
-  Tylko kształt: ukos wewnętrzny ~45° (Aktualności — prawy; Artykuły — lewy).
-*/
-.news-page__tab--left .news-page__tab-shell {
-  clip-path: polygon(
-    0 0,
-    calc(100% - var(--tab-cut)) 0,
-    100% var(--tab-cut),
-    100% 100%,
-    0 100%
-  );
-  border-radius: 0.55rem 0 0 0;
-}
-
-.news-page__tab--left .news-page__tab-face {
-  padding-right: 1.55rem;
-  clip-path: polygon(
-    0 0,
-    calc(100% - calc(var(--tab-cut) - 1px)) 0,
-    100% calc(var(--tab-cut) - 1px),
-    100% 100%,
-    0 100%
-  );
-}
-
-.news-page__tab--right .news-page__tab-shell {
-  clip-path: polygon(
-    var(--tab-cut) 0,
-    100% 0,
-    100% 100%,
-    0 100%,
-    0 var(--tab-cut)
-  );
-  border-radius: 0 0.55rem 0 0;
-}
-
-.news-page__tab--right .news-page__tab-face {
-  padding-left: 1.55rem;
-  clip-path: polygon(
-    calc(var(--tab-cut) - 1px) 0,
-    100% 0,
-    100% 100%,
-    0 100%,
-    0 calc(var(--tab-cut) - 1px)
-  );
-}
-
-.news-page__tab:hover .news-page__tab-face {
   color: var(--ow-heading);
-}
-
-.news-page__tab.is-active .news-page__tab-face {
-  color: var(--ow-heading);
-  background: var(--tab-active);
-}
-
-.news-page__tab.is-active .news-page__tab-shell {
-  box-shadow: 0 1px 0 0 var(--tab-active);
+  border-bottom-color: var(--ow-heading);
 }
 
 .news-page__tab:focus-visible {
-  outline: none;
+  outline: 2px solid color-mix(in srgb, var(--ow-navy) 45%, transparent);
+  outline-offset: 4px;
 }
 
-.news-page__tab:focus-visible .news-page__tab-shell {
-  outline: 2px solid color-mix(in srgb, var(--ow-navy) 40%, transparent);
-  outline-offset: 2px;
-}
-
-.news-page__inner--list .news__title {
+.news-page__inner--list .news__title,
+.news-page__tab.news__title {
   margin: 0;
   width: auto;
 }
 
 @media (max-width: 640px) {
   .news-page__tabs {
-    --tab-cut: 0.7rem;
     gap: 0.75rem;
   }
 
-  .news-page__tab-face {
+  .news-page__tab.news__title {
     font-size: clamp(1.35rem, 6.5vw, 1.85rem);
     letter-spacing: 0.035em;
-    padding-inline: 0.95rem;
   }
 }
 

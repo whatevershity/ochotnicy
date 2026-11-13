@@ -9,6 +9,7 @@ type AktualnosciTabsProps = {
   panelArtykuly: ReactNode;
 };
 
+/** Pierwsza, czysta wersja tabów — duże nagłówki jak .news__title. */
 export function AktualnosciTabs({
   panelAktualnosci,
   panelArtykuly,
@@ -30,14 +31,12 @@ export function AktualnosciTabs({
             aria-selected={tab === "aktualnosci"}
             aria-controls="panel-aktualnosci"
             tabIndex={tab === "aktualnosci" ? 0 : -1}
-            className={`news-page__tab news-page__tab--left${
+            className={`news-page__tab news__title${
               tab === "aktualnosci" ? " is-active" : ""
             }`}
             onClick={() => setTab("aktualnosci")}
           >
-            <span className="news-page__tab-shell">
-              <span className="news-page__tab-face">Aktualności</span>
-            </span>
+            Aktualności
           </button>
           <button
             type="button"
@@ -46,14 +45,12 @@ export function AktualnosciTabs({
             aria-selected={tab === "artykuly"}
             aria-controls="panel-artykuly"
             tabIndex={tab === "artykuly" ? 0 : -1}
-            className={`news-page__tab news-page__tab--right${
+            className={`news-page__tab news__title${
               tab === "artykuly" ? " is-active" : ""
             }`}
             onClick={() => setTab("artykuly")}
           >
-            <span className="news-page__tab-shell">
-              <span className="news-page__tab-face">Artykuły</span>
-            </span>
+            Artykuły
           </button>
         </div>
       </header>
