@@ -1940,37 +1940,43 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     color: #fff;
   }
 
+  /* Paski edge-to-edge — jak we wzorze, od początku do końca */
   .projekty-m__list {
     list-style: none;
     margin: 0;
-    padding: 0 var(--ow-page-x);
+    padding: 0;
     display: flex;
     flex-direction: column;
-    align-items: stretch;
-    gap: 0.75rem;
     width: 100%;
-    box-sizing: border-box;
+    border-top: 2.5px solid var(--ow-accent);
+  }
+
+  .projekty-m__list li {
+    margin: 0;
+    padding: 0;
   }
 
   .projekty-m__btn {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 100%;
     box-sizing: border-box;
-    padding: 0.95rem 1.25rem;
-    border: 2.5px solid var(--ow-accent);
-    border-radius: 999px;
+    min-height: 4.25rem;
+    padding: 1.05rem 1.25rem;
+    border: 0;
+    border-bottom: 2.5px solid var(--ow-accent);
+    border-radius: 0;
     background: #fff;
     text-align: center;
     text-decoration: none;
     font-family: var(--font-montserrat), "Montserrat", sans-serif;
-    font-size: 1.02rem;
+    font-size: clamp(1.05rem, 4.2vw, 1.2rem);
     font-weight: 700;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--ow-accent);
-    transition:
-      background 0.2s ease,
-      color 0.2s ease;
+    transition: background 0.2s ease;
   }
 
   .projekty-m__btn:hover,
