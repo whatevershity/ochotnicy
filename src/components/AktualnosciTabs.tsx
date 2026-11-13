@@ -9,7 +9,7 @@ type AktualnosciTabsProps = {
   panelArtykuly: ReactNode;
 };
 
-/** Pierwsza, czysta wersja tabów — duże nagłówki jak .news__title. */
+/** Taby z dużymi nagłówkami; aktywny — pięść za 2–3 literą zamiast podkreślenia. */
 export function AktualnosciTabs({
   panelAktualnosci,
   panelArtykuly,
@@ -36,7 +36,8 @@ export function AktualnosciTabs({
             }`}
             onClick={() => setTab("aktualnosci")}
           >
-            Aktualności
+            <span className="news-page__tab-mark" aria-hidden />
+            <span className="news-page__tab-label">Aktualności</span>
           </button>
           <button
             type="button"
@@ -50,7 +51,8 @@ export function AktualnosciTabs({
             }`}
             onClick={() => setTab("artykuly")}
           >
-            Artykuły
+            <span className="news-page__tab-mark" aria-hidden />
+            <span className="news-page__tab-label">Artykuły</span>
           </button>
         </div>
       </header>

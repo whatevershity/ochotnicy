@@ -1694,15 +1694,13 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   background: none;
   border: none;
   margin: 0;
-  padding: 0 0 0.55rem;
+  padding: 0.15rem 0 0.55rem;
   cursor: pointer;
   text-align: inherit;
+  position: relative;
+  isolation: isolate;
   color: color-mix(in srgb, var(--ow-heading) 42%, transparent);
-  border-bottom: 2px solid transparent;
-  margin-bottom: -1px;
-  transition:
-    color 0.2s ease,
-    border-color 0.2s ease;
+  transition: color 0.2s ease;
 }
 
 .news-page__tab:hover {
@@ -1711,7 +1709,30 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
 .news-page__tab.is-active {
   color: var(--ow-heading);
-  border-bottom-color: var(--ow-heading);
+}
+
+/* Pięść za ~2–3 literą aktywnego taba (zamiast podkreślenia) */
+.news-page__tab-mark {
+  display: none;
+  position: absolute;
+  left: 1.05ch;
+  top: 50%;
+  width: 1.15em;
+  height: 1.45em;
+  transform: translateY(-52%);
+  background: url("/brand/tab-fist.png") center / contain no-repeat;
+  opacity: 0.38;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.news-page__tab.is-active .news-page__tab-mark {
+  display: block;
+}
+
+.news-page__tab-label {
+  position: relative;
+  z-index: 1;
 }
 
 .news-page__tab:focus-visible {
