@@ -37,6 +37,20 @@ export const PROJEKTY: Projekt[] = [
     imageAlt: "Mural Dąbrowszczaków na Skłocie Przychodnia w Warszawie",
   },
   {
+    id: "dziennik",
+    title: "Dziennik",
+    teaser:
+      "Praca nad wydaniem niepublikowanego dziennika „Bobrusia” z frontu.",
+    body: [
+      "Od 2019 roku pracujemy nad wydaniem dziennika Borucha Nysenbauma „Bobrusia”, Dąbrowszczaka z Warszawy, który poległ podczas walk w Hiszpanii.",
+      "Dziennik przechowywany w Archiwum Akt Nowych, dotychczas nigdzie nie publikowany, jest cennym zapisem obserwacji i przemyśleń nastoletniego żydowsko-polskiego komunisty, który postanowił wyruszyć do Hiszpanii, by dołączyć do Brygad Międzynarodowych.",
+      "W przeciwieństwie do dotychczas wydanych wspomnień byłych Dąbrowszczaków „Bobruś” zapisywał swoje przemyślenia bezpośrednio we frontowych okopach, co czyni jego dziennik autentycznym i pozbawionym zewnętrznej ingerencji cenzorskiej lub redaktorskiej.",
+      "Publikacja będzie opatrzona przypisami, objaśnieniami oraz materiałami uzupełniającymi.",
+    ],
+    image: "/projekty/dziennik-bobrus.png",
+    imageAlt: "Cytat z dziennika „Bobrusia”",
+  },
+  {
     id: "obchody",
     title: "Obchody",
     teaser:
@@ -66,7 +80,6 @@ export const PROJEKTY: Projekt[] = [
       href: "mailto:ochotnicywolnosci@gmail.com",
       label: "Napisz do nas",
     },
-  },
   {
     id: "archiwum",
     title: "Archiwum",
@@ -83,21 +96,6 @@ export const PROJEKTY: Projekt[] = [
       href: "mailto:ochotnicywolnosci@gmail.com",
       label: "Napisz do nas",
     },
-  },
-  {
-    id: "dziennik",
-    title: "Dziennik",
-    teaser:
-      "Praca nad wydaniem niepublikowanego dziennika „Bobrusia” z frontu.",
-    body: [
-      "Od 2019 roku pracujemy nad wydaniem dziennika Borucha Nysenbauma „Bobrusia”, Dąbrowszczaka z Warszawy, który poległ podczas walk w Hiszpanii.",
-      "Dziennik przechowywany w Archiwum Akt Nowych, dotychczas nigdzie nie publikowany, jest cennym zapisem obserwacji i przemyśleń nastoletniego żydowsko-polskiego komunisty, który postanowił wyruszyć do Hiszpanii, by dołączyć do Brygad Międzynarodowych.",
-      "W przeciwieństwie do dotychczas wydanych wspomnień byłych Dąbrowszczaków „Bobruś” zapisywał swoje przemyślenia bezpośrednio we frontowych okopach, co czyni jego dziennik autentycznym i pozbawionym zewnętrznej ingerencji cenzorskiej lub redaktorskiej.",
-      "Publikacja będzie opatrzona przypisami, objaśnieniami oraz materiałami uzupełniającymi.",
-    ],
-    image: "/projekty/dziennik-bobrus.png",
-    imageAlt: "Cytat z dziennika „Bobrusia”",
-  },
   {
     id: "koszulki",
     title: "Koszulki",
