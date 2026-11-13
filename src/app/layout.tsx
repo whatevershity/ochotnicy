@@ -5,6 +5,7 @@ import {
   Libre_Baskerville,
   Montserrat,
 } from "next/font/google";
+import { SiteMenu } from "@/components/SiteMenu";
 import "./globals.css";
 
 const montserrat = Montserrat({
@@ -51,6 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${montserrat.variable} ${caveat.variable} ${baskerville.variable} ${cormorant.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-white font-sans text-[var(--ow-text)]">
+        <SiteMenu />
         {children}
       </body>
     </html>

@@ -2,12 +2,12 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { LangToggle } from "@/components/LangToggle";
 
 /**
  * Sekcja centralna — pełny viewport, kompozycja na środku.
  * Wejście: zoom tła (jak W1) + mask reveal napisów.
  * Tło jest rodzeństwem sekcji (w main), żeby overflow-x-clip nie ucinał dołu.
+ * Menu jest w layoutcie (SiteMenu).
  */
 export function ManifestSection() {
   const [animating, setAnimating] = useState(false);
@@ -55,36 +55,6 @@ export function ManifestSection() {
           .filter(Boolean)
           .join(" ")}
       >
-        <nav className="site-menu" aria-label="Menu główne">
-          <div className="site-menu__left">
-            <a
-              className="site-menu__home"
-              href="/"
-              aria-label="Strona główna"
-            >
-              <Image
-                src="/brand/menu-star.png"
-                alt=""
-                width={20}
-                height={20}
-                className="site-menu__home-icon"
-              />
-            </a>
-            <a className="site-menu__link" href="/#aktualnosci">
-              Aktualności
-            </a>
-            <a className="site-menu__link" href="/kampania">
-              Kampania „Łapy precz…”
-            </a>
-          </div>
-          <div className="site-menu__right">
-            <a className="site-menu__link" href="/#kontakt">
-              Kontakt
-            </a>
-            <LangToggle />
-          </div>
-        </nav>
-
         <div className="manifest__grid relative z-10 w-full px-[clamp(3.75rem,10vw,7rem)]">
           <div className="manifest__eyebrow manifest__reveal manifest__reveal--eyebrow">
             <Image
