@@ -110,8 +110,8 @@ export function DabrowszczacySection() {
           <Image
             src="/brand/historia/obrys-light-red.png"
             alt=""
-            width={1280}
-            height={1600}
+            fill
+            sizes="100vw"
             className="dabrow-m__obrys"
             unoptimized
           />

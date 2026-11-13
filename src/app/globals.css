@@ -1719,6 +1719,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     overflow: hidden;
   }
 
+  /* Warstwa tła = 100% wysokości/szerokości sekcji .dabrow-m */
   .dabrow-m__bg {
     position: absolute;
     inset: 0;
@@ -1728,22 +1729,13 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   }
 
   /*
-   * Obrys = cała sekcja (tytuł → dół ekranu).
-   * Przesunięty w prawo, żeby głowa nie wchodziła w tytuł.
+   * fill → obraz wypełnia całą sekcję (nie 1/8).
+   * object-position right → głowa obok tytułu, nie na nim.
    */
   .dabrow-m__obrys {
-    position: absolute !important;
-    top: -2%;
-    bottom: -4%;
-    left: 18%;
-    right: -22%;
-    width: auto !important;
-    height: auto !important;
-    max-width: none;
-    object-fit: contain;
-    object-position: right center;
-    opacity: 0.5;
-    filter: none;
+    object-fit: contain !important;
+    object-position: 85% 50% !important;
+    opacity: 0.55;
   }
 
   .dabrow-m__copy {
