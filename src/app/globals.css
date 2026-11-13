@@ -384,7 +384,6 @@ body:has(.manifest) .site-menu {
 }
 
 .site-menu__link {
-  position: relative;
   font-family: var(--font-montserrat), "Montserrat", sans-serif;
   font-size: clamp(0.72rem, 1.1vw, 0.82rem);
   font-weight: 500;
@@ -404,39 +403,6 @@ body:has(.manifest) .site-menu {
 .site-menu__link:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 4px;
-}
-
-.site-menu__link--kontakt {
-  isolation: isolate;
-  text-decoration: none;
-}
-
-.site-menu__link--kontakt:hover,
-.site-menu__link--kontakt:focus-visible {
-  text-decoration: none;
-}
-
-.site-menu__kontakt-mark {
-  position: absolute;
-  left: 0.55ch;
-  top: 50%;
-  width: 1.35em;
-  height: 1.55em;
-  transform: translateY(calc(-52% - 1px));
-  background: url("/brand/tab-fist.png") center / contain no-repeat;
-  opacity: 0.55;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.site-menu__link--kontakt:hover .site-menu__kontakt-mark,
-.site-menu__link--kontakt:focus-visible .site-menu__kontakt-mark {
-  opacity: 0.75;
-}
-
-.site-menu__kontakt-label {
-  position: relative;
-  z-index: 1;
 }
 
 .lang-toggle {
@@ -637,6 +603,9 @@ body:has(.manifest) .site-menu {
 }
 
 .site-footer__contact-title {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
   margin: 0;
   font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   font-size: clamp(1.4rem, 2.15vw, 1.85rem);
@@ -645,6 +614,24 @@ body:has(.manifest) .site-menu {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #fafaf7;
+}
+
+.site-footer__kontakt-mark {
+  position: absolute;
+  left: 0.7ch;
+  top: 50%;
+  width: calc(0.95em + 2px);
+  height: calc(1.2em + 2px);
+  transform: translateY(calc(-52% - 2px));
+  background: url("/brand/tab-fist.png") center / contain no-repeat;
+  opacity: 0.42;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.site-footer__kontakt-label {
+  position: relative;
+  z-index: 1;
 }
 
 .site-footer__contact-body {

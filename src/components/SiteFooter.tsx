@@ -193,7 +193,8 @@ export function SiteFooter() {
 
           <div className="site-footer__contact site-footer__col--wide">
             <h2 id="kontakt-heading" className="site-footer__contact-title">
-              Kontakt
+              <span className="site-footer__kontakt-mark" aria-hidden />
+              <span className="site-footer__kontakt-label">Kontakt</span>
             </h2>
 
             <div className="site-footer__contact-body">

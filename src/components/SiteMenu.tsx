@@ -25,9 +25,8 @@ export function SiteMenu() {
         </a>
       </div>
       <div className="site-menu__right">
-        <a className="site-menu__link site-menu__link--kontakt" href="#kontakt">
-          <span className="site-menu__kontakt-mark" aria-hidden />
-          <span className="site-menu__kontakt-label">Kontakt</span>
+        <a className="site-menu__link" href="#kontakt">
+          Kontakt
         </a>
         <LangToggle />
       </div>
