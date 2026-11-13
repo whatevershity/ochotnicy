@@ -1630,6 +1630,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 .news-page__inner--list {
   max-width: 84rem;
   padding-inline: clamp(1.15rem, 3vw, 2.5rem);
+  padding-top: clamp(4.75rem, 11svh, 7.25rem);
 }
 
 /* Archiwum: te same karty co na głównej, 3 w rzędzie, nieco szersze */
