@@ -1890,13 +1890,17 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     var(--ow-section-gap);
 }
 
-/* Jak opis projektu (Mural): lead + akapity, bez sztywnych etykiet */
-.darowizny__copy {
-  max-width: 40rem;
+.darowizny__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(22rem, 1.35fr);
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  align-items: start;
+  max-width: 64rem;
 }
 
 .darowizny__lead {
   margin: 0;
+  max-width: 22rem;
   font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
   font-size: clamp(1rem, 1.3vw, 1.12rem);
   line-height: 1.55;
@@ -1904,30 +1908,100 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   text-wrap: pretty;
 }
 
-.darowizny__body {
-  margin: 0.95rem 0 0;
+.darowizny__card {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  min-width: 0;
+}
+
+.darowizny__org {
+  margin: 0 0 1.35rem;
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: #1f2937;
+}
+
+.darowizny__facts {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.darowizny__fact {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 9.5rem) minmax(0, 1fr);
+  gap: 0.65rem 1.25rem;
+  align-items: baseline;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--ow-navy) 12%, transparent);
+}
+
+.darowizny__fact:last-of-type {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.darowizny__fact dt {
+  margin: 0;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(31, 41, 55, 0.5);
+}
+
+.darowizny__fact dd {
+  margin: 0;
   font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
-  font-size: clamp(0.92rem, 1.2vw, 1.02rem);
-  line-height: 1.7;
-  color: var(--ow-text);
-}
-
-.darowizny__body p {
-  margin: 0 0 1em;
-  text-wrap: pretty;
-}
-
-.darowizny__body p:last-child {
-  margin-bottom: 0;
+  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+  line-height: 1.55;
+  color: #1f2937;
 }
 
 .darowizny__account {
+  display: inline-block;
   font-family: var(--font-montserrat), "Montserrat", sans-serif;
-  font-size: 0.98em;
+  font-size: clamp(0.92rem, 1.25vw, 1.05rem);
   font-weight: 500;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
   color: var(--ow-navy);
-  word-break: break-word;
+  white-space: nowrap;
+}
+
+.darowizny__note {
+  margin: 1.65rem 0 0;
+  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-size: 0.95rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: rgba(31, 41, 55, 0.72);
+}
+
+@media (max-width: 860px) {
+  .darowizny__layout {
+    grid-template-columns: 1fr;
+    gap: 1.35rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .darowizny__fact {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+
+  .darowizny__account {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
 }
 
 .news__empty code {
