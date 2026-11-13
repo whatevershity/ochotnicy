@@ -1160,11 +1160,11 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     white-space: normal;
   }
 
-  /* napisy o 2px wyżej — bez logo */
+  /* napisy o 4px wyżej — bez logo */
   .manifest__eyebrow-text,
   .manifest__title,
   .manifest__lead {
-    transform: translateY(-2px);
+    transform: translateY(-4px);
   }
 
   .manifest__title-word {
