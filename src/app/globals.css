@@ -1285,14 +1285,15 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     display: none;
   }
 
-  /* Blok tytuł + opis: ta sama szerokość, wyśrodkowany */
+  /* Blok tytuł + opis: wyśrodkowany; szerokość = „Stowarzyszenie” */
   .manifest__copy {
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    width: fit-content;
+    width: max-content;
     max-width: 100%;
     min-width: 0;
+    margin-inline: auto;
   }
 
   /*
@@ -1347,24 +1348,18 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     color: var(--ow-accent);
   }
 
-  .manifest__copy,
-  .manifest__title,
   .manifest__lead {
-    transform: none;
-  }
-
-  .manifest__lead {
-    align-self: stretch;
-    width: auto;
-    max-width: none;
-    min-width: 0;
+    /* nie rozpycha bloku — bierze szerokość od tytułu */
+    width: 0;
+    min-width: 100%;
+    max-width: 100%;
     margin: 1.85rem 0 0;
     font-size: clamp(1.02rem, 3.9vw, 1.15rem);
     line-height: 1.55;
     text-align: justify;
     hyphens: none;
     -webkit-hyphens: none;
-    overflow-wrap: normal;
+    overflow-wrap: break-word;
     word-break: normal;
     text-wrap: pretty;
     color: #1a1a1a;
