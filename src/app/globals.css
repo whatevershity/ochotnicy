@@ -1352,25 +1352,27 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 .projekty {
   position: relative;
   z-index: 1;
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--ow-navy) 5%, #f3efe6) 0%,
-      #efe9de 48%,
-      color-mix(in srgb, var(--ow-navy) 4%, #f2ede4) 100%
-    );
+  background: #0f1c2e;
   scroll-margin-top: 2rem;
+  overflow: hidden;
 }
 
-.projekty::before {
-  content: "";
+.projekty__bg {
   position: absolute;
   inset: 0;
+  z-index: 0;
   pointer-events: none;
-  opacity: 0.35;
-  background-image:
-    radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.55), transparent 42%),
-    radial-gradient(circle at 88% 72%, rgba(1, 22, 39, 0.05), transparent 46%);
+  background-image: url("/brand/projekty-tlo.jpg");
+  background-size: cover;
+  background-position: center 42%;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+.projekty__bg-shade {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 28, 46, 0.9);
 }
 
 .projekty__inner {
@@ -1438,7 +1440,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   max-width: 40rem;
 }
 
-/* Tekst jak we wpisie kampanii — bez powiększania zdjęcia */
+/* Tekst na ciemnym tle — jak w sekcji Dąbrowszczaków */
 .projekty__feature-label {
   margin: 0 0 10px;
   font-family: var(--font-montserrat), "Montserrat", sans-serif;
@@ -1446,7 +1448,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--ow-accent-dark);
+  color: color-mix(in srgb, var(--ow-accent) 85%, #fff);
 }
 
 .projekty__feature-title {
@@ -1457,7 +1459,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   line-height: 1.15;
   letter-spacing: 0.03em;
   text-transform: uppercase;
-  color: #1f2937;
+  color: #f5f4f0;
   text-wrap: balance;
 }
 
@@ -1466,7 +1468,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
   font-size: clamp(1rem, 1.3vw, 1.12rem);
   line-height: 1.55;
-  color: #1f2937;
+  color: rgba(245, 244, 240, 0.92);
   text-wrap: pretty;
 }
 
@@ -1475,7 +1477,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
   font-size: clamp(0.92rem, 1.2vw, 1.02rem);
   line-height: 1.7;
-  color: var(--ow-text);
+  color: rgba(245, 244, 240, 0.78);
 }
 
 .projekty__feature-body p {
@@ -1489,22 +1491,30 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
 .projekty__feature-body a,
 .projekty__feature-lead a {
-  color: inherit;
+  color: #f5f4f0;
   font-weight: 600;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
-  text-decoration-color: color-mix(in srgb, var(--ow-accent-dark) 55%, transparent);
+  text-decoration-color: color-mix(in srgb, var(--ow-accent) 55%, transparent);
 }
 
 .projekty__feature-body a:hover,
 .projekty__feature-lead a:hover {
-  color: var(--ow-accent-dark);
-  text-decoration-color: var(--ow-accent-dark);
+  color: #fff;
+  text-decoration-color: var(--ow-accent);
 }
 
 .projekty__feature-cta {
   margin: 0.85rem 0 0;
+}
+
+.projekty__feature-cta .news__more-inline {
+  color: #f5f4f0;
+}
+
+.projekty__feature-cta .news__more-inline:hover {
+  color: color-mix(in srgb, var(--ow-accent) 80%, #fff);
 }
 
 .projekty__side {
@@ -1562,14 +1572,14 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   font-size: clamp(1.05rem, 1.4vw, 1.2rem);
   font-weight: 700;
   line-height: 1.2;
-  color: #181818;
+  color: #f5f4f0;
 }
 
 .projekty__thumb-teaser {
   font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
   font-size: 0.82rem;
   line-height: 1.45;
-  color: var(--ow-text);
+  color: rgba(245, 244, 240, 0.72);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1584,6 +1594,10 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 }
 
 @media (max-width: 900px) {
+  .projekty__bg {
+    background-attachment: scroll;
+  }
+
   .projekty__stage {
     grid-template-columns: 1fr;
   }
