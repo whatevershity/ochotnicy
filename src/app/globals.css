@@ -1727,16 +1727,22 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     overflow: hidden;
   }
 
-  /* Obrys = tło całej sekcji (nie mały znaczek w rogu) */
+  /*
+   * Obrys = cała sekcja (tytuł → dół ekranu).
+   * Przesunięty w prawo, żeby głowa nie wchodziła w tytuł.
+   */
   .dabrow-m__obrys {
     position: absolute !important;
-    inset: 0;
-    width: 100% !important;
-    height: 100% !important;
+    top: -2%;
+    bottom: -4%;
+    left: 18%;
+    right: -22%;
+    width: auto !important;
+    height: auto !important;
     max-width: none;
     object-fit: contain;
-    object-position: center 55%;
-    opacity: 0.55;
+    object-position: right center;
+    opacity: 0.5;
     filter: none;
   }
 
