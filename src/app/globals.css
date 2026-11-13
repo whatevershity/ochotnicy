@@ -2452,7 +2452,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 }
 
 .news__block + .news__block {
-  margin-top: clamp(2.75rem, 8vw, 3.75rem);
+  margin-top: clamp(4.5rem, 14vw, 6.5rem);
 }
 
 .news__more {
