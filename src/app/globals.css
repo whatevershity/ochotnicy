@@ -1543,7 +1543,8 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   transform: perspective(1px) translateZ(0);
   box-shadow: 0 0 1px rgba(0, 0, 0, 0);
   transition-property: color, border-color;
-  transition-duration: 0.3s;
+  transition-duration: 0.55s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .ow-btn--sweep::before {
@@ -1558,9 +1559,10 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   transform: scaleX(0);
   transform-origin: 0 50%;
   transition-property: transform;
-  transition-duration: 0.3s;
-  transition-timing-function: ease-out;
+  transition-duration: 0.55s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   border-radius: inherit;
+  will-change: transform;
 }
 
 .ow-btn--sweep .ow-btn__label {
