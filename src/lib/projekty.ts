@@ -19,8 +19,7 @@ export type Projekt = {
 
 /**
  * Treść i zdjęcia z https://www.ochotnicywolnosci.org/projekty/
- * Domyślnie wyróżniony: mural.
- * Dziennik — na razie bez zdjęcia (slot pusty).
+ * Kolejność pasków: Mural → Dziennik → Obchody → …
  */
 export const PROJEKTY: Projekt[] = [
   {
@@ -80,6 +79,7 @@ export const PROJEKTY: Projekt[] = [
       href: "mailto:ochotnicywolnosci@gmail.com",
       label: "Napisz do nas",
     },
+  },
   {
     id: "archiwum",
     title: "Archiwum",
@@ -96,6 +96,7 @@ export const PROJEKTY: Projekt[] = [
       href: "mailto:ochotnicywolnosci@gmail.com",
       label: "Napisz do nas",
     },
+  },
   {
     id: "koszulki",
     title: "Koszulki",
