@@ -174,14 +174,15 @@ export function ProjektySection() {
             href={`/projekty/${project.id}`}
             className="projekty__stripe"
           >
-            <span className="projekty__stripe-title">{project.title}</span>
-            <span className="projekty__stripe-media">
+            <span className="projekty__stripe-media" aria-hidden>
               <ProjectMedia
                 project={project}
                 className="projekty__stripe-img"
                 sizes="100vw"
               />
+              <span className="projekty__stripe-shade" />
             </span>
+            <span className="projekty__stripe-title">{project.title}</span>
           </Link>
         ))}
       </div>
