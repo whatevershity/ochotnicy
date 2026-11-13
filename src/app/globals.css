@@ -1717,9 +1717,9 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   position: absolute;
   left: 1.05ch;
   top: 50%;
-  width: 1.15em;
-  height: 1.45em;
-  transform: translateY(-52%);
+  width: calc(1.15em + 2px);
+  height: calc(1.45em + 2px);
+  transform: translateY(calc(-52% - 2px));
   background: url("/brand/tab-fist.png") center / contain no-repeat;
   opacity: 0.38;
   z-index: 0;
