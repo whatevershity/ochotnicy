@@ -1,24 +1,19 @@
 "use client";
 
-import { useState } from "react";
-import { NewsPostCard } from "@/components/NewsPostCard";
-import type { Aktualnosc } from "@/lib/aktualnosci";
+import { useState, type ReactNode } from "react";
 
 type TabId = "aktualnosci" | "artykuly";
 
 type AktualnosciTabsProps = {
-  aktualnosci: Aktualnosc[];
-  artykuly: Aktualnosc[];
+  panelAktualnosci: ReactNode;
+  panelArtykuly: ReactNode;
 };
 
 export function AktualnosciTabs({
-  aktualnosci,
-  artykuly,
+  panelAktualnosci,
+  panelArtykuly,
 }: AktualnosciTabsProps) {
   const [tab, setTab] = useState<TabId>("aktualnosci");
-  const posts = tab === "aktualnosci" ? aktualnosci : artykuly;
-  const emptyLabel =
-    tab === "aktualnosci" ? "Brak aktualności." : "Brak artykułów.";
 
   return (
     <>
@@ -34,6 +29,7 @@ export function AktualnosciTabs({
             id="tab-aktualnosci"
             aria-selected={tab === "aktualnosci"}
             aria-controls="panel-aktualnosci"
+            tabIndex={tab === "aktualnosci" ? 0 : -1}
             className={`news-page__tab news__title${
               tab === "aktualnosci" ? " is-active" : ""
             }`}
@@ -47,6 +43,7 @@ export function AktualnosciTabs({
             id="tab-artykuly"
             aria-selected={tab === "artykuly"}
             aria-controls="panel-artykuly"
+            tabIndex={tab === "artykuly" ? 0 : -1}
             className={`news-page__tab news__title${
               tab === "artykuly" ? " is-active" : ""
             }`}
@@ -59,25 +56,19 @@ export function AktualnosciTabs({
 
       <div
         role="tabpanel"
-        id={tab === "aktualnosci" ? "panel-aktualnosci" : "panel-artykuly"}
-        aria-labelledby={
-          tab === "aktualnosci" ? "tab-aktualnosci" : "tab-artykuly"
-        }
+        id="panel-aktualnosci"
+        aria-labelledby="tab-aktualnosci"
+        hidden={tab !== "aktualnosci"}
       >
-        {posts.length === 0 ? (
-          <p className="news__empty">{emptyLabel}</p>
-        ) : (
-          <ul className="news__grid news__grid--archive">
-            {posts.map((post) => (
-              <NewsPostCard
-                key={post.slug}
-                post={post}
-                headingLevel="h2"
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-              />
-            ))}
-          </ul>
-        )}
+        {panelAktualnosci}
+      </div>
+      <div
+        role="tabpanel"
+        id="panel-artykuly"
+        aria-labelledby="tab-artykuly"
+        hidden={tab !== "artykuly"}
+      >
+        {panelArtykuly}
       </div>
     </>
   );
