@@ -104,27 +104,9 @@ export function DabrowszczacySection() {
         </figure>
       </div>
 
-      {/* —— Mobile „O nas”: jeden ekran, obrys, dużo powietrza —— */}
+      {/* —— Mobile „O nas”: prawdziwy tekst, obrys jako tło —— */}
       <div className="dabrow-m" aria-labelledby="dabrowszczacy-heading-m">
-        <div className="dabrow-m__copy">
-          <p className="dabrow-m__eyebrow">O nas</p>
-          <h2 id="dabrowszczacy-heading-m" className="dabrow-m__title">
-            Ochotnicy <span>Wolności</span>
-          </h2>
-          <p className="dabrow-m__lead">
-            Przypominamy Dąbrowszczaków — polskich antyfaszystów, którzy w latach
-            1936–1939 walczyli w Hiszpanii. Od 2015 działamy: protesty, pamięć,
-            publikacje, mural, badania.
-          </p>
-          <p className="dabrow-m__lead dabrow-m__lead--second">
-            Ich walka „za wolność waszą i naszą” nadal ma znaczenie wobec
-            nacjonalizmu i wymazywania historii.
-          </p>
-          <Link href="/o-nas" className="ow-btn ow-btn--solid">
-            Czytaj więcej
-          </Link>
-        </div>
-        <div className="dabrow-m__art" aria-hidden="true">
+        <div className="dabrow-m__bg" aria-hidden="true">
           <Image
             src="/brand/historia/obrys.png"
             alt=""
@@ -133,6 +115,18 @@ export function DabrowszczacySection() {
             className="dabrow-m__obrys"
             unoptimized
           />
+        </div>
+        <div className="dabrow-m__copy">
+          <p className="dabrow-m__eyebrow">O nas</p>
+          <h2 id="dabrowszczacy-heading-m" className="dabrow-m__title">
+            Ochotnicy <span>Wolności</span>
+          </h2>
+          <p className="dabrow-m__lead">{LEAD}</p>
+          <p className="dabrow-m__lead">{ASIDE[0]}</p>
+          <p className="dabrow-m__lead dabrow-m__lead--last">{ASIDE[2]}</p>
+          <Link href="/o-nas" className="ow-btn ow-btn--solid">
+            Czytaj więcej
+          </Link>
         </div>
       </div>
 
