@@ -1391,6 +1391,12 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   object-position: center;
 }
 
+.projekty__img--contain {
+  object-fit: contain !important;
+  object-position: center !important;
+  background: #fff;
+}
+
 .projekty__media-empty {
   display: block;
   width: 100%;

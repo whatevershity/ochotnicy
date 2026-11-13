@@ -11,6 +11,8 @@ export type Projekt = {
    */
   image: string | null;
   imageAlt: string;
+  /** contain = cała strona/dokument widać (np. Archiwum / Karta) */
+  imageFit?: "cover" | "contain";
   /** Opcjonalny CTA */
   cta?: { href: string; label: string; external?: boolean };
 };
@@ -75,8 +77,9 @@ export const PROJEKTY: Projekt[] = [
       "Jeśli dysponujesz oryginalnymi dokumentami lub fotografiami związanymi z Dąbrowszczakami i chciałbyś/chciałabyś przekazać je do naszego zasobu archiwalnego, gdzie zostaną one poddane profesjonalnej archiwizacji — napisz do nas!",
       "Jeśli posiadasz materiały, które chcesz zachować, również zachęcamy do kontaktu — zajmujemy się digitalizacją fotografii oraz dokumentów.",
     ],
-    image: "/projekty/archiwum.jpg",
+    image: "/projekty/archiwum-karta.jpg",
     imageAlt: "Dąbrowszczacy w Archiwum KARTY — ogłoszenie w piśmie Karta",
+    imageFit: "contain",
     cta: {
       href: "mailto:ochotnicywolnosci@gmail.com",
       label: "Napisz do nas",

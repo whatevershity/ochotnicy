@@ -25,14 +25,18 @@ function ProjectMedia({
     );
   }
 
+  const fitClass =
+    project.imageFit === "contain" ? " projekty__img--contain" : "";
+
   return (
     <Image
       src={project.image}
       alt={project.imageAlt}
       fill
-      className={className}
+      className={`${className}${fitClass}`}
       sizes={sizes}
       priority={priority}
+      unoptimized
     />
   );
 }
