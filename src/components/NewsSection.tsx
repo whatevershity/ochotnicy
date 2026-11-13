@@ -143,7 +143,7 @@ function HomeMobileList({
               alt=""
               fill
               className="news__row-img"
-              sizes="7rem"
+              sizes="9rem"
             />
           </a>
         </li>
@@ -172,7 +172,7 @@ function HomeMobileList({
                 alt=""
                 fill
                 className="news__row-img"
-                sizes="7rem"
+                sizes="9rem"
                 unoptimized={
                   post.image.startsWith("/api/") ||
                   post.image.startsWith("http")
