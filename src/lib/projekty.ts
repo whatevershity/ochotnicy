@@ -97,7 +97,6 @@ export const PROJEKTY: Projekt[] = [
     ],
     image: "/projekty/dziennik-bobrus.png",
     imageAlt: "Cytat z dziennika „Bobrusia”",
-    imageFit: "contain",
   },
   {
     id: "koszulki",
