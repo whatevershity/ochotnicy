@@ -515,6 +515,10 @@ body:has(.manifest) .site-menu {
   color: #fafaf7;
 }
 
+.site-footer__col--friends .site-footer__col-name {
+  white-space: nowrap;
+}
+
 .site-footer__col-name--stack {
   margin-top: 1.55rem;
 }
