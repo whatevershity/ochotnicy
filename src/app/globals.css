@@ -410,8 +410,7 @@ body:has(.manifest) .site-menu {
 .site-menu__link:hover,
 .site-menu__link:focus-visible {
   color: #fff;
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
+  text-decoration: none;
 }
 
 .site-menu__link:focus-visible {
@@ -509,6 +508,7 @@ body:has(.manifest) .site-menu {
 .site-menu__panel-link:focus-visible {
   background: color-mix(in srgb, #fff 14%, transparent);
   text-decoration: none;
+  text-decoration-line: none;
 }
 
 @media (max-width: 820px) {
