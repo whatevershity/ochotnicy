@@ -78,8 +78,7 @@ export const PROJEKTY: Projekt[] = [
       "Jeśli posiadasz materiały, które chcesz zachować, również zachęcamy do kontaktu – zajmujemy się digitalizacją fotografii oraz dokumentów.",
     ],
     image: "/projekty/archiwum-karta.jpg",
-    imageAlt: "Dąbrowszczacy w Archiwum KARTY — ogłoszenie w piśmie Karta",
-    imageFit: "contain",
+    imageAlt: "Dąbrowszczacy w Archiwum KARTY — strona z pisma Karta",
     cta: {
       href: "mailto:ochotnicywolnosci@gmail.com",
       label: "Napisz do nas",
