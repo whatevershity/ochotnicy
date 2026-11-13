@@ -1,7 +1,7 @@
 import { connection } from "next/server";
 import { AktualnosciTabs } from "@/components/AktualnosciTabs";
 import { NewsPostCard } from "@/components/NewsPostCard";
-import { getAllAktualnosci } from "@/lib/aktualnosci";
+import { getAllAktualnosci, isArtykulyKind } from "@/lib/aktualnosci";
 
 /** Wersja pozioma (lista wierszy) zapisana w: `@/components/AktualnosciListPoziom` */
 
@@ -42,8 +42,8 @@ export default async function AktualnosciPage() {
   const posts = (await getAllAktualnosci()).filter(
     (p) => p.slug !== "wpis-z-panelu",
   );
-  const aktualnosci = posts.filter((p) => p.kind !== "artykul");
-  const artykuly = posts.filter((p) => p.kind === "artykul");
+  const aktualnosci = posts.filter((p) => !isArtykulyKind(p.kind));
+  const artykuly = posts.filter((p) => isArtykulyKind(p.kind));
 
   return (
     <main className="news-page">

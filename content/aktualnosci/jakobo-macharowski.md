@@ -4,7 +4,7 @@ date: "2021-08-30"
 excerpt: "Jakobo Macharowski – polsko-żydowski porucznik anarchosyndykalistycznej brygady. Macharowski urodził się w 1903 roku w Łodzi. Jeszcze jako dziecko wyemigrował z rodzicami do Francji. Na początku lat 30. zamieszkał w Barcelonie, gdzie otworzył własny warsztat naprawy maszyn do…"
 image: "/aktualnosci/jakobo-macharowski.jpg"
 source: "https://www.ochotnicywolnosci.org/jakobo-macharowski/"
-kind: "artykul"
+kind: "historia"
 ---
 
 Jakobo Macharowski – polsko-żydowski porucznik anarchosyndykalistycznej brygady.

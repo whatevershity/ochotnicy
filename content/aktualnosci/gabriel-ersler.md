@@ -4,7 +4,7 @@ date: "2022-01-14"
 excerpt: "Gabriel Ersler (1913–2005) urodził się we Włocławku, studiował medycynę w Berlinie do 1933 roku, następnie do 1936 roku w Bernie, gdzie sympatyzował z Socjaldemokratyczną Partią Szwajcarii. Do Hiszpanii przybył we wrześniu 1937."
 image: "/aktualnosci/gabriel-ersler.jpg"
 source: "https://www.ochotnicywolnosci.org/gabriel-ersler/"
-kind: "artykul"
+kind: "historia"
 ---
 
 Gabriel Ersler (1913–2005) urodził się we Włocławku, studiował medycynę w Berlinie do 1933 roku, następnie do 1936 roku w Bernie, gdzie sympatyzował z Socjaldemokratyczną Partią Szwajcarii. Do Hiszpanii przybył we wrześniu 1937. Początkowo służył w bazie Brygad Międzynarodowych w Albacete, następnie został kapitanem jednostki sanitarnej 1 batalionu w XIII Brygadzie Międzynarodowej im. Dąbrowskiego.

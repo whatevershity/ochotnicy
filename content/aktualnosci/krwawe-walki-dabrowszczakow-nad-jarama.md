@@ -4,7 +4,7 @@ date: "2022-02-13"
 excerpt: "13 grudnia 1937 roku, 85 lat temu, Dąbrowszczacy stoczyli krwawe walki podczas bitwy nad Jaramą. Poległo i zostało rannych około 170 z nich. Dąbrowszczakom wydano polecenie zaatakowania wzgórza obsadzonego przez frankistów, aby odciążyć newralgiczny odcinek broniony przez XI…"
 image: "/aktualnosci/krwawe-walki-dabrowszczakow-nad-jarama.jpg"
 source: "https://www.ochotnicywolnosci.org/krwawe-walki-dabrowszczakow-nad-jarama/"
-kind: "artykul"
+kind: "historia"
 ---
 
 13 grudnia 1937 roku Dąbrowszczacy stoczyli krwawe walki podczas bitwy nad Jaramą. Poległo i zostało rannych około 170 z nich. Dąbrowszczakom wydano polecenie zaatakowania wzgórza obsadzonego przez frankistów, aby odciążyć newralgiczny odcinek broniony przez XI Brygadę Międzynarodową. W tym celu musieli oni zejść ze wzgórza, na którym mieli swoje pozycje, przekroczyć szosę Madryt-Walencja, o którą toczyły się walki i wspiąć się na pozycje wroga.

@@ -3,6 +3,12 @@ import path from "node:path";
 import matter from "gray-matter";
 import { sql } from "@/lib/db";
 
+export type AktualnoscKind =
+  | "aktualnosc"
+  | "artykul"
+  | "historia"
+  | "recenzja";
+
 export type Aktualnosc = {
   slug: string;
   title: string;
@@ -10,12 +16,41 @@ export type Aktualnosc = {
   excerpt: string;
   image: string; // ścieżka w /public lub /api/media/...
   source?: string;
-  kind: "aktualnosc" | "artykul";
+  kind: AktualnoscKind;
   listOnly: boolean;
   body: string;
   /** wpis z formularza /admin (baza), nie z Markdowna */
   fromDb?: boolean;
 };
+
+/** Wpisy w tabie „Artykuły” (artykuł / historia / recenzja). */
+export function isArtykulyKind(kind: AktualnoscKind): boolean {
+  return kind === "artykul" || kind === "historia" || kind === "recenzja";
+}
+
+export function labelForKind(kind: AktualnoscKind): string | null {
+  switch (kind) {
+    case "artykul":
+      return "Artykuł";
+    case "historia":
+      return "Historia";
+    case "recenzja":
+      return "Recenzja";
+    default:
+      return null;
+  }
+}
+
+function parseKind(raw: unknown): AktualnoscKind {
+  const v = String(raw ?? "")
+    .normalize("NFC")
+    .toLowerCase()
+    .trim();
+  if (v === "artykul" || v === "artykuł") return "artykul";
+  if (v === "historia") return "historia";
+  if (v === "recenzja") return "recenzja";
+  return "aktualnosc";
+}
 
 export type AktualnoscLayout = "image-left" | "image-right" | "image-center";
 
@@ -69,10 +104,6 @@ function getFileAktualnosci(): Aktualnosc[] {
     const slug = file.replace(/\.md$/, "");
     const raw = fs.readFileSync(path.join(CONTENT_DIR, file), "utf8");
     const { data, content } = matter(raw);
-    const kind =
-      data.kind === "artykul" || data.kind === "artykuł"
-        ? "artykul"
-        : "aktualnosc";
     return {
       slug,
       title: String(data.title ?? slug),
@@ -80,7 +111,7 @@ function getFileAktualnosci(): Aktualnosc[] {
       excerpt: String(data.excerpt ?? ""),
       image: String(data.image ?? DEFAULT_IMAGE),
       source: data.source ? String(data.source) : undefined,
-      kind,
+      kind: parseKind(data.kind),
       listOnly: Boolean(data.listOnly),
       body: content.trim(),
       fromDb: false,
@@ -112,7 +143,7 @@ async function getDbAktualnosci(): Promise<Aktualnosc[]> {
         date: row.date,
         excerpt: row.excerpt,
         image,
-        kind: row.kind === "artykul" ? "artykul" : "aktualnosc",
+        kind: parseKind(row.kind),
         listOnly: Boolean(row.list_only),
         body: row.body,
         fromDb: true,

@@ -4,7 +4,7 @@ date: "2022-01-17"
 excerpt: "Sala Grünstein, ochotniczka służb medycznych Brygad Międzynarodowych. Urodziła się w 1912 roku w Wieluniu. W 1932 roku udała się do Paryża, by podjąć studia, dzięki którym została bakteriolożką oraz chemiczką. W tym okresie działała w lewicowej organizacji żydowskich…"
 image: "/aktualnosci/sala-grunstein.jpg"
 source: "https://www.ochotnicywolnosci.org/sala-grunstein/"
-kind: "artykul"
+kind: "historia"
 ---
 
 Sala Grünstein, ochotniczka służb medycznych Brygad Międzynarodowych. Urodziła się w 1912 roku w Wieluniu. W 1932 roku udała się do Paryża, by podjąć studia, dzięki którym została bakteriolożką oraz chemiczką. W tym okresie działała w lewicowej organizacji żydowskich studentów “Kampf”. 

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   formatAktualnoscDate,
+  labelForKind,
   layoutForIndex,
   type Aktualnosc,
 } from "@/lib/aktualnosci";
@@ -17,7 +18,7 @@ export function AktualnosciListPoziom({ posts }: { posts: Aktualnosc[] }) {
     <ul className="news-list">
       {posts.map((post, index) => {
         const layout = layoutForIndex(index);
-        const isArtykul = post.kind === "artykul";
+        const kindLabel = labelForKind(post.kind);
         const source = (post.excerpt || post.body).replace(/\s+/g, " ").trim();
         const teaser = firstSentences(source, 2);
         const more =
@@ -28,7 +29,7 @@ export function AktualnosciListPoziom({ posts }: { posts: Aktualnosc[] }) {
         const rowClass = [
           "news-list__row",
           `news-list__row--${layout}`,
-          isArtykul ? "news-list__row--artykul" : "",
+          kindLabel ? "news-list__row--artykul" : "",
           post.listOnly ? "news-list__row--inline" : "",
         ]
           .filter(Boolean)
@@ -57,8 +58,10 @@ export function AktualnosciListPoziom({ posts }: { posts: Aktualnosc[] }) {
           <div className="news-list__copy">
             <div className="news-list__copy-top">
               <div className="news-list__meta">
-                {isArtykul ? (
-                  <span className="news__date news__date--kind">Artykuł</span>
+                {kindLabel ? (
+                  <span className="news__date news__date--kind">
+                    {kindLabel}
+                  </span>
                 ) : (
                   <time className="news__date" dateTime={post.date}>
                     {formatAktualnoscDate(post.date)}

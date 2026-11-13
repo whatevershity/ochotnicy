@@ -4,7 +4,7 @@ date: "2021-02-09"
 excerpt: "Przybliżamy postać Władysława Łękowskiego – czołowego działacza lewicowego i robotniczego esperantyzmu w Warszawie, który poległ na froncie w Hiszpanii jako ochotnik brygady dąbrowszczaków."
 image: "/aktualnosci/stanislaw-lekowski-polski-esperantysta-w-hiszpanii.jpg"
 source: "https://www.ochotnicywolnosci.org/stanislaw-lekowski-polski-esperantysta-w-hiszpanii/"
-kind: "artykul"
+kind: "historia"
 ---
 
 Władysław Łękowski był czołowym działaczem lewicowego i robotniczego esperantyzmu w Warszawie, który poległ na froncie w Hiszpanii jako ochotnik brygady dąbrowszczaków.
