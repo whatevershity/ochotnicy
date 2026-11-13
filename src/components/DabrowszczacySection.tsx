@@ -134,10 +134,9 @@ export function DabrowszczacySection() {
             Dąbrowszczakach także we współpracy z organizacjami zagranicznymi.
           </p>
           <p className="dabrow-m__lead dabrow-m__lead--last">
-            Ich odwaga i walka o wolność pozostają dla nas ważne, szczególnie
-            wobec narastającego nacjonalizmu, uprzedzeń i nierówności. Pamięć o
-            Dąbrowszczakach i ich idei „za wolność waszą i naszą” zasługuje na
-            pielęgnowanie.
+            Pamięć o Dąbrowszczakach, ich odwadze i zaangażowaniu, wyrażonym w
+            haśle „za wolność waszą i naszą”, pozostaje dla nas ważna i zasługuje
+            na pielęgnowanie.
           </p>
           <Link href="/o-nas" className="ow-btn ow-btn--solid">
             Czytaj więcej
