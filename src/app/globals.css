@@ -1211,7 +1211,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     width: 100%;
     min-width: 0;
     gap: 0;
-    padding-inline: var(--ow-page-x);
+    padding-inline: clamp(1.75rem, 8vw, 2.5rem);
     box-sizing: border-box;
     /* całość hero trochę wyżej */
     transform: translateY(-28px);
