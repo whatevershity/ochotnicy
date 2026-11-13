@@ -920,7 +920,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   width: min(94vw, 1100px);
   max-width: none;
   align-self: flex-start;
-  margin-left: calc(-1 * var(--dabrow-side) + clamp(0.75rem, 2vw, 1.25rem));
+  margin-left: calc(-1 * var(--dabrow-side) + clamp(0.75rem, 2vw, 1.25rem) - 20px);
 }
 
 .dabrow__photo-frame {
