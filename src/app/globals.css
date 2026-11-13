@@ -939,7 +939,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
 /* —— Sekcja 2: o nas (asymetryczna typografia) + zdjęcie; historia —— */
 .dabrow {
-  --dabrow-side: clamp(3.75rem, 10vw, 7rem);
+  --dabrow-side: clamp(1.15rem, 3vw, 2.35rem);
   position: relative;
   z-index: 1;
   scroll-margin-top: 2rem;
@@ -955,7 +955,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   align-items: stretch;
   gap: clamp(4.25rem, 9vw, 6.5rem);
   width: 100%;
-  max-width: 1120px;
+  max-width: 80rem;
   margin-inline: auto;
   padding:
     clamp(2.25rem, 4.5svh, 3.25rem)
