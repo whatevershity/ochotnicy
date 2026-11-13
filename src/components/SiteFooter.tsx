@@ -1,5 +1,5 @@
 /**
- * Stopka: Nawigacja (+ Admin) → Darowizny → Przyjaciele → Media → Kontakt.
+ * Stopka: Nawigacja (+ Admin) → Darowizny → Przyjaciele | Kontakt (+ media).
  */
 
 const NAV = [
@@ -47,62 +47,85 @@ export function SiteFooter() {
       aria-labelledby="kontakt-heading"
     >
       <div className="site-footer__inner">
-        <h2 id="kontakt-heading" className="sr-only">
-          Kontakt i nawigacja
-        </h2>
+        <div className="site-footer__layout">
+          <div className="site-footer__cols">
+            <div className="site-footer__col">
+              <p className="site-footer__col-name">Nawigacja</p>
+              <hr className="site-footer__rule" aria-hidden />
+              <ul className="site-footer__links">
+                {NAV.map((item) => (
+                  <li key={item.href}>
+                    <a href={item.href}>{item.label}</a>
+                  </li>
+                ))}
+              </ul>
 
-        <div className="site-footer__grid">
-          <div className="site-footer__col">
-            <p className="site-footer__col-name">Nawigacja</p>
-            <hr className="site-footer__rule" aria-hidden />
-            <ul className="site-footer__links">
-              {NAV.map((item) => (
-                <li key={item.href}>
-                  <a href={item.href}>{item.label}</a>
+              <p className="site-footer__col-name site-footer__col-name--stack">
+                Admin
+              </p>
+              <hr className="site-footer__rule" aria-hidden />
+              <ul className="site-footer__links">
+                <li>
+                  <a href="/admin">Dodaj wpis</a>
                 </li>
-              ))}
-            </ul>
+              </ul>
+            </div>
 
-            <p className="site-footer__col-name site-footer__col-name--stack">
-              Admin
-            </p>
-            <hr className="site-footer__rule" aria-hidden />
-            <ul className="site-footer__links">
-              <li>
-                <a href="/admin">Dodaj wpis</a>
-              </li>
-            </ul>
+            <div className="site-footer__col">
+              <p className="site-footer__col-name">Darowizny</p>
+              <hr className="site-footer__rule" aria-hidden />
+              <p className="site-footer__account">
+                79 1750 0012 0000 0000 3781 8399
+              </p>
+              <p className="site-footer__muted site-footer__tiny">
+                BNP Paribas · tytuł: „Darowizna”
+              </p>
+            </div>
+
+            <div className="site-footer__col site-footer__col--quiet">
+              <p className="site-footer__col-name">Przyjaciele</p>
+              <hr className="site-footer__rule" aria-hidden />
+              <ul className="site-footer__links site-footer__links--quiet">
+                {FRIENDS.map((item) => (
+                  <li key={item.label}>
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
-          <div className="site-footer__col">
-            <p className="site-footer__col-name">Darowizny</p>
-            <hr className="site-footer__rule" aria-hidden />
-            <p className="site-footer__account">
-              79 1750 0012 0000 0000 3781 8399
-            </p>
-            <p className="site-footer__muted site-footer__tiny">
-              BNP Paribas · tytuł: „Darowizna”
-            </p>
-          </div>
+          <div className="site-footer__divider" aria-hidden />
 
-          <div className="site-footer__col site-footer__col--quiet">
-            <p className="site-footer__col-name">Przyjaciele</p>
-            <hr className="site-footer__rule" aria-hidden />
-            <ul className="site-footer__links site-footer__links--quiet">
-              {FRIENDS.map((item) => (
-                <li key={item.label}>
-                  <a href={item.href} target="_blank" rel="noopener noreferrer">
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <div className="site-footer__contact">
+            <h2 id="kontakt-heading" className="site-footer__contact-title">
+              Kontakt
+            </h2>
 
-          <div className="site-footer__col">
-            <p className="site-footer__col-name">Media</p>
-            <hr className="site-footer__rule" aria-hidden />
-            <ul className="site-footer__links site-footer__links--compact">
+            <div className="site-footer__contact-body">
+              <a
+                className="site-footer__mail"
+                href="mailto:ochotnicywolnosci@gmail.com"
+              >
+                ochotnicywolnosci@gmail.com
+              </a>
+
+              <address className="site-footer__address">
+                Stowarzyszenie Ochotnicy Wolności
+                <br />
+                ul. Świeradowska 47
+                <br />
+                02-662 Warszawa
+              </address>
+            </div>
+
+            <ul className="site-footer__links site-footer__links--compact site-footer__media">
               {MEDIA.map((item) => (
                 <li key={item.label}>
                   <a href={item.href} target="_blank" rel="noopener noreferrer">
@@ -110,29 +133,6 @@ export function SiteFooter() {
                   </a>
                 </li>
               ))}
-            </ul>
-          </div>
-
-          <div className="site-footer__col">
-            <p className="site-footer__col-name">Kontakt</p>
-            <hr className="site-footer__rule" aria-hidden />
-            <ul className="site-footer__links site-footer__links--compact">
-              <li>
-                <a
-                  className="site-footer__mail"
-                  href="mailto:ochotnicywolnosci@gmail.com"
-                >
-                  <span>ochotnicywolnosci</span>
-                  <span>@gmail.com</span>
-                </a>
-              </li>
-              <li>
-                <span className="site-footer__muted">
-                  ul. Świeradowska 47
-                  <br />
-                  02-662 Warszawa
-                </span>
-              </li>
             </ul>
           </div>
         </div>
