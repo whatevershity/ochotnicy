@@ -1531,7 +1531,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
  * Hover.css v2 — Sweep To Right
  * https://ianlunn.github.io/Hover/
  */
-/* Jak na początku: jasny start → czerwony sweep */
+/* Jasny start → czerwony sweep; gdy czerwony = jasna ramka */
 .ow-btn--sweep {
   display: inline-flex;
   vertical-align: middle;
@@ -1542,7 +1542,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   border: 2px solid var(--ow-accent);
   transform: perspective(1px) translateZ(0);
   box-shadow: 0 0 1px rgba(0, 0, 0, 0);
-  transition-property: color;
+  transition-property: color, border-color;
   transition-duration: 0.3s;
 }
 
@@ -1574,7 +1574,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 .ow-btn--sweep:active {
   color: #fff;
   background: #fff;
-  border-color: var(--ow-accent);
+  border-color: #fafaf7;
 }
 
 .ow-btn--sweep:hover::before,
@@ -1890,17 +1890,16 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     margin-bottom: 2.15rem;
   }
 
-  .historia-m__btn {
-    background: #fff;
-    color: var(--ow-accent);
-    border: 2px solid #fff;
+  /* Na czerwonym tle: jasna ramka też w stanie spoczynku */
+  .historia-m__btn.ow-btn--sweep {
+    border-color: #fff;
   }
 
-  .historia-m__btn:hover,
-  .historia-m__btn:focus-visible {
-    background: #fafaf7;
-    color: var(--ow-accent-deep);
-    border-color: #fafaf7;
+  .historia-m__btn.ow-btn--sweep:hover,
+  .historia-m__btn.ow-btn--sweep:focus,
+  .historia-m__btn.ow-btn--sweep:focus-visible,
+  .historia-m__btn.ow-btn--sweep:active {
+    border-color: #fff;
   }
 
   /* —— Projekty mobile: pigułki na jasnym —— */
@@ -1949,7 +1948,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     gap: 1rem;
   }
 
-  /* Hover.css — Sweep To Right (Ian Lunn) */
+  /* Ten sam sweep co przyciski; jasna ramka gdy czerwone */
   .projekty-m__pill {
     position: relative;
     display: block;
@@ -1960,7 +1959,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     background: #fff;
     overflow: hidden;
     transform: perspective(1px) translateZ(0);
-    transition-property: color;
+    transition-property: color, border-color;
     transition-duration: 0.3s;
   }
 
@@ -1976,6 +1975,11 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     transition-duration: 0.3s;
     transition-timing-function: ease-out;
     border-radius: inherit;
+  }
+
+  .projekty-m__pill:hover,
+  .projekty-m__pill:focus-visible {
+    border-color: #fafaf7;
   }
 
   .projekty-m__pill:hover::before,

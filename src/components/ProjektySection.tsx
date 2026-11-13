@@ -191,8 +191,8 @@ export function ProjektySection() {
             </li>
           ))}
         </ul>
-        <Link href="/#darowizny" className="ow-btn ow-btn--solid projekty-m__cta">
-          Wesprzyj nas
+        <Link href="/#darowizny" className="ow-btn ow-btn--sweep projekty-m__cta">
+          <span className="ow-btn__label">WESPRZYJ NAS</span>
         </Link>
       </div>
     </section>
