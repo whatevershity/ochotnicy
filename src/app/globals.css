@@ -1081,15 +1081,15 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   .manifest {
     height: auto;
     min-height: 100svh;
-    place-items: center stretch;
-    padding-block: clamp(5.5rem, 14vw, 6.75rem) clamp(2.75rem, 8vw, 4rem);
+    place-items: start stretch;
+    padding-block: clamp(4.35rem, 11vw, 5.25rem) clamp(2.75rem, 8vw, 4rem);
   }
 
   .manifest__grid {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    justify-content: center;
+    justify-content: flex-start;
     text-align: left;
     max-width: none;
     width: 100%;
@@ -1116,8 +1116,8 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     left: auto;
     top: auto;
     transform: none;
-    width: clamp(5.75rem, 24vw, 7.25rem);
-    height: clamp(5.75rem, 24vw, 7.25rem);
+    width: clamp(6.75rem, 28vw, 8.25rem);
+    height: clamp(6.75rem, 28vw, 8.25rem);
     margin: 0 0 3.25rem;
     opacity: 0.95;
   }
