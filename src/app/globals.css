@@ -4847,10 +4847,6 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   color: #fff;
 }
 
-.admin-page .post__back {
-  margin-bottom: 1.35rem;
-}
-
 /* —— Polityka prywatności —— */
 .legal-page {
   position: relative;

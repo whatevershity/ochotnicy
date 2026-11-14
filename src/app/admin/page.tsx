@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { connection } from "next/server";
 import { cookies, headers } from "next/headers";
 import { getIdentity } from "../../../cursor/identity";
@@ -34,11 +33,6 @@ export default async function AdminPage() {
           <p className="admin-page__lead">
             Ta strona jest tylko dla osób zalogowanych do aplikacji.
           </p>
-          <p className="post__back">
-            <Link className="post__back-link" href="/">
-              Wróć na stronę główną
-            </Link>
-          </p>
         </div>
       </main>
     );
@@ -55,11 +49,6 @@ export default async function AdminPage() {
           </header>
           <p className="admin-page__lead">
             Panel jest wyłączony: brak skonfigurowanego hasła administratora.
-          </p>
-          <p className="post__back">
-            <Link className="post__back-link" href="/">
-              Wróć na stronę główną
-            </Link>
           </p>
         </div>
       </main>
@@ -78,11 +67,6 @@ export default async function AdminPage() {
   return (
     <main className="admin-page">
       <div className="admin-page__inner">
-        <p className="post__back">
-          <Link className="post__back-link" href="/">
-            Wróć na stronę główną
-          </Link>
-        </p>
         <header className="home-head admin-page__head">
           <div className="home-head__bar">
             <h1 className="home-head__title">Dodaj aktualność</h1>
