@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useId, useState } from "react";
 import { LangToggle } from "@/components/LangToggle";
 
@@ -63,13 +62,9 @@ export function SiteMenu() {
     >
       <div className="site-menu__bar">
         <a className="site-menu__home" href="/" aria-label="Strona główna">
-          <Image
-            src="/brand/menu-star.png"
-            alt=""
-            width={42}
-            height={42}
-            className="site-menu__home-icon"
-          />
+          <span className="site-menu__home-badge" aria-hidden>
+            <span className="site-menu__home-star" />
+          </span>
         </a>
 
         <div className="site-menu__desktop">
