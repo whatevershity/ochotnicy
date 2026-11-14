@@ -383,13 +383,15 @@ body:has(.manifest) .site-menu {
   overflow: visible;
 }
 
-/* Link 0: duża gwiazda, ale nie rozpycha wysokości paska */
+/* Gwiazda = strona główna: większa, wystaje poniżej paska */
 .site-menu__home {
   position: relative;
+  z-index: 2;
   display: inline-block;
   flex-shrink: 0;
-  width: 1.9rem;
-  height: 0.82rem; /* ≈ wysokość napisów linków */
+  width: 2.65rem;
+  height: 0.82rem; /* nie rozpycha wysokości paska */
+  margin-right: 0.35rem;
   text-decoration: none;
   overflow: visible;
 }
@@ -397,11 +399,18 @@ body:has(.manifest) .site-menu {
 .site-menu__home-icon {
   position: absolute;
   left: 50%;
-  top: 50%;
-  width: 1.9rem;
-  height: 1.9rem;
-  transform: translate(-50%, -50%);
+  top: 0.15rem;
+  width: 2.65rem;
+  height: 2.65rem;
+  transform: translateX(-50%);
   display: block;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.18));
+  transition: transform 0.2s ease;
+}
+
+.site-menu__home:hover .site-menu__home-icon,
+.site-menu__home:focus-visible .site-menu__home-icon {
+  transform: translateX(-50%) scale(1.06);
 }
 
 .site-menu__home:focus-visible {

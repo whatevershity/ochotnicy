@@ -66,8 +66,8 @@ export function SiteMenu() {
           <Image
             src="/brand/menu-star.png"
             alt=""
-            width={20}
-            height={20}
+            width={42}
+            height={42}
             className="site-menu__home-icon"
           />
         </a>
