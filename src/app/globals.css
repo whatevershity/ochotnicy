@@ -4649,6 +4649,20 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     clamp(2.75rem, 8vw, 4rem);
 }
 
+@media (min-width: 900px) {
+  .admin-page__inner {
+    max-width: 64rem;
+  }
+
+  .admin-form {
+    padding: clamp(1.85rem, 2.8vw, 2.5rem);
+  }
+
+  .admin-form__field textarea[name="body"] {
+    min-height: 14rem;
+  }
+}
+
 .admin-page__head {
   margin-bottom: 1.85rem;
 }
