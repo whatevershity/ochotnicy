@@ -81,7 +81,7 @@ export default async function ProjektPage({ params }: Props) {
         ) : null}
 
         <p className="post__back">
-          <Link className="post__back-link" href="/#projekty">
+          <Link className="post__back-link" href="/projekty">
             Wróć do projektów
           </Link>
         </p>

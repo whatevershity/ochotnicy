@@ -2153,6 +2153,147 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     color: #fff;
   }
 
+  .projekty-m__more {
+    margin: 1.85rem 0 0;
+    text-align: left;
+  }
+
+}
+
+/* Podstrona listy wszystkich projektów */
+.projekty-index {
+  min-height: 100svh;
+  background: #fafaf7;
+}
+
+.projekty-index__inner {
+  width: 100%;
+  max-width: 44rem;
+  margin-inline: auto;
+  padding:
+    clamp(4.75rem, 11svh, 7.25rem)
+    var(--ow-page-x)
+    clamp(2.75rem, 8vw, 4rem);
+}
+
+.projekty-index .home-head {
+  margin-bottom: 1.65rem;
+}
+
+.projekty-index .home-head__bar {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.projekty-index .home-head__title {
+  font-size: clamp(2.55rem, 11vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: 0.02em;
+}
+
+.projekty-index .projekty-m__rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid color-mix(in srgb, var(--ow-navy) 18%, transparent);
+}
+
+.projekty-index .projekty-m__row {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--ow-navy) 18%, transparent);
+}
+
+.projekty-index .projekty-m__row-link {
+  display: grid;
+  grid-template-columns: 8.75rem minmax(0, 1fr);
+  gap: 1rem 1.15rem;
+  align-items: center;
+  padding: 1.25rem 0;
+  text-decoration: none;
+  color: inherit;
+}
+
+.projekty-index .projekty-m__row-thumb {
+  position: relative;
+  display: block;
+  width: 8.75rem;
+  height: 8.75rem;
+  overflow: hidden;
+  background: #e8e8e4;
+}
+
+.projekty-index .projekty-m__row-img {
+  object-fit: cover;
+  object-position: center;
+}
+
+.projekty-index .projekty-m__row-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.15rem;
+  min-width: 0;
+  min-height: 8.75rem;
+  padding-top: 0.85rem;
+}
+
+.projekty-index .projekty-m__row-title {
+  margin: 0;
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.85rem, 7.5vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ow-heading);
+}
+
+.projekty-index .projekty-m__row-arrow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  min-width: 6.5rem;
+  padding: 0.4rem 0.2rem;
+  color: var(--ow-accent);
+  line-height: 1;
+}
+
+.projekty-index .projekty-m__row-arrow::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: var(--ow-accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.projekty-index .projekty-m__row-arrow-label {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-size: 1.85rem;
+  font-weight: 400;
+  letter-spacing: 0.55em;
+  line-height: 1;
+  transition: color 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.projekty-index .projekty-m__row-link:hover .projekty-m__row-arrow::before,
+.projekty-index .projekty-m__row-link:focus-visible .projekty-m__row-arrow::before {
+  transform: scaleX(1);
+}
+
+.projekty-index .projekty-m__row-link:hover .projekty-m__row-arrow-label,
+.projekty-index .projekty-m__row-link:focus-visible .projekty-m__row-arrow-label {
+  color: #fff;
 }
 
 @media (max-width: 640px) {

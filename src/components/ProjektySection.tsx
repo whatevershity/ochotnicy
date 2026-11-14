@@ -212,6 +212,11 @@ export function ProjektySection() {
             </li>
           ))}
         </ul>
+        <p className="projekty-m__more">
+          <Link href="/projekty" className="ow-btn ow-btn--sweep">
+            <span className="ow-btn__label">ZOBACZ WIĘCEJ</span>
+          </Link>
+        </p>
       </div>
     </section>
   );
