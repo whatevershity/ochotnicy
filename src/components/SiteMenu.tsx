@@ -16,7 +16,7 @@ const LINKS = [
     tracking: "wide" as const,
   },
   {
-    href: "/projekty",
+    href: "/#projekty",
     label: "Projekty",
     tracking: "wider" as const,
   },
