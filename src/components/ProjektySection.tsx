@@ -205,7 +205,7 @@ export function ProjektySection() {
                 <span className="projekty-m__row-copy">
                   <span className="projekty-m__row-title">{project.title}</span>
                   <span className="projekty-m__row-arrow" aria-hidden>
-                    <span className="projekty-m__row-arrow-label">————→</span>
+                    <span className="projekty-m__row-arrow-label">⟶</span>
                   </span>
                 </span>
               </Link>
