@@ -137,6 +137,26 @@ export async function POST(request: Request) {
     imageUrl = imageUrlRaw;
   }
 
+  const galleryFiles = form
+    .getAll("gallery")
+    .filter((f): f is File => f instanceof File && f.size > 0);
+
+  for (const g of galleryFiles) {
+    if (g.size > MAX_IMAGE_BYTES) {
+      return Response.json(
+        { error: "Zdjęcie w galerii jest za duże (max ok. 1,5 MB)." },
+        { status: 400 },
+      );
+    }
+    const buf = Buffer.from(await g.arrayBuffer());
+    if (!sniffImageMime(buf)) {
+      return Response.json(
+        { error: "Galeria: plik musi być obrazem (JPG, PNG, GIF lub WebP)." },
+        { status: 400 },
+      );
+    }
+  }
+
   const id = randomUUID();
   await sql(
     `insert into posts (
@@ -157,6 +177,19 @@ export async function POST(request: Request) {
       imageMime,
     ],
   );
+
+  let sort = 0;
+  for (const g of galleryFiles) {
+    const buf = Buffer.from(await g.arrayBuffer());
+    const mime = sniffImageMime(buf)!;
+    await sql(
+      `insert into post_images (
+         id, post_id, sort_order, image_bytes, image_mime
+       ) values ($1,$2,$3,$4,$5)`,
+      [randomUUID(), id, sort, buf, mime],
+    );
+    sort += 1;
+  }
 
   const image =
     imageBytes != null

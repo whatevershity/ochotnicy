@@ -15,6 +15,8 @@ export type Aktualnosc = {
   date: string; // ISO YYYY-MM-DD
   excerpt: string;
   image: string; // ścieżka w /public lub /api/media/...
+  /** Dodatkowe zdjęcia galerii (po hero / treści) */
+  gallery?: string[];
   source?: string;
   kind: AktualnoscKind;
   listOnly: boolean;
@@ -114,6 +116,14 @@ type DbPost = {
   image_mime: string | null;
 };
 
+type DbPostImage = {
+  id: string;
+  post_id: string;
+  sort_order: number;
+  image_url: string | null;
+  image_bytes: Buffer | Uint8Array | null;
+};
+
 function formatDatePl(iso: string): string {
   const d = new Date(`${iso}T12:00:00`);
   if (Number.isNaN(d.getTime())) return iso;
@@ -176,16 +186,35 @@ async function getDbAktualnosci(): Promise<Aktualnosc[]> {
               image_url, image_bytes, image_mime
        from posts`,
     );
+    const galleryRows = await sql<DbPostImage>(
+      `select id, post_id, sort_order, image_url, image_bytes
+       from post_images
+       order by sort_order asc, created_at asc`,
+    ).catch(() => [] as DbPostImage[]);
+
+    const galleryByPost = new Map<string, string[]>();
+    for (const img of galleryRows) {
+      const src = img.image_bytes
+        ? `/api/media/${img.id}`
+        : img.image_url || null;
+      if (!src) continue;
+      const list = galleryByPost.get(img.post_id) ?? [];
+      list.push(src);
+      galleryByPost.set(img.post_id, list);
+    }
+
     return rows.map((row) => {
       let image = DEFAULT_IMAGE;
       if (row.image_bytes) image = `/api/media/${row.id}`;
       else if (row.image_url) image = row.image_url;
+      const gallery = galleryByPost.get(row.id) ?? [];
       return {
         slug: row.slug,
         title: row.title,
         date: row.date,
         excerpt: row.excerpt,
         image,
+        gallery,
         kind: parseKind(row.kind),
         listOnly: Boolean(row.list_only),
         body: row.body,

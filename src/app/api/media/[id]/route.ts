@@ -20,6 +20,12 @@ export async function GET(
   );
   if (!rows[0]?.image_bytes) {
     rows = await sql<Row>(
+      `select image_bytes, image_mime from post_images where id = $1 limit 1`,
+      [id],
+    );
+  }
+  if (!rows[0]?.image_bytes) {
+    rows = await sql<Row>(
       `select image_bytes, image_mime from projects where id = $1 limit 1`,
       [id],
     );

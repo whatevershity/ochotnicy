@@ -292,7 +292,7 @@ export function AdminPostForm({
         </div>
 
         <label className="admin-form__field">
-          <span>Zdjęcie</span>
+          <span>Zdjęcie główne</span>
           <span className="admin-form__file">
             <input
               name="image"
@@ -314,9 +314,40 @@ export function AdminPostForm({
         </label>
 
         <label className="admin-form__field">
-          <span>albo URL zdjęcia</span>
+          <span>albo URL zdjęcia głównego</span>
           <input name="imageUrl" type="url" placeholder="https://…" inputMode="url" />
         </label>
+
+        {kind !== "projekt" ? (
+          <label className="admin-form__field">
+            <span>Galeria (opcjonalnie — kilka zdjęć)</span>
+            <span className="admin-form__file">
+              <input
+                name="gallery"
+                type="file"
+                accept="image/*"
+                multiple
+                className="admin-form__file-input"
+                onChange={(ev) => {
+                  const files = ev.target.files;
+                  const label = ev.currentTarget.parentElement?.querySelector(
+                    ".admin-form__file-label",
+                  );
+                  if (!label) return;
+                  if (!files?.length) {
+                    label.textContent = "Wybierz folder";
+                    return;
+                  }
+                  label.textContent =
+                    files.length === 1
+                      ? files[0].name
+                      : `${files.length} zdjęcia`;
+                }}
+              />
+              <span className="admin-form__file-label">Wybierz folder</span>
+            </span>
+          </label>
+        ) : null}
 
         <label className="admin-form__check">
           <input
