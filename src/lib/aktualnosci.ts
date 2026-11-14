@@ -94,6 +94,16 @@ export function hrefForAktualnoscCard(
   return { href: `/aktualnosci#${post.slug}`, external: false };
 }
 
+/** Etykieta CTA dla linku zewnętrznego: „dowiedz się więcej · domena”. */
+export function labelForExternalHref(href: string): string {
+  try {
+    const host = new URL(href).hostname.replace(/^www\./i, "");
+    return host ? `dowiedz się więcej · ${host}` : "dowiedz się więcej";
+  } catch {
+    return "dowiedz się więcej";
+  }
+}
+
 /** Krótki podpis pod zdjęciem hero (magazynowy sznyt). */
 export function captionForPost(post: Pick<Aktualnosc, "title" | "kind">): string {
   const title = post.title.replace(/[!?.…]+$/u, "").trim();

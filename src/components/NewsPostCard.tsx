@@ -5,6 +5,7 @@ import {
   formatAktualnoscDate,
   hrefForAktualnoscCard,
   isArtykulyKind,
+  labelForExternalHref,
   labelForKind,
   type Aktualnosc,
 } from "@/lib/aktualnosci";
@@ -98,6 +99,10 @@ export function NewsPostCard({
   const excerpt = shortenNewsExcerpt(source);
   const { href, external } = hrefForAktualnoscCard(post);
   const TitleTag = headingLevel;
+  const moreLabel = external ? labelForExternalHref(href) : "czytaj dalej";
+  const moreClass = external
+    ? "news__more-inline news__more-inline--external"
+    : "news__more-inline";
 
   return (
     <li id={post.slug} className="news__card">
@@ -133,8 +138,8 @@ export function NewsPostCard({
           </CardLink>
         </TitleTag>
         {excerpt ? <p className="news__excerpt">{excerpt}</p> : null}
-        <CardLink href={href} external={external} className="news__more-inline">
-          czytaj dalej
+        <CardLink href={href} external={external} className={moreClass}>
+          {moreLabel}
         </CardLink>
       </article>
     </li>

@@ -6,6 +6,7 @@ import {
   getPagedAktualnosci,
   hrefForAktualnoscCard,
   isArtykulyKind,
+  labelForExternalHref,
   type Aktualnosc,
 } from "@/lib/aktualnosci";
 
@@ -23,7 +24,6 @@ const PINNED_ARTICLE = {
     "– Dąbrowszczaków zostaje! – takie było hasło młodych ludzi, którzy mimo zimna zorganizowali akcję na ulicach warszawskiej Pragi. W pobliżu Bazaru Różyckiego zbierali podpisy pod petycją i rozdawali ulotki.",
   image: "/aktualnosci/dabrowszczacy-to-dopiero-poczatek.jpg",
   href: "https://www.tygodnikprzeglad.pl/dabrowszczacy-dopiero-poczatek/",
-  linkLabel: "tygodnikprzeglad.pl",
 } as const;
 
 function HomeGrid({
@@ -73,11 +73,11 @@ function HomeGrid({
             <p className="news__excerpt">{PINNED_ARTICLE.excerpt}</p>
             <a
               href={PINNED_ARTICLE.href}
-              className="news__more-inline"
+              className="news__more-inline news__more-inline--external"
               target="_blank"
               rel="noopener noreferrer"
             >
-              {PINNED_ARTICLE.linkLabel}
+              {labelForExternalHref(PINNED_ARTICLE.href)}
             </a>
           </article>
         </li>
@@ -128,7 +128,7 @@ function HomeMobileList({
               target="_blank"
               rel="noopener noreferrer"
             >
-              Czytaj dalej
+              {labelForExternalHref(PINNED_ARTICLE.href)}
             </a>
           </div>
           <div className="news__row-thumb" aria-hidden>
@@ -152,6 +152,9 @@ function HomeMobileList({
         ) : (
           <Link href={href}>{post.title}</Link>
         );
+        const moreLabel = external
+          ? labelForExternalHref(href)
+          : "Czytaj dalej";
         const more = external ? (
           <a
             href={href}
@@ -159,11 +162,11 @@ function HomeMobileList({
             target="_blank"
             rel="noopener noreferrer"
           >
-            Czytaj dalej
+            {moreLabel}
           </a>
         ) : (
           <Link href={href} className="news__row-more">
-            Czytaj dalej
+            {moreLabel}
           </Link>
         );
         return (

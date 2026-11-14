@@ -3160,6 +3160,13 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   transition: color 0.25s ease;
 }
 
+.news__more-inline--external {
+  white-space: normal;
+  text-wrap: balance;
+  max-width: 100%;
+  line-height: 1.35;
+}
+
 .news__more-inline::after {
   content: " →";
   display: inline-block;
