@@ -2658,7 +2658,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 }
 
 .projekty__thumb.is-active .projekty__thumb-media {
-  outline: 2px solid color-mix(in srgb, var(--ow-accent) 80%, #fff);
+  outline: 2px solid rgba(245, 244, 240, 0.88);
   outline-offset: 2px;
 }
 
