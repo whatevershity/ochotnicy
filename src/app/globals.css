@@ -383,56 +383,6 @@ body:has(.manifest) .site-menu {
   overflow: visible;
 }
 
-/* Gwiazda = strona główna: czerwona, białe kółko, czerwony obrys */
-.site-menu__home {
-  position: relative;
-  z-index: 2;
-  display: inline-block;
-  flex-shrink: 0;
-  width: 2.75rem;
-  height: 0.82rem; /* nie rozpycha wysokości paska */
-  margin-right: 0.45rem;
-  text-decoration: none;
-  overflow: visible;
-}
-
-.site-menu__home-badge {
-  position: absolute;
-  left: 50%;
-  top: 0.05rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: #fff;
-  border: 2.5px solid var(--ow-accent-deep);
-  box-sizing: border-box;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
-  transition: transform 0.2s ease;
-}
-
-.site-menu__home-star {
-  display: block;
-  width: 1.45rem;
-  height: 1.45rem;
-  background: var(--ow-accent);
-  -webkit-mask: url("/brand/menu-star.png") center / contain no-repeat;
-  mask: url("/brand/menu-star.png") center / contain no-repeat;
-}
-
-.site-menu__home:hover .site-menu__home-badge,
-.site-menu__home:focus-visible .site-menu__home-badge {
-  transform: translateX(-50%) scale(1.06);
-}
-
-.site-menu__home:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 4px;
-}
-
 .site-menu__link {
   font-family: var(--font-montserrat), "Montserrat", sans-serif;
   font-size: clamp(0.72rem, 1.1vw, 0.82rem);
@@ -534,8 +484,7 @@ body:has(.manifest) .site-menu {
     pointer-events: none;
   }
 
-  .site-menu__desktop,
-  .site-menu__home {
+  .site-menu__desktop {
     display: none !important;
   }
 

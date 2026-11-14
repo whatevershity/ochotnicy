@@ -5,6 +5,11 @@ import { LangToggle } from "@/components/LangToggle";
 
 const LINKS = [
   {
+    href: "/",
+    label: "Strona główna",
+    tracking: "wide" as const,
+  },
+  {
     href: "/aktualnosci",
     label: "Aktualności",
     // Krótszy napis — większy tracking, żeby zajął całą szerokość jak Kampania
@@ -61,12 +66,6 @@ export function SiteMenu() {
       aria-label="Menu główne"
     >
       <div className="site-menu__bar">
-        <a className="site-menu__home" href="/" aria-label="Strona główna">
-          <span className="site-menu__home-badge" aria-hidden>
-            <span className="site-menu__home-star" />
-          </span>
-        </a>
-
         <div className="site-menu__desktop">
           <div className="site-menu__left">
             {LINKS.slice(0, -1).map((item) => (
