@@ -213,6 +213,12 @@ function getFileAktualnosci(): Aktualnosc[] {
     const slug = file.replace(/\.md$/, "");
     const raw = fs.readFileSync(path.join(CONTENT_DIR, file), "utf8");
     const { data, content } = matter(raw);
+    const galleryRaw = data.gallery;
+    const gallery = Array.isArray(galleryRaw)
+      ? galleryRaw
+          .map((item) => String(item ?? "").trim())
+          .filter((src) => src.startsWith("/"))
+      : undefined;
     return {
       slug,
       title: String(data.title ?? slug),
@@ -220,6 +226,7 @@ function getFileAktualnosci(): Aktualnosc[] {
       excerpt: String(data.excerpt ?? ""),
       image: String(data.image ?? DEFAULT_IMAGE),
       caption: data.caption ? String(data.caption).trim() : undefined,
+      gallery: gallery?.length ? gallery : undefined,
       source: data.source ? String(data.source) : undefined,
       kind: parseKind(data.kind),
       listOnly: Boolean(data.listOnly),

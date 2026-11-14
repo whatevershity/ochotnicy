@@ -4156,6 +4156,10 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
   }
+
+  .post__gallery-item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 
 .post__gallery-item {
@@ -4168,9 +4172,17 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 4;
   object-fit: cover;
-  object-position: center;
+  object-position: center top;
+}
+
+@media (min-width: 700px) {
+  .post__gallery-item:last-child:nth-child(odd) .post__gallery-img {
+    aspect-ratio: 16 / 10;
+    max-height: 22rem;
+    margin-inline: auto;
+  }
 }
 
 .post__h2 {
