@@ -68,11 +68,21 @@ export function SiteMenu() {
       <div className="site-menu__bar">
         <div className="site-menu__desktop">
           <div className="site-menu__left">
-            {LINKS.slice(0, -1).map((item) => (
-              <a key={item.href} className="site-menu__link" href={item.href}>
-                {item.label}
-              </a>
-            ))}
+            {LINKS.slice(0, -1).map((item) =>
+              item.href === "/" ? (
+                <a
+                  key={item.href}
+                  className="ow-btn ow-btn--sweep site-menu__home-pill"
+                  href={item.href}
+                >
+                  <span className="ow-btn__label">{item.label}</span>
+                </a>
+              ) : (
+                <a key={item.href} className="site-menu__link" href={item.href}>
+                  {item.label}
+                </a>
+              ),
+            )}
           </div>
           <div className="site-menu__right">
             <a className="site-menu__link" href={LINKS[LINKS.length - 1].href}>

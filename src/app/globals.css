@@ -647,6 +647,20 @@ body:has(.manifest) .site-menu {
   line-height: 1;
 }
 
+.site-menu__home-pill.ow-btn {
+  min-height: 2.55rem;
+  height: 2.55rem;
+  margin: 0;
+  padding: 0 1.05rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
 /* —— Stopka: granat + grid kolumn (zgrabnie, do lewej) —— */
 .site-footer {
   position: relative;
