@@ -14,6 +14,3 @@ Gdy wybuchła hiszpańska wojna domowa niemal natychmiast wyjechała jako ochotn
 Nie wiadomo do kiedy Olga przebywała w Hiszpanii. Niewykluczone, że być może musiała wyjechać w obawie przed represjami, jakie spadły na poumowców ze strony stalinowców kierujących republikańskim wywiadem wojskowym, który od połowy 1937 roku wykorzystywali również do atakowania politycznych przeciwników po lewej stronie. Do aresztów pod fałszywymi zarzutami trafiło wówczas kilku innych polskich ochotników z POUM. Wiadomo, że Olga Preiss powróciła do Francji, gdzie zmarła w 2002 roku.
 
 Siostrą Olgi była znana komunistka Julia Brystygier, w okresie stalinizmu w Polsce pracująca w aparacie bezpieczeństwa, znana powszechnie jako „Krwawa Luna” (choć dziś wiadomo, że przydomek ten nadany został nie do końca sprawiedliwie). W 1972 roku, na krótko przed swoją śmiercią odwiedziła siostrę w Paryżu.
-
-- Olga Preiss (po lewej) oraz Mary Low w Hiszpanii
--  Olga Preiss
