@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PROJEKTY } from "@/lib/projekty";
+import { renderInlineMarkdown } from "@/lib/simple-markdown";
 
 export const metadata = {
   title: "Nasze projekty — Stowarzyszenie Ochotnicy Wolności",
@@ -19,41 +20,69 @@ export default function ProjektyIndexPage() {
           </div>
         </header>
 
-        <ul className="projekty-m__rows" aria-label="Wszystkie projekty">
-          {PROJEKTY.map((project) => (
-            <li key={project.id} className="projekty-m__row">
-              <Link
-                href={`/projekty/${project.id}`}
-                className="projekty-m__row-link"
+        <div className="projekty-index__list">
+          {PROJEKTY.map((project) => {
+            const [lead, ...rest] = project.body;
+            return (
+              <article
+                key={project.id}
+                id={project.id}
+                className="projekty-index__item"
               >
-                <span className="projekty-m__row-thumb" aria-hidden>
-                  {project.image ? (
+                <h2 className="projekty-index__item-title">{project.title}</h2>
+                <p className="projekty-index__item-teaser">{project.teaser}</p>
+
+                {project.image ? (
+                  <figure className="projekty-index__item-media">
                     <Image
                       src={project.image}
-                      alt=""
-                      fill
-                      className={`projekty-m__row-img${
+                      alt={project.imageAlt}
+                      width={1400}
+                      height={900}
+                      className={
                         project.imageFit === "contain"
-                          ? " projekty__img--contain"
-                          : ""
-                      }`}
-                      sizes="9rem"
+                          ? "projekty-index__item-img projekty-index__item-img--contain"
+                          : "projekty-index__item-img"
+                      }
+                      sizes="(max-width: 900px) 100vw, 720px"
                       unoptimized
                     />
-                  ) : (
-                    <span className="projekty__media-empty" />
-                  )}
-                </span>
-                <span className="projekty-m__row-copy">
-                  <span className="projekty-m__row-title">{project.title}</span>
-                  <span className="projekty-m__row-arrow" aria-hidden>
-                    <span className="projekty-m__row-arrow-label">⟶</span>
-                  </span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+                  </figure>
+                ) : null}
+
+                {lead ? (
+                  <p className="projekty-index__item-lead">
+                    {renderInlineMarkdown(lead)}
+                  </p>
+                ) : null}
+
+                {rest.length ? (
+                  <div className="projekty-index__item-body">
+                    {rest.map((paragraph) => (
+                      <p key={paragraph.slice(0, 48)}>
+                        {renderInlineMarkdown(paragraph)}
+                      </p>
+                    ))}
+                  </div>
+                ) : null}
+
+                {project.cta ? (
+                  <p className="projekty-index__item-cta">
+                    <a
+                      className="news__more-inline"
+                      href={project.cta.href}
+                      {...(project.cta.external
+                        ? { target: "_blank", rel: "noopener noreferrer" }
+                        : {})}
+                    >
+                      {project.cta.label}
+                    </a>
+                  </p>
+                ) : null}
+              </article>
+            );
+          })}
+        </div>
 
         <p className="post__back">
           <Link className="post__back-link" href="/#projekty">
