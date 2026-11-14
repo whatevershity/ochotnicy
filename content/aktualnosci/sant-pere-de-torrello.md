@@ -63,14 +63,6 @@ Wstaje komisarz obozu Szyr: „Dopiero tu w Hiszpanii, podczas naszych bojów po
 
 Na sali rozległy się dźwięki pięknej, bojowej melodii anarchistycznego hymnu. Skończył się dzień pełen wzruszeń, pełen nauk.
 
-## Autor
+---
 
 Grudzień, 1938
-
-*Dąbrowszczacy i mieszkańcy miasteczka podczas wiecu na Placu Kościelnym. Na balkonach widnieje flaga Katalonii oraz transparent nawiązujący do kompanii im. A. Mickiewicza.*
-
-*Pasionaria składa podpis w księdze pamiątkowej Dąbrowszczaków*
-
-*Dzieci z miasteczka obserwujące wiec*
-
-*Pasionaria rozdaje Dąbrowszczakom autografy*

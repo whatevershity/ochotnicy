@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import {
   captionForPost,
   compactLead,
+  extractLeadingImageCaption,
   formatAktualnoscDate,
   isArtykulyKind,
   labelForKind,
@@ -21,19 +22,30 @@ export function LongformAktualnosc({ post }: Props) {
     post.body.replace(/\r\n/g, "\n").trim().split(/\n{2,}/)[0] ||
     "";
   const lead = compactLead(rawLead);
-  const bodyParts = post.body.replace(/\r\n/g, "\n").trim().split(/\n{2,}/);
+
+  const pulled = post.caption
+    ? { caption: post.caption, body: post.body.trim() }
+    : extractLeadingImageCaption(post.body);
+  let bodyWork = pulled.body;
+
+  const bodyParts = bodyWork.replace(/\r\n/g, "\n").trim().split(/\n{2,}/);
   const first = bodyParts[0]?.replace(/\n/g, " ").trim() ?? "";
   const leadNorm = lead.replace(/\s+/g, " ").trim();
-  const bodyForSections =
+  if (
     first &&
     (first === leadNorm ||
       first.startsWith(leadNorm.slice(0, Math.min(80, leadNorm.length))))
-      ? bodyParts.slice(1).join("\n\n").trim()
-      : post.body.trim();
+  ) {
+    bodyWork = bodyParts.slice(1).join("\n\n").trim();
+  }
+
   const minutes = readingTimeMinutes(`${lead}\n${post.body}`);
   const archiveHash = isArtykulyKind(post.kind) ? "#artykuly" : "#aktualnosci";
-  const caption = captionForPost(post);
-  const sections = parseLongformSections(bodyForSections);
+  const caption = captionForPost({
+    ...post,
+    caption: pulled.caption ?? post.caption,
+  });
+  const sections = parseLongformSections(bodyWork);
 
   return (
     <main className="kampania kampania--article">

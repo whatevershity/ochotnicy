@@ -15,6 +15,8 @@ export type Aktualnosc = {
   date: string; // ISO YYYY-MM-DD
   excerpt: string;
   image: string; // ścieżka w /public lub /api/media/...
+  /** Prawdziwy podpis pod zdjęciem hero (archiwum), jeśli znany */
+  caption?: string;
   /** Dodatkowe zdjęcia galerii (po hero / treści) */
   gallery?: string[];
   source?: string;
@@ -104,8 +106,13 @@ export function labelForExternalHref(href: string): string {
   }
 }
 
-/** Krótki podpis pod zdjęciem hero (magazynowy sznyt). */
-export function captionForPost(post: Pick<Aktualnosc, "title" | "kind">): string {
+/** Krótki podpis pod zdjęciem hero — najpierw prawdziwy z treści/frontmatter. */
+export function captionForPost(
+  post: Pick<Aktualnosc, "title" | "kind" | "caption">,
+): string {
+  const real = post.caption?.replace(/\s+/g, " ").trim();
+  if (real) return real;
+
   const title = post.title.replace(/[!?.…]+$/u, "").trim();
   switch (post.kind) {
     case "historia":
@@ -117,6 +124,23 @@ export function captionForPost(post: Pick<Aktualnosc, "title" | "kind">): string
     default:
       return `Z materiału „${title}”`;
   }
+}
+
+/** Pierwszy blok `*podpis*` z treści — podpis archiwalny, nie tytuł artykułu. */
+export function extractLeadingImageCaption(body: string): {
+  caption: string | null;
+  body: string;
+} {
+  const parts = body.replace(/\r\n/g, "\n").trim().split(/\n{2,}/);
+  if (!parts.length) return { caption: null, body: body.trim() };
+  const first = parts[0].trim();
+  const m = first.match(/^\*(.+)\*$/s);
+  if (!m) return { caption: null, body: body.trim() };
+  const caption = m[1].replace(/\n/g, " ").trim();
+  if (!caption || caption.length < 12) {
+    return { caption: null, body: body.trim() };
+  }
+  return { caption, body: parts.slice(1).join("\n\n").trim() };
 }
 
 function parseKind(raw: unknown): AktualnoscKind {
@@ -196,6 +220,7 @@ function getFileAktualnosci(): Aktualnosc[] {
       date: String(data.date ?? "1970-01-01"),
       excerpt: String(data.excerpt ?? ""),
       image: String(data.image ?? DEFAULT_IMAGE),
+      caption: data.caption ? String(data.caption).trim() : undefined,
       source: data.source ? String(data.source) : undefined,
       kind: parseKind(data.kind),
       listOnly: Boolean(data.listOnly),

@@ -64,7 +64,7 @@ Opór wobec „dekomunizacji” zdaje się być punktem zwrotnym, który spowodo
 
 Aktualny rozwój wypadków w zakresie „dekomunizacji” nazw ulic napawa optymizmem – dawne ulice prawdopodobnie wrócą na swoje miejsce. W całym tym sporze nie chodzi jednak przecież tylko o upamiętnienia na tabliczkach informacyjnych. To tylko jedno z wielu pól, na którym ścierają i ścierać się będą różne wizje historii. Opór wobec „dekomunizacji” pokazał, że lewica chce, może i powinna zabierać głos w tych kwestiach i budować swoje narracje o przeszłości. Oparta na manipulacji „jedyna słuszna wizja” historii proponowana przez IPN wymaga stworzenia alternatywy i przeciwwagi. I chociaż ta walka jest nierówna to za nami pierwsze starcia. I pierwsze zwycięstwa.
 
-## Autor
+---
 
 Michał Kowalczyk – absolwent Instytutu Socjologii UW, aktywista, współzałożyciel Stowarzyszenia Ochotnicy Wolności zajmującego się pamięcią historyczną lewicy, w tym przede wszystkim polskich ochotników i ochotniczek biorących udział w hiszpańskiej wojnie domowej, powstałego na bazie inicjatywy „Łapy przecz od ul. Dąbrowszczaków”.
 

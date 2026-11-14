@@ -5,11 +5,10 @@ excerpt: "Wspomnienia Dąbrowszczaka Jana Bernarda dotyczące walk polskiego bat
 
 “Było to 8 lutego 1937. Z rana przeprowadziliśmy manewry polowe za Argandą w obecności generała…”"
 image: "/aktualnosci/walki-nad-jarama-wspomnienia-dabrowszczaka.jpg"
+caption: "Dąbrowszczacy z pierwszej kompanii batalionu im. J. Dąbrowskiego na froncie Jarmy, luty 1937. Ze zbiorów Muzeum Niepodległości w Warszawie."
 source: "https://www.ochotnicywolnosci.org/walki-nad-jarama-wspomnienia-dabrowszczaka/"
 kind: "historia"
 ---
-
-*Dąbrowszczacy z pierwszej kompanii batalionu im. J. Dąbrowskiego na froncie Jarmy, luty 1937. Ze zbiorów Muzeum Niepodległości w Warszawie.*
 
 ## O tekście
 
@@ -91,7 +90,7 @@ Bardzo nas cieszyła ocena walki przez Brygadę. To nas pozdrawiała wobec tak w
 
 Kilkanaście dni później czytaliśmy w Izwiestija z 17 lutego 1937 telegram o tym boju, cytujący słowa dziennikarza angielskiego, obserwującego przebieg walki z pozycji faszystowskiej. Pisał: „walczyli o każdy krok ziemi, nie odstępując bez boju. Umierali tam, gdzie stali”. W ostatnim zdaniu zawiera się treść tego dnia.
 
-## Autor
+---
 
 Czerwiec 1937
 

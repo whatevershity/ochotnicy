@@ -25,6 +25,10 @@ function renderBlock(block: string, key: number): ReactNode | null {
   const trimmed = block.trim();
   if (!trimmed) return null;
 
+  if (/^(-{3,}|\*{3,}|_{3,})$/.test(trimmed)) {
+    return <hr key={key} className="kampania__rule" />;
+  }
+
   if (/^>\s?/m.test(trimmed) && trimmed.split("\n").every((l) => /^>\s?/.test(l) || !l.trim())) {
     const quoteLines = trimmed
       .split("\n")
