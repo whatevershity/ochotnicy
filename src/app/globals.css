@@ -2046,12 +2046,39 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   }
 
   .projekty-m__row {
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--ow-navy) 18%, transparent);
+  }
+
+  .projekty-m__row-link {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 8.75rem;
+    grid-template-columns: 8.75rem minmax(0, 1fr);
     gap: 1rem 1.15rem;
     align-items: center;
     padding: 1.25rem 0;
-    border-bottom: 1px solid color-mix(in srgb, var(--ow-navy) 18%, transparent);
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .projekty-m__row-thumb {
+    position: relative;
+    display: block;
+    width: 8.75rem;
+    height: 8.75rem;
+    overflow: hidden;
+    background: #e8e8e4;
+  }
+
+  .projekty-m__row-img {
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .projekty-m__row-thumb .projekty__media-empty {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
 
   .projekty-m__row-copy {
@@ -2067,60 +2094,62 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   .projekty-m__row-title {
     margin: 0;
     font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-    font-size: clamp(1.2rem, 4.8vw, 1.4rem);
-    font-weight: 600;
-    line-height: 1.22;
-    letter-spacing: 0.01em;
-    text-transform: none;
-    color: var(--ow-heading);
-    text-wrap: balance;
-  }
-
-  .projekty-m__row-more {
-    font-family: var(--font-montserrat), "Montserrat", sans-serif;
-    font-size: 0.78rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
+    font-size: clamp(1.85rem, 7.5vw, 2.35rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
-    text-decoration: none;
-    color: var(--ow-navy);
+    color: var(--ow-heading);
   }
 
-  .projekty-m__row-more::after {
-    content: " →";
-    display: inline-block;
-    transition: transform 0.25s ease;
-  }
-
-  .projekty-m__row-more:hover,
-  .projekty-m__row-more:focus-visible {
-    color: var(--ow-accent-dark);
-  }
-
-  .projekty-m__row-more:hover::after,
-  .projekty-m__row-more:focus-visible::after {
-    transform: translateX(4px);
-  }
-
-  .projekty-m__row-thumb {
+  /* Długa strzałka — sweep czerwonym paskiem, bez ramki / pigułki */
+  .projekty-m__row-arrow {
     position: relative;
-    display: block;
-    width: 8.75rem;
-    height: 8.75rem;
+    display: inline-flex;
+    align-items: center;
     overflow: hidden;
-    background: #e8e8e4;
-    flex-shrink: 0;
+    min-width: 6.5rem;
+    padding: 0.4rem 0.2rem;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--ow-accent);
+    line-height: 1;
   }
 
-  .projekty-m__row-img {
-    object-fit: cover;
-    object-position: center;
+  .projekty-m__row-arrow::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    background: var(--ow-accent);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .projekty-m__row-thumb .projekty__media-empty {
+  .projekty-m__row-arrow-label {
+    position: relative;
+    z-index: 1;
     display: block;
     width: 100%;
-    height: 100%;
+    font-family: var(--font-montserrat), "Montserrat", sans-serif;
+    font-size: 1.85rem;
+    font-weight: 400;
+    letter-spacing: 0.55em;
+    line-height: 1;
+    text-align: left;
+    transition: color 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .projekty-m__row-link:hover .projekty-m__row-arrow::before,
+  .projekty-m__row-link:focus-visible .projekty-m__row-arrow::before {
+    transform: scaleX(1);
+  }
+
+  .projekty-m__row-link:hover .projekty-m__row-arrow-label,
+  .projekty-m__row-link:focus-visible .projekty-m__row-arrow-label {
+    color: #fff;
   }
 
 }

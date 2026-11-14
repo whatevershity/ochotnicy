@@ -191,22 +191,24 @@ export function ProjektySection() {
         <ul className="projekty-m__rows" aria-label="Lista projektów">
           {HOME_PROJEKTY.map((project) => (
             <li key={project.id} className="projekty-m__row">
-              <div className="projekty-m__row-copy">
-                <h3 className="projekty-m__row-title">{project.title}</h3>
-                <Link
-                  href={`/projekty/${project.id}`}
-                  className="projekty-m__row-more"
-                >
-                  Zobacz więcej
-                </Link>
-              </div>
-              <div className="projekty-m__row-thumb" aria-hidden>
-                <ProjectMedia
-                  project={project}
-                  className="projekty-m__row-img"
-                  sizes="9rem"
-                />
-              </div>
+              <Link
+                href={`/projekty/${project.id}`}
+                className="projekty-m__row-link"
+              >
+                <span className="projekty-m__row-thumb" aria-hidden>
+                  <ProjectMedia
+                    project={project}
+                    className="projekty-m__row-img"
+                    sizes="9rem"
+                  />
+                </span>
+                <span className="projekty-m__row-copy">
+                  <span className="projekty-m__row-title">{project.title}</span>
+                  <span className="projekty-m__row-arrow" aria-hidden>
+                    <span className="projekty-m__row-arrow-label">⟶</span>
+                  </span>
+                </span>
+              </Link>
             </li>
           ))}
         </ul>
