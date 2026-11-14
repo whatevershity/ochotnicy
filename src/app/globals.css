@@ -2108,8 +2108,10 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     display: inline-flex;
     align-items: center;
     overflow: hidden;
-    min-width: 6.5rem;
-    padding: 0.4rem 0.2rem;
+    min-width: 9.5rem;
+    width: 100%;
+    max-width: 12rem;
+    padding: 0.45rem 0.15rem;
     border: 0;
     border-radius: 0;
     background: transparent;
@@ -2134,9 +2136,9 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     display: block;
     width: 100%;
     font-family: var(--font-montserrat), "Montserrat", sans-serif;
-    font-size: 1.85rem;
+    font-size: 1.55rem;
     font-weight: 400;
-    letter-spacing: 0.55em;
+    letter-spacing: 0.12em;
     line-height: 1;
     text-align: left;
     transition: color 0.55s cubic-bezier(0.22, 1, 0.36, 1);
