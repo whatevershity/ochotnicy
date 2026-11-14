@@ -3,7 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { PROJEKTY, PROJEKTY_DEFAULT_ID, type Projekt } from "@/lib/projekty";
+import {
+  HOME_PROJEKTY,
+  PROJEKTY_DEFAULT_ID,
+  type Projekt,
+} from "@/lib/projekty";
 import { renderInlineMarkdown } from "@/lib/simple-markdown";
 
 function ProjectMedia({
@@ -128,7 +132,8 @@ export function ProjektySection() {
   const [activeId, setActiveId] = useState(PROJEKTY_DEFAULT_ID);
   const [fade, setFade] = useState(true);
 
-  const active = PROJEKTY.find((p) => p.id === activeId) ?? PROJEKTY[0];
+  const active =
+    HOME_PROJEKTY.find((p) => p.id === activeId) ?? HOME_PROJEKTY[0];
 
   function selectProject(id: string) {
     if (id === activeId) return;
@@ -163,7 +168,7 @@ export function ProjektySection() {
 
           <aside className="projekty__side">
             <div className="projekty__thumbs">
-              {PROJEKTY.map((project) => (
+              {HOME_PROJEKTY.map((project) => (
                 <ThumbCard
                   key={project.id}
                   project={project}
@@ -184,7 +189,7 @@ export function ProjektySection() {
           </div>
         </header>
         <ul className="projekty-m__rows" aria-label="Lista projektów">
-          {PROJEKTY.map((project) => (
+          {HOME_PROJEKTY.map((project) => (
             <li key={project.id} className="projekty-m__row">
               <div className="projekty-m__row-copy">
                 <h3 className="projekty-m__row-title">{project.title}</h3>

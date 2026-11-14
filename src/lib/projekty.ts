@@ -116,8 +116,14 @@ export const PROJEKTY: Projekt[] = [
   },
 ];
 
-/** Tymczasowo Archiwum na wierzchu — żeby było widać nowe zdjęcie z „Karty”. */
-export const PROJEKTY_DEFAULT_ID = "archiwum";
+/** Na stronie głównej: tylko te trzy. */
+export const HOME_PROJEKTY_IDS = ["mural", "obchody", "koszulki"] as const;
+
+export const HOME_PROJEKTY: Projekt[] = HOME_PROJEKTY_IDS.map(
+  (id) => PROJEKTY.find((p) => p.id === id)!,
+);
+
+export const PROJEKTY_DEFAULT_ID = HOME_PROJEKTY_IDS[0];
 
 export function getProjekt(id: string): Projekt | undefined {
   return PROJEKTY.find((p) => p.id === id);
