@@ -14,10 +14,16 @@ export async function GET(
     return new Response("Not found", { status: 404 });
   }
 
-  const rows = await sql<Row>(
+  let rows = await sql<Row>(
     `select image_bytes, image_mime from posts where id = $1 limit 1`,
     [id],
   );
+  if (!rows[0]?.image_bytes) {
+    rows = await sql<Row>(
+      `select image_bytes, image_mime from projects where id = $1 limit 1`,
+      [id],
+    );
+  }
   const row = rows[0];
   if (!row?.image_bytes) {
     return new Response("Not found", { status: 404 });

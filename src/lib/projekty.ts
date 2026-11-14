@@ -21,7 +21,7 @@ export type Projekt = {
  * Treść i zdjęcia z https://www.ochotnicywolnosci.org/projekty/
  * Kolejność pasków: Mural → Dziennik → Obchody → …
  */
-export const PROJEKTY: Projekt[] = [
+export const STATIC_PROJEKTY: Projekt[] = [
   {
     id: "mural",
     title: "Mural",
@@ -116,11 +116,14 @@ export const PROJEKTY: Projekt[] = [
   },
 ];
 
-/** Na stronie głównej: tylko te trzy. */
+/** Lista projektów (stała; rozszerzenia z bazy tylko po stronie serwera). */
+export const PROJEKTY = STATIC_PROJEKTY;
+
+/** Na stronie głównej: tylko te trzy (z listy stałej). */
 export const HOME_PROJEKTY_IDS = ["mural", "obchody", "koszulki"] as const;
 
 export const HOME_PROJEKTY: Projekt[] = HOME_PROJEKTY_IDS.map(
-  (id) => PROJEKTY.find((p) => p.id === id)!,
+  (id) => STATIC_PROJEKTY.find((p) => p.id === id)!,
 );
 
 export const PROJEKTY_DEFAULT_ID = HOME_PROJEKTY_IDS[0];
