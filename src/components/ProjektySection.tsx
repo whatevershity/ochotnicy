@@ -8,8 +8,6 @@ import {
   PROJEKTY_DEFAULT_ID,
   type Projekt,
 } from "@/lib/projekty";
-import { renderInlineMarkdown } from "@/lib/simple-markdown";
-
 function ProjectMedia({
   project,
   sizes,
@@ -48,8 +46,6 @@ function ProjectMedia({
 }
 
 function FeaturePanel({ project }: { project: Projekt }) {
-  const [lead, ...rest] = project.body;
-
   return (
     <div className="projekty__feature" key={project.id}>
       <div className="projekty__feature-media">
@@ -64,31 +60,12 @@ function FeaturePanel({ project }: { project: Projekt }) {
       <div className="projekty__feature-copy">
         <p className="projekty__feature-label">Projekt</p>
         <h3 className="projekty__feature-title">{project.title}</h3>
-        {lead ? (
-          <p className="projekty__feature-lead">
-            {renderInlineMarkdown(lead)}
-          </p>
-        ) : null}
-        {rest.length ? (
-          <div className="projekty__feature-body">
-            {rest.map((p) => (
-              <p key={p.slice(0, 48)}>{renderInlineMarkdown(p)}</p>
-            ))}
-          </div>
-        ) : null}
-        {project.cta ? (
-          <p className="projekty__feature-cta">
-            <a
-              className="news__more-inline"
-              href={project.cta.href}
-              {...(project.cta.external
-                ? { target: "_blank", rel: "noopener noreferrer" }
-                : {})}
-            >
-              {project.cta.label}
-            </a>
-          </p>
-        ) : null}
+        <p className="projekty__feature-lead">{project.teaser}</p>
+        <p className="projekty__feature-cta">
+          <Link className="news__more-inline" href={`/projekty/${project.id}`}>
+            Czytaj dalej
+          </Link>
+        </p>
       </div>
     </div>
   );
@@ -204,6 +181,7 @@ export function ProjektySection() {
                 </span>
                 <span className="projekty-m__row-copy">
                   <span className="projekty-m__row-title">{project.title}</span>
+                  <span className="projekty-m__row-teaser">{project.teaser}</span>
                   <span className="projekty-m__row-arrow" aria-hidden>
                     <span className="projekty-m__row-arrow-label">⟶</span>
                   </span>
