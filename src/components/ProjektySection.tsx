@@ -5,9 +5,12 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
   HOME_PROJEKTY,
+  PROJEKTY,
   PROJEKTY_DEFAULT_ID,
   type Projekt,
 } from "@/lib/projekty";
+import { renderInlineMarkdown } from "@/lib/simple-markdown";
+
 function ProjectMedia({
   project,
   sizes,
@@ -46,6 +49,8 @@ function ProjectMedia({
 }
 
 function FeaturePanel({ project }: { project: Projekt }) {
+  const [lead, ...rest] = project.body;
+
   return (
     <div className="projekty__feature" key={project.id}>
       <div className="projekty__feature-media">
@@ -60,12 +65,31 @@ function FeaturePanel({ project }: { project: Projekt }) {
       <div className="projekty__feature-copy">
         <p className="projekty__feature-label">Projekt</p>
         <h3 className="projekty__feature-title">{project.title}</h3>
-        <p className="projekty__feature-lead">{project.teaser}</p>
-        <p className="projekty__feature-cta">
-          <Link className="news__more-inline" href={`/projekty/${project.id}`}>
-            Czytaj dalej
-          </Link>
-        </p>
+        {lead ? (
+          <p className="projekty__feature-lead">
+            {renderInlineMarkdown(lead)}
+          </p>
+        ) : null}
+        {rest.length ? (
+          <div className="projekty__feature-body">
+            {rest.map((p) => (
+              <p key={p.slice(0, 48)}>{renderInlineMarkdown(p)}</p>
+            ))}
+          </div>
+        ) : null}
+        {project.cta ? (
+          <p className="projekty__feature-cta">
+            <a
+              className="news__more-inline"
+              href={project.cta.href}
+              {...(project.cta.external
+                ? { target: "_blank", rel: "noopener noreferrer" }
+                : {})}
+            >
+              {project.cta.label}
+            </a>
+          </p>
+        ) : null}
       </div>
     </div>
   );
@@ -109,8 +133,7 @@ export function ProjektySection() {
   const [activeId, setActiveId] = useState(PROJEKTY_DEFAULT_ID);
   const [fade, setFade] = useState(true);
 
-  const active =
-    HOME_PROJEKTY.find((p) => p.id === activeId) ?? HOME_PROJEKTY[0];
+  const active = PROJEKTY.find((p) => p.id === activeId) ?? PROJEKTY[0];
 
   function selectProject(id: string) {
     if (id === activeId) return;
@@ -145,7 +168,7 @@ export function ProjektySection() {
 
           <aside className="projekty__side">
             <div className="projekty__thumbs">
-              {HOME_PROJEKTY.map((project) => (
+              {PROJEKTY.map((project) => (
                 <ThumbCard
                   key={project.id}
                   project={project}
