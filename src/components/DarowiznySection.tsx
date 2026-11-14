@@ -22,8 +22,9 @@ export function DarowiznySection() {
         </header>
 
         <p className="darowizny__lead">
-          Każda wpłata pomaga nam dbać o pamięć o Dąbrowszczakach —
-          o dokumentach, uroczystościach i codziennej pracy Stowarzyszenia.
+          Jeśli chcesz wesprzeć opiekę nad dziedzictwem&nbsp;Dąbrowszczaków —
+          badania archiwalne, uroczystości i codzienną pracę Stowarzyszenia —
+          możesz przekazać darowiznę przelewem na konto poniżej.
         </p>
 
         <header className="home-head darowizny__head darowizny__head--mobile">
