@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Reveal } from "@/components/Reveal";
 
 const LEAD =
   "W centrum naszego zainteresowania znajdują się Dąbrowszczacy – antyfaszystki i antyfaszyści z Polski, którzy jako ochotniczki i ochotnicy wzięli udział w hiszpańskiej wojnie domowej (1936-1939) walcząc z faszyzmem w obronie Republiki Hiszpańskiej.";
@@ -49,6 +50,7 @@ export function DabrowszczacySection() {
       aria-labelledby="dabrowszczacy-heading"
       className="dabrow"
     >
+      <Reveal>
       {/* —— Desktop „O nas” —— */}
       <div className="dabrow__inner dabrow__inner--desktop">
         <div className="dabrow__intro">
@@ -145,7 +147,9 @@ export function DabrowszczacySection() {
           </Link>
         </div>
       </div>
+      </Reveal>
 
+      <Reveal>
       <div id="historia">
         {/* —— Historia desktop —— */}
         <div className="historia historia--desktop">
@@ -212,6 +216,7 @@ export function DabrowszczacySection() {
           </Link>
         </div>
       </div>
+      </Reveal>
     </section>
   );
 }
