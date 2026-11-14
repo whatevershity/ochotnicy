@@ -186,7 +186,7 @@ export function AdminPostForm({
       </label>
 
       <label className="admin-form__field">
-        <span>Krótki opis</span>
+        <span>Krótki opis (widoczny na stronie głównej)</span>
         <textarea name="excerpt" rows={2} maxLength={400} />
       </label>
 
