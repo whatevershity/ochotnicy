@@ -21,7 +21,7 @@ export function HomeReveal({ children }: { children: ReactNode }) {
     }
     setAnimating(true);
     const readyT = window.setTimeout(() => setReady(true), 40);
-    const settleT = window.setTimeout(() => setSettled(true), 2600);
+    const settleT = window.setTimeout(() => setSettled(true), 5600);
     return () => {
       window.clearTimeout(readyT);
       window.clearTimeout(settleT);

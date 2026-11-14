@@ -270,44 +270,44 @@ body {
   transform: translateY(0.55rem);
 }
 
-/* Zoom tła — szybciej, płynniej */
+/* Zoom tła jak W1 */
 .manifest__bg.manifest--anim.is-ready .manifest__bg-img {
-  animation: manifest-bg-zoom 1.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: manifest-bg-zoom 2.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .manifest__bg.manifest--anim.is-ready .manifest__bg-wash {
-  animation: manifest-wash-in 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: manifest-wash-in 2.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Mask reveal napisów — krótszy stagger */
+/* Mask reveal napisów — stagger po zoomie */
 .manifest--anim.is-ready .manifest__reveal {
-  animation: manifest-mask 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: manifest-mask 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .manifest--anim.is-ready .manifest__reveal--eyebrow {
-  animation-delay: 0.35s;
+  animation-delay: 1.35s;
 }
 
 .manifest--anim.is-ready .manifest__reveal--title-a {
-  animation-delay: 0.48s;
+  animation-delay: 1.6s;
 }
 
 .manifest--anim.is-ready .manifest__reveal--title-b {
-  animation-delay: 0.58s;
+  animation-delay: 1.82s;
 }
 
 .manifest--anim.is-ready .manifest__reveal--rule {
-  animation-delay: 0.68s;
+  animation-delay: 2.05s;
 }
 
 .manifest--anim.is-ready .manifest__reveal--lead {
-  animation-delay: 0.78s;
+  animation-delay: 2.25s;
 }
 
 @keyframes manifest-bg-zoom {
   from {
     opacity: 0;
-    transform: scale(1.08);
+    transform: scale(1.14);
   }
   to {
     opacity: 0.4;
@@ -328,7 +328,7 @@ body {
   from {
     clip-path: inset(0 0 100% 0);
     opacity: 0;
-    transform: translateY(0.35rem);
+    transform: translateY(0.55rem);
   }
   to {
     clip-path: inset(0 0 0 0);
@@ -1009,7 +1009,7 @@ body:has(.manifest--anim):not(:has(.manifest.is-ready)) .site-menu {
 }
 
 body:has(.manifest.is-ready.manifest--anim) .site-menu {
-  animation: site-menu-down 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.95s both;
+  animation: site-menu-down 0.75s cubic-bezier(0.16, 1, 0.3, 1) 3.35s both;
 }
 
 @keyframes site-menu-down {
@@ -1040,23 +1040,23 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 }
 
 .home-below--anim.is-ready > .dabrow {
-  animation-delay: 0.95s;
+  animation-delay: 3.55s;
 }
 
 .home-below--anim.is-ready > .news {
-  animation-delay: 1.12s;
+  animation-delay: 3.75s;
 }
 
 .home-below--anim.is-ready > .projekty {
-  animation-delay: 1.28s;
+  animation-delay: 3.95s;
 }
 
 .home-below--anim.is-ready > .darowizny {
-  animation-delay: 1.42s;
+  animation-delay: 4.1s;
 }
 
 .home-below--anim.is-ready > .site-footer {
-  animation-delay: 1.55s;
+  animation-delay: 4.25s;
 }
 
 /* Po oknie animacji — treść zawsze widoczna (late Suspense itd.) */
