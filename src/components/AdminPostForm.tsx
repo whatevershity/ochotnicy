@@ -2,6 +2,14 @@
 
 import { useRef, useState } from "react";
 
+type EntryKind = "aktualnosc" | "artykul" | "projekt";
+
+const KIND_OPTIONS: { id: EntryKind; label: string }[] = [
+  { id: "aktualnosc", label: "Aktualność" },
+  { id: "artykul", label: "Artykuł" },
+  { id: "projekt", label: "Projekt" },
+];
+
 function wrapSelection(
   textarea: HTMLTextAreaElement,
   before: string,
@@ -55,6 +63,7 @@ export function AdminPostForm({
   const bodyRef = useRef<HTMLTextAreaElement>(null);
   const [unlocked, setUnlocked] = useState(!needsPassword);
   const [password, setPassword] = useState("");
+  const [kind, setKind] = useState<EntryKind | null>(null);
   const [datePl, setDatePl] = useState(() => isoToPl(defaultDate));
   const [status, setStatus] = useState<
     | { type: "idle" }
@@ -63,6 +72,8 @@ export function AdminPostForm({
     | { type: "error"; message: string }
   >({ type: "idle" });
   const [listOnly, setListOnly] = useState(false);
+
+  const isProjekt = kind === "projekt";
 
   async function unlock(e: React.FormEvent) {
     e.preventDefault();
@@ -88,24 +99,34 @@ export function AdminPostForm({
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (!kind) return;
+
     const form = e.currentTarget;
-    const isoDate = plToIso(datePl);
-    if (!isoDate) {
-      setStatus({
-        type: "error",
-        message: "Podaj datę w formacie DD/MM/RRRR.",
-      });
-      return;
+    const data = new FormData(form);
+
+    if (!isProjekt) {
+      const isoDate = plToIso(datePl);
+      if (!isoDate) {
+        setStatus({
+          type: "error",
+          message: "Podaj datę w formacie DD/MM/RRRR.",
+        });
+        return;
+      }
+      data.set("date", isoDate);
+      data.set("kind", kind);
+      if (listOnly) data.set("listOnly", "true");
+    } else {
+      const excerpt = String(data.get("excerpt") ?? "").trim();
+      data.set("teaser", excerpt);
     }
+
     setStatus({ type: "loading" });
     try {
-      const data = new FormData(form);
-      data.set("date", isoDate);
-      if (listOnly) data.set("listOnly", "true");
-      const res = await fetch("/api/aktualnosci", {
-        method: "POST",
-        body: data,
-      });
+      const res = await fetch(
+        isProjekt ? "/api/projekty" : "/api/aktualnosci",
+        { method: "POST", body: data },
+      );
       const json = (await res.json()) as {
         error?: string;
         href?: string;
@@ -119,7 +140,7 @@ export function AdminPostForm({
       }
       setStatus({
         type: "ok",
-        href: json.href || "/aktualnosci",
+        href: json.href || (isProjekt ? "/projekty" : "/aktualnosci"),
         title: String(data.get("title") || "Wpis"),
       });
       form.reset();
@@ -162,32 +183,78 @@ export function AdminPostForm({
     );
   }
 
+  if (!kind) {
+    return (
+      <div className="admin-kind">
+        <p className="admin-kind__label">Co chcesz dodać?</p>
+        <div className="admin-kind__options" role="group" aria-label="Typ wpisu">
+          {KIND_OPTIONS.map((opt) => (
+            <button
+              key={opt.id}
+              type="button"
+              className="admin-kind__btn"
+              onClick={() => {
+                setKind(opt.id);
+                setStatus({ type: "idle" });
+              }}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  const kindLabel =
+    KIND_OPTIONS.find((o) => o.id === kind)?.label ?? "Wpis";
+
   return (
     <form className="admin-form" onSubmit={onSubmit}>
+      <div className="admin-form__meta">
+        <p className="admin-form__kind-tag">{kindLabel}</p>
+        <button
+          type="button"
+          className="admin-form__change-kind"
+          onClick={() => {
+            setKind(null);
+            setStatus({ type: "idle" });
+          }}
+        >
+          Zmień typ
+        </button>
+      </div>
+
       <label className="admin-form__field">
         <span>Tytuł</span>
         <input name="title" type="text" required maxLength={200} />
       </label>
 
-      <label className="admin-form__field">
-        <span>Data (dzień/miesiąc/rok)</span>
-        <input
-          name="dateDisplay"
-          type="text"
-          inputMode="numeric"
-          required
-          placeholder="DD/MM/RRRR"
-          autoComplete="off"
-          value={datePl}
-          onChange={(ev) => setDatePl(ev.target.value)}
-          pattern="\d{1,2}[./]\d{1,2}[./]\d{4}"
-          title="Format: DD/MM/RRRR"
-        />
-      </label>
+      {!isProjekt ? (
+        <label className="admin-form__field">
+          <span>Data (dzień/miesiąc/rok)</span>
+          <input
+            name="dateDisplay"
+            type="text"
+            inputMode="numeric"
+            required
+            placeholder="DD/MM/RRRR"
+            autoComplete="off"
+            value={datePl}
+            onChange={(ev) => setDatePl(ev.target.value)}
+            pattern="\d{1,2}[./]\d{1,2}[./]\d{4}"
+            title="Format: DD/MM/RRRR"
+          />
+        </label>
+      ) : null}
 
       <label className="admin-form__field">
-        <span>Krótki opis (widoczny na stronie głównej)</span>
-        <textarea name="excerpt" rows={2} maxLength={400} />
+        <span>
+          {isProjekt
+            ? "Krótki opis (widoczny na liście projektów)"
+            : "Krótki opis (widoczny na stronie głównej)"}
+        </span>
+        <textarea name="excerpt" rows={2} maxLength={400} required={isProjekt} />
       </label>
 
       <div className="admin-form__field">
@@ -246,8 +313,12 @@ export function AdminPostForm({
           ref={bodyRef}
           name="body"
           rows={10}
-          required={!listOnly}
-          placeholder="Treść wpisu…"
+          required={isProjekt || !listOnly}
+          placeholder={
+            isProjekt
+              ? "Opis projektu — akapity oddzielaj pustą linią…"
+              : "Treść wpisu…"
+          }
         />
       </div>
 
@@ -262,21 +333,23 @@ export function AdminPostForm({
         <input name="imageUrl" type="url" placeholder="https://…" inputMode="url" />
       </label>
 
-      <label className="admin-form__check">
-        <input
-          type="checkbox"
-          checked={listOnly}
-          onChange={(ev) => setListOnly(ev.target.checked)}
-        />
-        <span>Krótki artykuł — tylko na liście, bez osobnej strony</span>
-      </label>
+      {!isProjekt ? (
+        <label className="admin-form__check">
+          <input
+            type="checkbox"
+            checked={listOnly}
+            onChange={(ev) => setListOnly(ev.target.checked)}
+          />
+          <span>Krótki artykuł — tylko na liście, bez osobnej strony</span>
+        </label>
+      ) : null}
 
       <button
         type="submit"
         className="admin-form__submit"
         disabled={status.type === "loading"}
       >
-        {status.type === "loading" ? "Zapisywanie…" : "Opublikuj wpis"}
+        {status.type === "loading" ? "Zapisywanie…" : "Opublikuj"}
       </button>
 
       {status.type === "error" ? (

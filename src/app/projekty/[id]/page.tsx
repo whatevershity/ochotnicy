@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/SiteFooter";
-import { getProjekt, PROJEKTY } from "@/lib/projekty";
+import { PROJEKTY } from "@/lib/projekty";
+import { getProjektAsync } from "@/lib/projekty-db";
 import { renderInlineMarkdown } from "@/lib/simple-markdown";
 
 type Props = { params: Promise<{ id: string }> };
@@ -13,7 +14,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props) {
   const { id } = await params;
-  const project = getProjekt(id);
+  const project = await getProjektAsync(id);
   if (!project) return { title: "Projekt" };
   return {
     title: `${project.title} — Ochotnicy Wolności`,
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function ProjektPage({ params }: Props) {
   const { id } = await params;
-  const project = getProjekt(id);
+  const project = await getProjektAsync(id);
   if (!project) notFound();
 
   const [lead, ...rest] = project.body;

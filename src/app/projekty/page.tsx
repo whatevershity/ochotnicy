@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter } from "@/components/SiteFooter";
-import { PROJEKTY } from "@/lib/projekty";
+import { getAllProjekty } from "@/lib/projekty-db";
 import { renderInlineMarkdown } from "@/lib/simple-markdown";
 
 export const metadata = {
@@ -10,7 +10,9 @@ export const metadata = {
     "Mural, dziennik, obchody, kwerendy, koszulki, archiwum — projekty Stowarzyszenia Ochotnicy Wolności.",
 };
 
-export default function ProjektyIndexPage() {
+export default async function ProjektyIndexPage() {
+  const projects = await getAllProjekty();
+
   return (
     <main className="projekty-index">
       <div className="projekty-index__inner">
@@ -21,7 +23,7 @@ export default function ProjektyIndexPage() {
         </header>
 
         <div className="projekty-index__list">
-          {PROJEKTY.map((project) => {
+          {projects.map((project) => {
             const [lead, ...rest] = project.body;
             return (
               <article

@@ -4684,6 +4684,57 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   text-wrap: pretty;
 }
 
+.admin-kind {
+  padding: clamp(1.65rem, 3vw, 2.25rem);
+  background: #fff;
+  border: 1px solid color-mix(in srgb, var(--ow-navy) 10%, transparent);
+  box-shadow:
+    0 1px 2px rgba(1, 22, 39, 0.04),
+    0 12px 28px rgba(1, 22, 39, 0.06);
+}
+
+.admin-kind__label {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-size: clamp(1.05rem, 2vw, 1.15rem);
+  line-height: 1.45;
+  color: var(--ow-text);
+}
+
+.admin-kind__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.admin-kind__btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ow-accent);
+  background: #fff;
+  border: 2px solid var(--ow-accent);
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.admin-kind__btn:hover,
+.admin-kind__btn:focus-visible {
+  background: var(--ow-accent);
+  color: #fff;
+}
+
 .admin-form {
   display: flex;
   flex-direction: column;
@@ -4694,6 +4745,46 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   box-shadow:
     0 1px 2px rgba(1, 22, 39, 0.04),
     0 12px 28px rgba(1, 22, 39, 0.06);
+}
+
+.admin-form__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--ow-navy) 10%, transparent);
+}
+
+.admin-form__kind-tag {
+  margin: 0;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ow-accent-dark);
+}
+
+.admin-form__change-kind {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ow-navy);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.admin-form__change-kind:hover {
+  color: var(--ow-accent-dark);
 }
 
 .admin-form__field {

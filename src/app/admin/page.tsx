@@ -10,7 +10,7 @@ import {
 } from "@/lib/admin-auth";
 
 export const metadata = {
-  title: "Dodaj wpis — Ochotnicy Wolności",
+  title: "Dodaj — Ochotnicy Wolności",
   robots: { index: false, follow: false },
 };
 
@@ -27,7 +27,7 @@ export default async function AdminPage() {
         <div className="admin-page__inner">
           <header className="home-head admin-page__head">
             <div className="home-head__bar">
-              <h1 className="home-head__title">Dodaj aktualność</h1>
+              <h1 className="home-head__title">Dodaj</h1>
             </div>
           </header>
           <p className="admin-page__lead">
@@ -44,7 +44,7 @@ export default async function AdminPage() {
         <div className="admin-page__inner">
           <header className="home-head admin-page__head">
             <div className="home-head__bar">
-              <h1 className="home-head__title">Dodaj aktualność</h1>
+              <h1 className="home-head__title">Dodaj</h1>
             </div>
           </header>
           <p className="admin-page__lead">
@@ -69,7 +69,7 @@ export default async function AdminPage() {
       <div className="admin-page__inner">
         <header className="home-head admin-page__head">
           <div className="home-head__bar">
-            <h1 className="home-head__title">Dodaj aktualność</h1>
+            <h1 className="home-head__title">Dodaj</h1>
           </div>
         </header>
         <AdminPostForm

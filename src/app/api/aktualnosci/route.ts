@@ -80,8 +80,9 @@ export async function POST(request: Request) {
   const body = String(form.get("body") ?? "").trim();
   const imageUrlRaw = String(form.get("imageUrl") ?? "").trim();
   const listOnly = form.get("listOnly") === "on" || form.get("listOnly") === "true";
+  const kindRaw = String(form.get("kind") ?? "").trim();
   const kind =
-    form.get("kind") === "artykul" || listOnly ? "artykul" : "aktualnosc";
+    kindRaw === "artykul" || listOnly ? "artykul" : "aktualnosc";
 
   if (!title) {
     return Response.json({ error: "Podaj tytuł." }, { status: 400 });
