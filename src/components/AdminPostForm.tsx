@@ -253,6 +253,7 @@ export function AdminPostForm({
 
       <label className="admin-form__field">
         <span>Zdjęcie</span>
+        <span className="admin-form__hint">Wybierz folder</span>
         <input name="image" type="file" accept="image/*" />
       </label>
 

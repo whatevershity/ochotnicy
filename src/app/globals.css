@@ -4708,6 +4708,15 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   color: color-mix(in srgb, var(--ow-heading) 72%, transparent);
 }
 
+.admin-form__hint {
+  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ow-text);
+}
+
 .admin-form__field input,
 .admin-form__field textarea {
   font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
