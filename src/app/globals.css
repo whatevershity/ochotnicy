@@ -1990,14 +1990,10 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     border-color: #fff;
   }
 
-  /* —— Projekty mobile: czerwona sekcja + paski na cały ekran —— */
+  /* —— Projekty mobile: jak Aktualności / Artykuły —— */
   .projekty {
-    background: var(--ow-accent) !important;
+    background: #fafaf7 !important;
     overflow: visible;
-    width: 100%;
-    max-width: none;
-    margin: 0;
-    padding: 0;
   }
 
   .projekty__inner {
@@ -2010,83 +2006,116 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   }
 
   .projekty-m {
-    background: var(--ow-accent);
+    background: #fafaf7;
     width: 100%;
     margin: 0;
     padding:
-      clamp(2.5rem, 8vw, 3.25rem)
-      0
-      0;
+      clamp(2.75rem, 9vw, 3.75rem)
+      var(--ow-page-x)
+      clamp(2.75rem, 9vw, 3.75rem);
   }
 
-  .projekty-m__head {
-    margin: 0 0 1.5rem;
-    padding-inline: var(--ow-page-x);
-    text-align: center;
-    background: transparent;
+  .projekty-m .home-head {
+    margin-bottom: 1.65rem;
   }
 
-  .projekty-m__title {
-    margin: 0;
-    font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  .projekty-m .home-head__bar {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .projekty-m .home-head__title {
     font-size: clamp(2.55rem, 11vw, 3.25rem);
     font-weight: 700;
     line-height: 1.02;
     letter-spacing: 0.02em;
-    text-transform: uppercase;
-    color: #fff;
-    text-align: center;
+    color: var(--ow-heading);
+    text-align: left;
   }
 
-  /* Paski od lewej do prawej krawędzi ekranu */
-  .projekty-m__list {
+  .projekty-m__rows {
     list-style: none;
     margin: 0;
     padding: 0;
+    border-top: 1px solid color-mix(in srgb, var(--ow-navy) 18%, transparent);
+  }
+
+  .projekty-m__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 8.75rem;
+    gap: 1rem 1.15rem;
+    align-items: center;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--ow-navy) 18%, transparent);
+  }
+
+  .projekty-m__row-copy {
     display: flex;
     flex-direction: column;
-    width: 100%;
-    border-top: 3px solid var(--ow-accent);
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.15rem;
+    min-width: 0;
+    min-height: 8.75rem;
   }
 
-  .projekty-m__list li {
+  .projekty-m__row-title {
     margin: 0;
-    padding: 0;
-    width: 100%;
-  }
-
-  .projekty-m__btn.ow-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    max-width: none;
-    box-sizing: border-box;
-    min-height: 5.75rem;
-    padding: 1.55rem 1.25rem;
-    margin: 0;
-    border: 0;
-    border-bottom: 3px solid var(--ow-accent);
-    border-radius: 0;
-    background: #fff;
-    text-align: center;
-    text-decoration: none;
     font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-    font-size: clamp(1.55rem, 6.2vw, 1.95rem);
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    line-height: 1.1;
-    text-transform: uppercase;
-    color: var(--ow-accent);
+    font-size: clamp(1.2rem, 4.8vw, 1.4rem);
+    font-weight: 600;
+    line-height: 1.22;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    color: var(--ow-heading);
+    text-wrap: balance;
   }
 
-  .projekty-m__btn.ow-btn--sweep:hover,
-  .projekty-m__btn.ow-btn--sweep:focus,
-  .projekty-m__btn.ow-btn--sweep:focus-visible,
-  .projekty-m__btn.ow-btn--sweep:active {
-    border-color: transparent;
-    border-bottom-color: #fafaf7;
-    color: #fff;
+  .projekty-m__row-more {
+    font-family: var(--font-montserrat), "Montserrat", sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ow-navy);
+  }
+
+  .projekty-m__row-more::after {
+    content: " →";
+    display: inline-block;
+    transition: transform 0.25s ease;
+  }
+
+  .projekty-m__row-more:hover,
+  .projekty-m__row-more:focus-visible {
+    color: var(--ow-accent-dark);
+  }
+
+  .projekty-m__row-more:hover::after,
+  .projekty-m__row-more:focus-visible::after {
+    transform: translateX(4px);
+  }
+
+  .projekty-m__row-thumb {
+    position: relative;
+    display: block;
+    width: 8.75rem;
+    height: 8.75rem;
+    overflow: hidden;
+    background: #e8e8e4;
+    flex-shrink: 0;
+  }
+
+  .projekty-m__row-img {
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .projekty-m__row-thumb .projekty__media-empty {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
 
 }

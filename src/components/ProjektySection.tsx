@@ -176,20 +176,32 @@ export function ProjektySection() {
         </div>
       </div>
 
-      {/* Mobile: czerwona sekcja + wąskie przyciski (tytuł, czerwona obwódka) */}
+      {/* Mobile: jak Aktualności / Artykuły — wiersze z miniaturą */}
       <div className="projekty-m">
-        <header className="projekty-m__head">
-          <h2 className="projekty-m__title">Nasze projekty</h2>
+        <header className="home-head">
+          <div className="home-head__bar">
+            <h2 className="home-head__title">Nasze projekty</h2>
+          </div>
         </header>
-        <ul className="projekty-m__list" aria-label="Lista projektów">
+        <ul className="projekty-m__rows" aria-label="Lista projektów">
           {PROJEKTY.map((project) => (
-            <li key={project.id}>
-              <Link
-                href={`/projekty/${project.id}`}
-                className="ow-btn ow-btn--sweep projekty-m__btn"
-              >
-                <span className="ow-btn__label">{project.title}</span>
-              </Link>
+            <li key={project.id} className="projekty-m__row">
+              <div className="projekty-m__row-copy">
+                <h3 className="projekty-m__row-title">{project.title}</h3>
+                <Link
+                  href={`/projekty/${project.id}`}
+                  className="projekty-m__row-more"
+                >
+                  Zobacz więcej
+                </Link>
+              </div>
+              <div className="projekty-m__row-thumb" aria-hidden>
+                <ProjectMedia
+                  project={project}
+                  className="projekty-m__row-img"
+                  sizes="9rem"
+                />
+              </div>
             </li>
           ))}
         </ul>
