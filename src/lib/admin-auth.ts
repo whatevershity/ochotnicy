@@ -3,6 +3,9 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 const COOKIE = "ow_admin";
 const MAX_AGE_SEC = 60 * 60 * 24 * 14; // 14 dni
 
+/** Tymczasowo na czas pracy — ustaw `false`, żeby znów wymagać hasła. */
+const TEMP_SKIP_ADMIN_PASSWORD = true;
+
 function secret(): string {
   return process.env.ADMIN_PASSWORD?.trim() ?? "";
 }
@@ -24,11 +27,13 @@ function sign(value: string): string {
 }
 
 export function adminPasswordConfigured(): boolean {
+  if (TEMP_SKIP_ADMIN_PASSWORD) return false;
   return secret() !== "";
 }
 
 /** Czy panel w ogóle może przyjmować wpisy na tym hoście. */
 export function adminWritesAllowed(): boolean {
+  if (TEMP_SKIP_ADMIN_PASSWORD) return true;
   if (adminPasswordConfigured()) return true;
   // mock tylko lokalnie (dev bez CURSOR_APP_ID)
   return !isHostedApp();
@@ -85,6 +90,7 @@ export function isAdminRequest(
   request: Request,
   identitySub?: string,
 ): boolean {
+  if (TEMP_SKIP_ADMIN_PASSWORD) return true;
   if (!adminWritesAllowed()) return false;
 
   // lokalny mock bez hasła
@@ -111,6 +117,7 @@ export function isAdminCookieHeader(
   cookieHeader: string | null,
   identitySub?: string,
 ): boolean {
+  if (TEMP_SKIP_ADMIN_PASSWORD) return true;
   if (!adminWritesAllowed()) return false;
   if (!adminPasswordConfigured()) return !isHostedApp();
   if (!cookieHeader) return false;
