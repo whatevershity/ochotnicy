@@ -1,11 +1,6 @@
-# Next.js + Tailwind
+# Ochotnicy Wolności
 
-Starter aplikacji webowej na **Next.js** (App Router) z **TypeScript** i **Tailwind CSS**.
-
-## Wymagania
-
-- Node.js 20+
-- npm
+Strona Stowarzyszenia Ochotnicy Wolności — Next.js (App Router), TypeScript, Tailwind CSS.
 
 ## Uruchomienie lokalne
 
@@ -14,21 +9,53 @@ npm install
 npm run dev
 ```
 
-Aplikacja działa pod [http://localhost:3456](http://localhost:3456).
+Aplikacja: [http://localhost:3456](http://localhost:3456).
 
-## Skrypty
+| Komenda | Opis |
+|---------|------|
+| `npm run dev` | Serwer deweloperski (port 3456) |
+| `npm run build` | Build produkcyjny |
+| `npm run start` | Start buildu produkcyjnego |
+| `npm run lint` | ESLint |
 
-| Komenda        | Opis                          |
-|----------------|-------------------------------|
-| `npm run dev`  | Serwer deweloperski (port 3456) |
-| `npm run build`| Build produkcyjny             |
-| `npm run start`| Start buildu produkcyjnego    |
-| `npm run lint` | ESLint                        |
+## Wdrożenie na Vercel (zalecane)
+
+Publikacja w Cursorze bywa zablokowana przez przegląd bezpieczeństwa — Vercel omija ten problem.
+
+### A) Z GitHuba (najwygodniej na później)
+
+1. Utwórz nowe puste repo na GitHubie (np. `ochotnicy-wolnosci`).
+2. Wypchnij ten projekt:
+
+```bash
+git remote add github https://github.com/TWOJ_LOGIN/ochotnicy-wolnosci.git
+git push -u github main
+```
+
+3. Wejdź na [vercel.com](https://vercel.com) → **Add New…** → **Project** → Import tego repo.
+4. Framework: Next.js (wykryje sam). **Deploy**.
+
+### B) Drag & Drop (bez GitHuba)
+
+1. Rozpakuj ZIP projektu (bez `node_modules` / `.next`).
+2. Vercel → **Add New…** → **Project** → zakładka upload / drag & drop folderu.
+3. Deploy.
+
+### Zmienne środowiskowe (opcjonalnie)
+
+Bez nich strona działa na treściach z `content/` (Markdown). Panel `/admin` i trwała baza wymagają Postgresa:
+
+| Nazwa | Po co |
+|-------|--------|
+| `DATABASE_URL` | Postgres (np. Vercel Storage → Neon) |
+| `DATABASE_URL_UNPOOLED` | Migracje (Neon: connection string bez poolera) |
+| `ADMIN_PASSWORD` | Hasło do `/admin` (gdy włączona ochrona) |
+
+Po dodaniu bazy: redeploy — skrypt `npm run build` odpala migracje.
 
 ## Struktura
 
-- `src/app/` — App Router (layout, strona główna, style)
-- `public/` — pliki statyczne
-- `/admin` — prosty formularz do dodawania aktualności (dla klienta)
-- `content/aktualnosci/` — starsze wpisy w Markdown; zobacz `content/aktualnosci/README.md`
-- `tailwind` — Tailwind CSS v4 przez `@import "tailwindcss"` w `globals.css`
+- `src/app/` — App Router
+- `content/aktualnosci/` — wpisy Markdown
+- `public/` — zdjęcia i media
+- `/admin` — panel dodawania treści

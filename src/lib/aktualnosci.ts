@@ -138,7 +138,7 @@ export function extractLeadingImageCaption(body: string): {
   const parts = body.replace(/\r\n/g, "\n").trim().split(/\n{2,}/);
   if (!parts.length) return { caption: null, body: body.trim() };
   const first = parts[0].trim();
-  const m = first.match(/^\*(.+)\*$/s);
+  const m = first.match(/^\*([\s\S]+)\*$/);
   if (!m) return { caption: null, body: body.trim() };
   const caption = m[1].replace(/\n/g, " ").trim();
   if (!caption || caption.length < 12) {

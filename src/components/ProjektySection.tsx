@@ -130,7 +130,7 @@ function ThumbCard({
  * Mobile: jasne pigułki jak Cool Cat (tytuł + teaser) → podstrona.
  */
 export function ProjektySection() {
-  const [activeId, setActiveId] = useState(PROJEKTY_DEFAULT_ID);
+  const [activeId, setActiveId] = useState<string>(PROJEKTY_DEFAULT_ID);
   const [fade, setFade] = useState(true);
 
   const active = PROJEKTY.find((p) => p.id === activeId) ?? PROJEKTY[0];
