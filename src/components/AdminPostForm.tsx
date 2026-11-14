@@ -293,8 +293,24 @@ export function AdminPostForm({
 
         <label className="admin-form__field">
           <span>Zdjęcie</span>
-          <span className="admin-form__hint">Wybierz folder</span>
-          <input name="image" type="file" accept="image/*" />
+          <span className="admin-form__file">
+            <input
+              name="image"
+              type="file"
+              accept="image/*"
+              className="admin-form__file-input"
+              onChange={(ev) => {
+                const file = ev.target.files?.[0];
+                const label = ev.currentTarget.parentElement?.querySelector(
+                  ".admin-form__file-label",
+                );
+                if (label) {
+                  label.textContent = file ? file.name : "Wybierz folder";
+                }
+              }}
+            />
+            <span className="admin-form__file-label">Wybierz folder</span>
+          </span>
         </label>
 
         <label className="admin-form__field">

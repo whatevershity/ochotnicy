@@ -4768,13 +4768,37 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   color: color-mix(in srgb, var(--ow-heading) 72%, transparent);
 }
 
-.admin-form__hint {
+.admin-form__file {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.7rem 0.85rem;
+  background: #fafaf7;
+  border: 1px solid color-mix(in srgb, var(--ow-navy) 14%, transparent);
+  cursor: pointer;
+}
+
+.admin-form__file-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+.admin-form__file-label {
   font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
-  font-size: 0.95rem;
+  font-size: 1.02rem;
   font-weight: 400;
   letter-spacing: 0;
   text-transform: none;
-  color: var(--ow-text);
+  color: var(--ow-heading);
+  pointer-events: none;
 }
 
 .admin-form__field input,
