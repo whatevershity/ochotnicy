@@ -4177,6 +4177,16 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   object-position: center top;
 }
 
+.post__gallery-cap {
+  margin: 0.45rem 0 0;
+  padding: 0 0.15rem 0.35rem;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+  color: rgba(24, 24, 24, 0.55);
+}
+
 @media (min-width: 700px) {
   .post__gallery-item:last-child:nth-child(odd) .post__gallery-img {
     aspect-ratio: 16 / 10;
@@ -4492,11 +4502,25 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   margin: 0 0 clamp(2.5rem, 6vw, 3.5rem);
 }
 
+.kampania__gallery-item {
+  margin: 0;
+  min-width: 0;
+}
+
 .kampania__gallery-img {
   display: block;
   width: 100%;
   height: clamp(8rem, 16vw, 11rem);
   object-fit: cover;
+}
+
+.kampania__gallery-cap {
+  margin: 0.4rem 0 0;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+  color: rgba(24, 24, 24, 0.5);
 }
 
 /* Kalendarium — oś jak na starej stronie (naprzemiennie L/P) */

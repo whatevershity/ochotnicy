@@ -3,6 +3,10 @@ title: "Olga Preiss"
 date: "2022-05-22"
 excerpt: "Olga Preiss to jedna z niewielu osób z Polski, które dołączyły w Hiszpanii do antyfaszystowskich milicji POUM. Urodziła się w październiku 1907 roku w Stryju (obecnie w Ukrainie) w mieszczańskiej rodzinie żydowskiej. W 1926 roku wyjechała do Paryża na studia medyczne, dzięki…"
 image: "/aktualnosci/olga-preiss.jpg"
+caption: "Olga Preiss"
+gallery:
+  - src: "/aktualnosci/olga-preiss/z-mary-low.jpg"
+    caption: "Olga Preiss (po lewej) oraz Mary Low w Hiszpanii"
 source: "https://www.ochotnicywolnosci.org/olga-preiss/"
 kind: "historia"
 ---

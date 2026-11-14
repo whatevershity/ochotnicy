@@ -124,17 +124,24 @@ export default async function AktualnoscPage({ params }: Props) {
 
         {post.gallery && post.gallery.length > 0 ? (
           <div className="post__gallery" aria-label="Galeria">
-            {post.gallery.map((src, i) => (
-              <figure key={`${src}-${i}`} className="post__gallery-item">
+            {post.gallery.map((item, i) => (
+              <figure key={`${item.src}-${i}`} className="post__gallery-item">
                 <Image
-                  src={src}
-                  alt=""
+                  src={item.src}
+                  alt={item.caption ?? ""}
                   width={900}
                   height={675}
                   className="post__gallery-img"
                   sizes="(max-width: 700px) 94vw, 420px"
-                  unoptimized={src.startsWith("/api/") || src.startsWith("http")}
+                  unoptimized={
+                    item.src.startsWith("/api/") || item.src.startsWith("http")
+                  }
                 />
+                {item.caption ? (
+                  <figcaption className="post__gallery-cap">
+                    {item.caption}
+                  </figcaption>
+                ) : null}
               </figure>
             ))}
           </div>

@@ -9,6 +9,11 @@ export type AktualnoscKind =
   | "historia"
   | "recenzja";
 
+export type GalleryItem = {
+  src: string;
+  caption?: string;
+};
+
 export type Aktualnosc = {
   slug: string;
   title: string;
@@ -18,7 +23,7 @@ export type Aktualnosc = {
   /** Prawdziwy podpis pod zdjęciem hero (archiwum), jeśli znany */
   caption?: string;
   /** Dodatkowe zdjęcia galerii (po hero / treści) */
-  gallery?: string[];
+  gallery?: GalleryItem[];
   source?: string;
   kind: AktualnoscKind;
   listOnly: boolean;
@@ -202,6 +207,26 @@ export function slugifyTitle(title: string): string {
     .slice(0, 80);
 }
 
+function parseGalleryFrontmatter(raw: unknown): GalleryItem[] | undefined {
+  if (!Array.isArray(raw)) return undefined;
+  const items: GalleryItem[] = [];
+  for (const item of raw) {
+    if (typeof item === "string") {
+      const src = item.trim();
+      if (src.startsWith("/")) items.push({ src });
+      continue;
+    }
+    if (item && typeof item === "object") {
+      const rec = item as Record<string, unknown>;
+      const src = String(rec.src ?? "").trim();
+      if (!src.startsWith("/")) continue;
+      const caption = rec.caption ? String(rec.caption).trim() : undefined;
+      items.push(caption ? { src, caption } : { src });
+    }
+  }
+  return items.length ? items : undefined;
+}
+
 function getFileAktualnosci(): Aktualnosc[] {
   if (!fs.existsSync(CONTENT_DIR)) return [];
 
@@ -213,12 +238,7 @@ function getFileAktualnosci(): Aktualnosc[] {
     const slug = file.replace(/\.md$/, "");
     const raw = fs.readFileSync(path.join(CONTENT_DIR, file), "utf8");
     const { data, content } = matter(raw);
-    const galleryRaw = data.gallery;
-    const gallery = Array.isArray(galleryRaw)
-      ? galleryRaw
-          .map((item) => String(item ?? "").trim())
-          .filter((src) => src.startsWith("/"))
-      : undefined;
+    const gallery = parseGalleryFrontmatter(data.gallery);
     return {
       slug,
       title: String(data.title ?? slug),
@@ -226,7 +246,7 @@ function getFileAktualnosci(): Aktualnosc[] {
       excerpt: String(data.excerpt ?? ""),
       image: String(data.image ?? DEFAULT_IMAGE),
       caption: data.caption ? String(data.caption).trim() : undefined,
-      gallery: gallery?.length ? gallery : undefined,
+      gallery,
       source: data.source ? String(data.source) : undefined,
       kind: parseKind(data.kind),
       listOnly: Boolean(data.listOnly),
@@ -256,14 +276,14 @@ async function getDbAktualnosci(): Promise<Aktualnosc[]> {
        order by sort_order asc, created_at asc`,
     ).catch(() => [] as DbPostImage[]);
 
-    const galleryByPost = new Map<string, string[]>();
+    const galleryByPost = new Map<string, GalleryItem[]>();
     for (const img of galleryRows) {
       const src = img.image_bytes
         ? `/api/media/${img.id}`
         : img.image_url || null;
       if (!src) continue;
       const list = galleryByPost.get(img.post_id) ?? [];
-      list.push(src);
+      list.push({ src });
       galleryByPost.set(img.post_id, list);
     }
 

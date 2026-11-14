@@ -100,17 +100,25 @@ export function LongformAktualnosc({ post }: Props) {
 
         {post.gallery && post.gallery.length > 0 ? (
           <div className="kampania__gallery" aria-label="Galeria">
-            {post.gallery.map((src, i) => (
-              <Image
-                key={`${src}-${i}`}
-                src={src}
-                alt=""
-                width={900}
-                height={675}
-                className="kampania__gallery-img"
-                sizes="(max-width: 700px) 94vw, 300px"
-                unoptimized={src.startsWith("/api/") || src.startsWith("http")}
-              />
+            {post.gallery.map((item, i) => (
+              <figure key={`${item.src}-${i}`} className="kampania__gallery-item">
+                <Image
+                  src={item.src}
+                  alt={item.caption ?? ""}
+                  width={900}
+                  height={675}
+                  className="kampania__gallery-img"
+                  sizes="(max-width: 700px) 94vw, 300px"
+                  unoptimized={
+                    item.src.startsWith("/api/") || item.src.startsWith("http")
+                  }
+                />
+                {item.caption ? (
+                  <figcaption className="kampania__gallery-cap">
+                    {item.caption}
+                  </figcaption>
+                ) : null}
+              </figure>
             ))}
           </div>
         ) : null}

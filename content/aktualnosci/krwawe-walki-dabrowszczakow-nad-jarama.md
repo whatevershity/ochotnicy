@@ -3,6 +3,10 @@ title: "Krwawe walki Dąbrowszczaków nad Jaramą"
 date: "2022-02-13"
 excerpt: "13 grudnia 1937 roku, 85 lat temu, Dąbrowszczacy stoczyli krwawe walki podczas bitwy nad Jaramą. Poległo i zostało rannych około 170 z nich. Dąbrowszczakom wydano polecenie zaatakowania wzgórza obsadzonego przez frankistów, aby odciążyć newralgiczny odcinek broniony przez XI…"
 image: "/aktualnosci/krwawe-walki-dabrowszczakow-nad-jarama.jpg"
+caption: "Dąbrowszczacy w bitwie nad Jaramą."
+gallery:
+  - src: "/aktualnosci/krwawe-walki-dabrowszczakow-nad-jarama/tablica-2016.jpg"
+    caption: "Tablica upamiętniająca walki Batalionu Dąbrowskiego w bitwie nad Jaramą odsłonięta w 2016 roku."
 source: "https://www.ochotnicywolnosci.org/krwawe-walki-dabrowszczakow-nad-jarama/"
 kind: "historia"
 ---
@@ -16,6 +20,3 @@ Przez cały czas natarcia Dąbrowszczacy znajdywali się pod silnym ogniem kilku
 Po wycofaniu się Dąbrowszczaków na pozycje wyjściowe faszyści kontynuowali atak m.in. za pomocą marokańskiej kawalerii zdobywając okopy republikańskie i zmuszając polskich antyfaszystów do dalszego wycofywania się. Ponownie dochodziło do walki na bagnety i granaty. Dopiero wieczorem frankistowskie jednostki zaprzestały ataku.
 
 Bitwa nad Jaramą zakończyła się 28 lutego i była najkrwawszą bitwą o Madryt, który ponownie został obroniony.
-
-- Tablica upamiętniająca walki Batalionu Dąbrowskiego w bitwie nad Jaramą odsłonięta w 2016 roku.
-- Dąbrowszczacy w bitwie nad Jaramą.
