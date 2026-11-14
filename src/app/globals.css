@@ -3403,18 +3403,38 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   margin-bottom: clamp(1.5rem, 3vw, 2rem);
 }
 
+.darowizny__head--mobile {
+  display: none;
+}
+
+.darowizny__lead {
+  margin: 0 0 clamp(1.5rem, 3vw, 2rem);
+  max-width: 40rem;
+  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-size: clamp(1.1rem, 1.55vw, 1.25rem);
+  line-height: 1.55;
+  color: #1f2937;
+  text-wrap: pretty;
+}
+
 @media (max-width: 860px) {
-  .darowizny__head {
+  .darowizny__head--desktop,
+  .darowizny__lead {
+    display: none;
+  }
+
+  .darowizny__head--mobile {
+    display: block;
     margin-bottom: 1.65rem;
   }
 
-  .darowizny__head .home-head__bar {
+  .darowizny__head--mobile .home-head__bar {
     border-bottom: none;
     padding-bottom: 0;
     justify-content: center;
   }
 
-  .darowizny__head .home-head__title {
+  .darowizny__head--mobile .home-head__title {
     font-size: clamp(2.55rem, 11vw, 3.25rem);
     font-weight: 700;
     line-height: 1.02;

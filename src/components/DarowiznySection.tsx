@@ -1,7 +1,8 @@
 import Image from "next/image";
 
 /**
- * Sekcja darowizn — desktop: karta + zdjęcie; mobile: sama karta.
+ * Sekcja darowizn — desktop: Darowizny + lead + karta ze zdjęciem;
+ * mobile: Wesprzyj nas! + sama karta.
  * Dane ze https://www.ochotnicywolnosci.org/kontakt/
  */
 export function DarowiznySection() {
@@ -12,11 +13,22 @@ export function DarowiznySection() {
       className="darowizny"
     >
       <div className="darowizny__inner">
-        <header className="home-head darowizny__head">
+        <header className="home-head darowizny__head darowizny__head--desktop">
           <div className="home-head__bar">
             <h2 id="darowizny-heading" className="home-head__title">
-              Wesprzyj nas!
+              Darowizny
             </h2>
+          </div>
+        </header>
+
+        <p className="darowizny__lead">
+          Każda wpłata pomaga nam dbać o pamięć o Dąbrowszczakach —
+          o dokumentach, uroczystościach i codziennej pracy Stowarzyszenia.
+        </p>
+
+        <header className="home-head darowizny__head darowizny__head--mobile">
+          <div className="home-head__bar">
+            <h2 className="home-head__title">Wesprzyj nas!</h2>
           </div>
         </header>
 
