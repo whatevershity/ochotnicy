@@ -3040,7 +3040,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 }
 
 .news__grid .news__card-title {
-  font-size: clamp(1.12rem, 1.55vw, 1.32rem);
+  font-size: clamp(1.22rem, 1.7vw, 1.45rem);
 }
 
 .news__card {
@@ -3132,10 +3132,11 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 .news__card-title {
   margin: 0;
   font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  font-size: clamp(1.15rem, 1.55vw, 1.35rem);
   font-weight: 700;
   line-height: 1.25;
   color: #181818;
+  text-transform: none;
   text-wrap: balance;
 }
 
@@ -3240,9 +3241,9 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 .news__row-title {
   margin: 0;
   font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(1.2rem, 4.8vw, 1.4rem);
+  font-size: clamp(1.38rem, 5.4vw, 1.62rem);
   font-weight: 600;
-  line-height: 1.22;
+  line-height: 1.2;
   letter-spacing: 0.01em;
   text-transform: none;
   color: var(--ow-heading);
@@ -4564,7 +4565,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
   .news__grid .news__card-title,
   .news__card-title {
-    font-size: clamp(1.22rem, 5.5vw, 1.4rem);
+    font-size: clamp(1.35rem, 5.8vw, 1.55rem);
   }
 
   .news__card-excerpt,
