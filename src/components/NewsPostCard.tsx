@@ -3,9 +3,9 @@ import Link from "next/link";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import {
   formatAktualnoscDate,
+  hostForExternalHref,
   hrefForAktualnoscCard,
   isArtykulyKind,
-  labelForExternalHref,
   labelForKind,
   type Aktualnosc,
 } from "@/lib/aktualnosci";
@@ -86,7 +86,7 @@ function CardLink({
 
 /**
  * Karta aktualności — ten sam układ co na stronie głównej
- * (zdjęcie, data/etykieta, tytuł, opis, „czytaj dalej”).
+ * (zdjęcie, data/etykieta, tytuł, opis, „czytaj dalej” / zewnętrzne CTA).
  */
 export function NewsPostCard({
   post,
@@ -99,32 +99,46 @@ export function NewsPostCard({
   const excerpt = shortenNewsExcerpt(source);
   const { href, external } = hrefForAktualnoscCard(post);
   const TitleTag = headingLevel;
-  const moreLabel = external ? labelForExternalHref(href) : "czytaj dalej";
-  const moreClass = external
-    ? "news__more-inline news__more-inline--external"
-    : "news__more-inline";
+  const host = external ? hostForExternalHref(href) : null;
+
+  const thumb = external ? (
+    <div className="news__thumb">
+      <Image
+        src={post.image}
+        alt=""
+        fill
+        className="news__thumb-img"
+        sizes={sizes}
+        unoptimized={
+          post.image.startsWith("/api/") || post.image.startsWith("http")
+        }
+      />
+    </div>
+  ) : (
+    <CardLink
+      href={href}
+      external={false}
+      className="news__thumb"
+      tabIndex={-1}
+      aria-hidden
+    >
+      <Image
+        src={post.image}
+        alt=""
+        fill
+        className="news__thumb-img"
+        sizes={sizes}
+        unoptimized={
+          post.image.startsWith("/api/") || post.image.startsWith("http")
+        }
+      />
+    </CardLink>
+  );
 
   return (
     <li id={post.slug} className="news__card">
       <article className="news__card-inner">
-        <CardLink
-          href={href}
-          external={external}
-          className="news__thumb"
-          tabIndex={-1}
-          aria-hidden
-        >
-          <Image
-            src={post.image}
-            alt=""
-            fill
-            className="news__thumb-img"
-            sizes={sizes}
-            unoptimized={
-              post.image.startsWith("/api/") || post.image.startsWith("http")
-            }
-          />
-        </CardLink>
+        {thumb}
         {showKindLabel ? (
           <p className="news__date news__date--kind">{kindLabel}</p>
         ) : (
@@ -133,14 +147,33 @@ export function NewsPostCard({
           </time>
         )}
         <TitleTag className="news__card-title">
-          <CardLink href={href} external={external}>
-            {post.title}
-          </CardLink>
+          {external ? (
+            post.title
+          ) : (
+            <CardLink href={href} external={false}>
+              {post.title}
+            </CardLink>
+          )}
         </TitleTag>
         {excerpt ? <p className="news__excerpt">{excerpt}</p> : null}
-        <CardLink href={href} external={external} className={moreClass}>
-          {moreLabel}
-        </CardLink>
+        {external && host ? (
+          <a
+            href={href}
+            className="news__more-inline news__more-inline--external"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Dowiedz się więcej
+            <span className="news__more-arrow" aria-hidden>
+              →
+            </span>
+            <span className="news__more-host">{host}</span>
+          </a>
+        ) : (
+          <CardLink href={href} external={false} className="news__more-inline">
+            czytaj dalej
+          </CardLink>
+        )}
       </article>
     </li>
   );

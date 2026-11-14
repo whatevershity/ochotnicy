@@ -3167,6 +3167,21 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   line-height: 1.35;
 }
 
+.news__more-inline--external::after {
+  content: none;
+}
+
+.news__more-arrow {
+  display: inline-block;
+  margin-inline: 0.35em;
+  transition: transform 0.25s ease;
+}
+
+.news__more-host {
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
 .news__more-inline::after {
   content: " →";
   display: inline-block;
@@ -3177,7 +3192,8 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   color: var(--ow-accent-dark);
 }
 
-.news__more-inline:hover::after {
+.news__more-inline:hover::after,
+.news__more-inline--external:hover .news__more-arrow {
   transform: translateX(5px);
 }
 

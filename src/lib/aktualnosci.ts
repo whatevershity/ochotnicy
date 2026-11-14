@@ -96,13 +96,12 @@ export function hrefForAktualnoscCard(
   return { href: `/aktualnosci#${post.slug}`, external: false };
 }
 
-/** Etykieta CTA dla linku zewnętrznego: „dowiedz się więcej · domena”. */
-export function labelForExternalHref(href: string): string {
+/** Domena do CTA zewnętrznego („Dowiedz się więcej → domena”). */
+export function hostForExternalHref(href: string): string {
   try {
-    const host = new URL(href).hostname.replace(/^www\./i, "");
-    return host ? `dowiedz się więcej · ${host}` : "dowiedz się więcej";
+    return new URL(href).hostname.replace(/^www\./i, "") || href;
   } catch {
-    return "dowiedz się więcej";
+    return href;
   }
 }
 

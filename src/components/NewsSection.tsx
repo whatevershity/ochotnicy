@@ -4,9 +4,9 @@ import { AktualnosciTabs } from "@/components/AktualnosciTabs";
 import { NewsPostCard } from "@/components/NewsPostCard";
 import {
   getPagedAktualnosci,
+  hostForExternalHref,
   hrefForAktualnoscCard,
   isArtykulyKind,
-  labelForExternalHref,
   type Aktualnosc,
 } from "@/lib/aktualnosci";
 
@@ -44,14 +44,7 @@ function HomeGrid({
       {prependPinned ? (
         <li className="news__card news__card--pinned">
           <article className="news__card-inner">
-            <a
-              href={PINNED_ARTICLE.href}
-              className="news__thumb"
-              tabIndex={-1}
-              aria-hidden
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <div className="news__thumb">
               <Image
                 src={PINNED_ARTICLE.image}
                 alt=""
@@ -59,17 +52,9 @@ function HomeGrid({
                 className="news__thumb-img"
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               />
-            </a>
+            </div>
             <p className="news__date news__date--kind">Artykuł</p>
-            <h3 className="news__card-title">
-              <a
-                href={PINNED_ARTICLE.href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {PINNED_ARTICLE.title}
-              </a>
-            </h3>
+            <h3 className="news__card-title">{PINNED_ARTICLE.title}</h3>
             <p className="news__excerpt">{PINNED_ARTICLE.excerpt}</p>
             <a
               href={PINNED_ARTICLE.href}
@@ -77,7 +62,13 @@ function HomeGrid({
               target="_blank"
               rel="noopener noreferrer"
             >
-              {labelForExternalHref(PINNED_ARTICLE.href)}
+              Dowiedz się więcej
+              <span className="news__more-arrow" aria-hidden>
+                →
+              </span>
+              <span className="news__more-host">
+                {hostForExternalHref(PINNED_ARTICLE.href)}
+              </span>
             </a>
           </article>
         </li>
@@ -113,22 +104,14 @@ function HomeMobileList({
       {prependPinned ? (
         <li className="news__row">
           <div className="news__row-copy">
-            <h3 className="news__row-title">
-              <a
-                href={PINNED_ARTICLE.href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {PINNED_ARTICLE.title}
-              </a>
-            </h3>
+            <h3 className="news__row-title">{PINNED_ARTICLE.title}</h3>
             <a
               href={PINNED_ARTICLE.href}
               className="news__row-more"
               target="_blank"
               rel="noopener noreferrer"
             >
-              {labelForExternalHref(PINNED_ARTICLE.href)}
+              Dowiedz się więcej → {hostForExternalHref(PINNED_ARTICLE.href)}
             </a>
           </div>
           <div className="news__row-thumb" aria-hidden>
@@ -146,15 +129,10 @@ function HomeMobileList({
       {posts.map((post) => {
         const { href, external } = hrefForAktualnoscCard(post);
         const title = external ? (
-          <a href={href} target="_blank" rel="noopener noreferrer">
-            {post.title}
-          </a>
+          post.title
         ) : (
           <Link href={href}>{post.title}</Link>
         );
-        const moreLabel = external
-          ? labelForExternalHref(href)
-          : "Czytaj dalej";
         const more = external ? (
           <a
             href={href}
@@ -162,11 +140,11 @@ function HomeMobileList({
             target="_blank"
             rel="noopener noreferrer"
           >
-            {moreLabel}
+            Dowiedz się więcej → {hostForExternalHref(href)}
           </a>
         ) : (
           <Link href={href} className="news__row-more">
-            {moreLabel}
+            Czytaj dalej
           </Link>
         );
         return (
