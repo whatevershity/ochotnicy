@@ -2089,6 +2089,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     gap: 1.15rem;
     min-width: 0;
     min-height: 8.75rem;
+    padding-top: 0.85rem;
   }
 
   .projekty-m__row-title {
