@@ -12,6 +12,11 @@ const LINKS = [
     tracking: "wide" as const,
   },
   {
+    href: "/projekty",
+    label: "Projekty",
+    tracking: "wider" as const,
+  },
+  {
     href: "/kampania",
     label: "Kampania „Łapy precz…”",
     tracking: "normal" as const,
@@ -69,15 +74,15 @@ export function SiteMenu() {
 
         <div className="site-menu__desktop">
           <div className="site-menu__left">
-            {LINKS.slice(0, 2).map((item) => (
+            {LINKS.slice(0, -1).map((item) => (
               <a key={item.href} className="site-menu__link" href={item.href}>
                 {item.label}
               </a>
             ))}
           </div>
           <div className="site-menu__right">
-            <a className="site-menu__link" href={LINKS[2].href}>
-              {LINKS[2].label}
+            <a className="site-menu__link" href={LINKS[LINKS.length - 1].href}>
+              {LINKS[LINKS.length - 1].label}
             </a>
             <LangToggle />
           </div>
