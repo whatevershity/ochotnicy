@@ -71,6 +71,29 @@ export function compactLead(text: string): string {
   return `${(space > 120 ? window.slice(0, space) : window).trim()}…`;
 }
 
+/**
+ * Link karty: pełny wpis albo zewnętrzne `source` / link z treści (listOnly).
+ */
+export function hrefForAktualnoscCard(
+  post: Pick<Aktualnosc, "slug" | "body" | "source" | "listOnly">,
+): { href: string; external: boolean } {
+  if (!post.listOnly) {
+    return { href: `/aktualnosci/${post.slug}`, external: false };
+  }
+
+  const fromBody = post.body.match(/\[[^\]]+\]\((https?:\/\/[^)\s]+)\)/);
+  if (fromBody?.[1]) {
+    return { href: fromBody[1], external: true };
+  }
+
+  const source = (post.source ?? "").trim();
+  if (/^https?:\/\//i.test(source)) {
+    return { href: source, external: true };
+  }
+
+  return { href: `/aktualnosci#${post.slug}`, external: false };
+}
+
 /** Krótki podpis pod zdjęciem hero (magazynowy sznyt). */
 export function captionForPost(post: Pick<Aktualnosc, "title" | "kind">): string {
   const title = post.title.replace(/[!?.…]+$/u, "").trim();

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   formatAktualnoscDate,
+  hrefForAktualnoscCard,
   isArtykulyKind,
   labelForKind,
   layoutForIndex,
@@ -23,10 +24,10 @@ export function AktualnosciListPoziom({ posts }: { posts: Aktualnosc[] }) {
         const kindLabel = labelForKind(post.kind);
         const source = (post.excerpt || post.body).replace(/\s+/g, " ").trim();
         const teaser = firstSentences(source, 2);
+        const { href, external } = hrefForAktualnoscCard(post);
         const more =
-          !post.listOnly &&
-          (hasMoreAfter(source, teaser) ||
-            post.body.replace(/\s+/g, " ").trim().length > teaser.length + 24);
+          hasMoreAfter(source, teaser) ||
+          post.body.replace(/\s+/g, " ").trim().length > teaser.length + 24;
 
         const rowClass = [
           "news-list__row",
@@ -81,24 +82,24 @@ export function AktualnosciListPoziom({ posts }: { posts: Aktualnosc[] }) {
                 <p className="news-list__excerpt">{teaser}</p>
               ) : null}
             </div>
-            {more ? (
-              <span className="news-list__more">czytaj dalej</span>
-            ) : null}
+            {more ? <span className="news-list__more">czytaj dalej</span> : null}
           </div>
         );
 
         return (
           <li key={post.slug} id={post.slug} className={rowClass}>
-            {post.listOnly ? (
-              <div className="news-list__link news-list__link--static">
+            {external ? (
+              <a
+                href={href}
+                className="news-list__link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 {media}
                 {copy}
-              </div>
+              </a>
             ) : (
-              <Link
-                href={`/aktualnosci/${post.slug}`}
-                className="news-list__link"
-              >
+              <Link href={href} className="news-list__link">
                 {media}
                 {copy}
               </Link>

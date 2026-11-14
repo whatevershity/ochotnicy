@@ -3236,6 +3236,15 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   text-wrap: balance;
 }
 
+.news__row-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.news__row-title a:hover {
+  color: var(--ow-accent-dark);
+}
+
 .news__row-more {
   font-family: var(--font-montserrat), "Montserrat", sans-serif;
   font-size: 0.78rem;
@@ -4266,6 +4275,16 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   text-wrap: nowrap;
 }
 
+.kampania--article .kampania__title {
+  text-wrap: balance;
+  white-space: normal;
+  max-width: 40rem;
+}
+
+.kampania--article .kampania__header {
+  max-width: 42rem;
+}
+
 @media (max-width: 720px) {
   .kampania__title {
     text-wrap: balance;
@@ -4386,6 +4405,41 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
 .kampania__prose a {
   color: var(--ow-accent-dark);
+}
+
+.kampania__h3 {
+  margin: 1.75em 0 0.65em;
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.15rem, 1.8vw, 1.35rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ow-heading);
+}
+
+.kampania__quote {
+  margin: 1.35em 0;
+  padding: 0.85rem 0 0.85rem 1.15rem;
+  border-left: 3px solid var(--ow-accent);
+  background: transparent;
+}
+
+.kampania__quote p {
+  margin: 0;
+  font-style: italic;
+  line-height: 1.65;
+}
+
+.kampania__list {
+  margin: 0 0 1.1em;
+  padding-left: 1.2rem;
+}
+
+.kampania__list li {
+  margin: 0 0 0.45em;
+}
+
+.kampania__back {
+  margin: clamp(2rem, 5vw, 3rem) 0 0;
 }
 
 .kampania__gallery {

@@ -5,7 +5,7 @@ excerpt: "Domagamy się niedopuszczenia do zmiany nazwy ul. Dąbrowszczaków w W
 
 Pod naszym listem otwartym podpis złożyło do tej pory kilkadziesiąt osób ze świata nauki, w tym autorytety z…"
 image: "/aktualnosci/odpieprzcie-sie-od-dabrowszczakow.jpg"
-source: "https://www.ochotnicywolnosci.org/odpieprzcie-sie-od-dabrowszczakow/"
+source: "https://krytykapolityczna.pl/kraj/odpieprzcie-sie-od-dabrowszczakow/"
 kind: "artykul"
 listOnly: true
 ---
@@ -14,4 +14,4 @@ Domagamy się niedopuszczenia do zmiany nazwy ul. Dąbrowszczaków w Warszawie, 
 
 Pod naszym listem otwartym podpis złożyło do tej pory kilkadziesiąt osób ze świata nauki, w tym autorytety z dziedziny historii, zarówno z Polski, jak i zagranicy. Treść listu publikujemy poniżej.
 
-Przeczytaj apel na stronie krytykapolityczna.pl
+[Przeczytaj apel na stronie krytykapolityczna.pl](https://krytykapolityczna.pl/kraj/odpieprzcie-sie-od-dabrowszczakow/)

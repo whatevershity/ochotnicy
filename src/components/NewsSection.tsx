@@ -4,6 +4,7 @@ import { AktualnosciTabs } from "@/components/AktualnosciTabs";
 import { NewsPostCard } from "@/components/NewsPostCard";
 import {
   getPagedAktualnosci,
+  hrefForAktualnoscCard,
   isArtykulyKind,
   type Aktualnosc,
 } from "@/lib/aktualnosci";
@@ -112,7 +113,15 @@ function HomeMobileList({
       {prependPinned ? (
         <li className="news__row">
           <div className="news__row-copy">
-            <h3 className="news__row-title">{PINNED_ARTICLE.title}</h3>
+            <h3 className="news__row-title">
+              <a
+                href={PINNED_ARTICLE.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {PINNED_ARTICLE.title}
+              </a>
+            </h3>
             <a
               href={PINNED_ARTICLE.href}
               className="news__row-more"
@@ -135,14 +144,33 @@ function HomeMobileList({
       ) : null}
 
       {posts.map((post) => {
-        const href = `/aktualnosci/${post.slug}`;
+        const { href, external } = hrefForAktualnoscCard(post);
+        const title = external ? (
+          <a href={href} target="_blank" rel="noopener noreferrer">
+            {post.title}
+          </a>
+        ) : (
+          <Link href={href}>{post.title}</Link>
+        );
+        const more = external ? (
+          <a
+            href={href}
+            className="news__row-more"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Czytaj dalej
+          </a>
+        ) : (
+          <Link href={href} className="news__row-more">
+            Czytaj dalej
+          </Link>
+        );
         return (
           <li key={post.slug} className="news__row">
             <div className="news__row-copy">
-              <h3 className="news__row-title">{post.title}</h3>
-              <Link href={href} className="news__row-more">
-                Czytaj dalej
-              </Link>
+              <h3 className="news__row-title">{title}</h3>
+              {more}
             </div>
             <div className="news__row-thumb" aria-hidden>
               <Image

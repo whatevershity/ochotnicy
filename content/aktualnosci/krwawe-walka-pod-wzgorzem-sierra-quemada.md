@@ -9,11 +9,13 @@ kind: "historia"
 
 16 lutego 1938 roku Dąbrowszczacy skierowani na front Estremadurski otrzymali zadanie zdobycia frankistowskich pozycji na wzgórzach Sierra Quemada pod miejscowością Peraleda del Zaucejo. Bitwa była jednocześnie chrztem bojowym dla nowopowstałej w ramach Batalionu Palafoxa żydowskiej Kompanii im. Naftalego Botwina (w jednostce oprócz żydowskich ochotników – w dużej mierze polskiego pochodzenia – byli także Polacy, Arabowie i Hiszpanie). Bitwa obnażyła wiele słabości Brygad Międzynarodowych i zakończyła się masakrą żydowskiej kompanii, w której zginęło – w zależności od relacji – od 50 do 80 procent żołnierzy.
 
+## Wspomnienia z pola walki
+
 Poniżej przytaczamy wspomnienia walki pod wzgórzem Sierra Quemada autorstwa Mariana Borenszteina, Edmunda Marciniaka z kompanii Botwina, oraz Mieczysława Broniatowskiego z Batalionu Mickiewicza.
 
-Żołnierze kompanii im. N. Botwina przed bitwą pod Sierra Quemada
+*Żołnierze kompanii im. N. Botwina przed bitwą pod Sierra Quemada*
 
-Marian Borensztein
+## Marian Borensztein
 
 Plan operacji przewiduje: przedrzeć się przez ufortyfikowany łańcuch górski Sierra Quemada, zdobyć Korodobę, dojść do granicy portugalskiej i przeciąć teren zajęty przez faszystów. Zdezorientować nieprzyjaciela, związać jego siły, a tym samym odciążyć front Walencji, poważnie zagrożony. Zadanie zostaje podane do wiadomości wszystkim żołnierzom, rozdaje się dodatkową amunicję, granaty, i „żelazne” porcje żywnościowe.
 
@@ -29,7 +31,7 @@ Pogoń trwa, „Botwin” posuwa się dalej w teren, nie spostrzegając, że ode
 
 Hordy Marokańskiej kawalerii rzucone do kontrataku uderzają oskrzydlającym ruchem na najbardziej wysunięte do przodu grupki Dąbrowszczaków. Kilku Botwinowców zostaje nagle otoczonych przez szwadron Marokańczyków. Przeważają tam „Palestyńczycy” – deportowani młodzi bojownicy. Wśród nich są Jeffe, Dynez, Eksztein, Sztadler, Efroim i wielu innych. Ratunku dla nich nie ma – odsiecz nie zdąży na czas […]. Krótka walka. Wystrzelono ostatnie naboje. Wróg wyciąga swe łapy, ale huk granatów rozrywających ciała młodych bojowników daje mu odpowiedź. Oddają swe życie, ale nie tanio. Rozrywają się własnymi granatami, ale ginąc zabijają dziesiątki otaczających ich faszystów.
 
-Mieczysław Broniatowski
+## Mieczysław Broniatowski
 
 Kawaleria zaatakowała batalion Palafoxa i odcięła go od nas. Kompania im. Naftalego Botwina została całkowicie rozbita, reszta wycofała się.
 
@@ -39,12 +41,12 @@ Pododdziały naszego batalionu osłaniały odwrót. Batalion zajął pozycję na
 
 Nasza Brygada zdobyła pozycję w paśmie górskim Sierra Quemada i posunęła się do przodu kilka kilometrów w kierunku Badajoz, leżącego na granicy z Portugalią. Niestety inne jednostki nie rozpoczęły jednocześnie działań ofensywnych, nie związały nieprzyjaciela na skrzydłach brygady i dlatego musieliśmy wycofywać się z tak ciężko zdobytych pozycji, ponosząc niepotrzebnie straty. 
 
-Mapa operacyjna przeprowadzenia ataku na pozycje frankistowskie
+*Mapa operacyjna przeprowadzenia ataku na pozycje frankistowskie*
 
-Edmund Marciniak
+## Edmund Marciniak
 
 Moja kompania [Botwina], upojona sukcesem, z entuzjazmem poszła do przodu bez osłony. Rozzuchwalona oderwała się kilometr czy dwa. Tam w zagajniku oliwek stał szwadron kawalerii [marokańskiej]. Jak ta kawaleria wyskoczyła, to tylko głowy fruwały. Nie było czym zareagować, karabiny były z tyłu. Tam poszło w okamgnieniu pół kompanii.
 
 Okazało się, że przed naszą zdobytą górą była niższa góreczka i ta nasza kampania żydowska zajęła ją, o czym z tyłu nikt nie wiedział. W pewnym momencie oni się poczuli tam zagrożeni, bo nie widzieli nikogo z boku, i zaczęli się wycofywać. Myśmy dali ognia, bo myśleliśmy, że to faszyści atakują. Zdziesiątkowaliśmy ich. Zanim po linii poszło: „Nie strzelać, to nasi” – strzelanina trwała z pięć minut, a tak to można wystrzelać cały batalion. Oni się nie kryli, bo szli do swoich. Zrobiło się potwornie – strzelałem do swoich, do własnej kompanii, a starałem się strzelać dobrze. Zrobiła się taka gęsta cisza. Bezgraniczne poczucie winy.
 
-Gazetka okopowa kompanii im. Mickiewicza, numer upamiętniający żołnierzy kompanii poległych w walkach pod Sierra Quemada
+*Gazetka okopowa kompanii im. Mickiewicza, numer upamiętniający żołnierzy kompanii poległych w walkach pod Sierra Quemada*

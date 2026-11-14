@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
+import { LongformAktualnosc } from "@/components/LongformAktualnosc";
 import { SiteFooter } from "@/components/SiteFooter";
 import {
   captionForPost,
@@ -13,6 +14,7 @@ import {
   labelForKind,
   readingTimeMinutes,
 } from "@/lib/aktualnosci";
+import { isLongformAktualnosc } from "@/lib/longform-posts";
 import { renderSimpleMarkdown } from "@/lib/simple-markdown";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -65,6 +67,10 @@ export default async function AktualnoscPage({ params }: Props) {
   const { slug } = await params;
   const post = await getAktualnosc(slug);
   if (!post) notFound();
+
+  if (isLongformAktualnosc(slug)) {
+    return <LongformAktualnosc post={post} />;
+  }
 
   const category = labelForKind(post.kind);
   const rawLead =

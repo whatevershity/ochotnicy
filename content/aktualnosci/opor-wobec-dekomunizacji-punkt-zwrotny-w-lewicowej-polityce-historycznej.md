@@ -12,7 +12,7 @@ Pod koniec maja Wojewódzki Sąd Administracyjny w Warszawie wydał orzeczenia p
 
 Wyroki sądów administracyjnych wydawane w ostatnim czasie w sprawie zmian nazw ulic w związku z tzw. dekomunizacją dały nadzieję, że ideologiczna ofensywa prawicy na polu pamięci historycznej może zostać, przynajmniej częściowo, zatrzymana. Chociaż uzasadnienia orzeczeń w poszczególnych miastach się różnią, a większość z nich nie odnosi się do kwestii historycznych (wyjątek stanowią wyroki wydawane przez Wojewódzki Sąd Administracyjny w Olsztynie), to wszystkie te rozstrzygnięcia są niewątpliwym sukcesem osób, które od kilku lat prowadziły działania w obronie poszczególnych patronów ulic lub przeciwko procesowi „dekomunizacji” w ogóle. Prawie pewny (wojewodowie odwołują się od wyroków i sprawy rozstrzygnie Naczelny Sąd Administracyjny) powrót nazw ulic w niektórych miastach zdaje się jednak nie być jedynym osiągnięciem środowisk współtworzących ten opór.
 
-„Dekomunizacja” krok po kroku
+## „Dekomunizacja” krok po kroku
 
 Aby przybliżyć dynamikę procesu „dekomunizacji” i ewolucję stosunku poszczególnych aktorów życia politycznego, posłużę się przykładem ulicy Dąbrowszczaków na warszawskiej Pradze. Jest to z jednej strony przypadek mi bliski ze względu na moje zaangażowanie w kampanię „Łapy precz od ul. Dąbrowszczaków, z drugiej natomiast zdaje się on dobrze obrazować kolejne fazy prób wymazywania lewicowej pamięci historycznej z przestrzeni publicznej. Można na tym przykładzie wskazać również na działania, które podejmowane były w reakcji na te próby i które przyczyniły się do korzystnego rozwiązania sytuacji.
 
@@ -30,7 +30,7 @@ Od września 2017 ustawa miała być realizowana przez wojewodów. Mogli oni nie
 
 Wyroki wydawane od końca marca przez wojewódzkie sądy administracyjne są wynikiem zaskarżeń decyzji wojewodów przez lokalne władze samorządowe. Co ciekawe i istotne – w znacznej mierze przez władze wywodzące się ze środowisk politycznych, które jeszcze rok, dwa lata wcześniej opowiedziały się za „dekomunizacją”.
 
-Trzy spory o „dekomunizację”
+## Trzy spory o „dekomunizację”
 
 Konflikt wokół „dekomunizacji” i trybu jej przeprowadzania odbył się na trzech płaszczyznach. Pierwsza to spór o fakty historyczne i narrację o nich. Na tym polu głównym aktorem, z którym musiały się mierzyć środowiska stawiające opór narzuconym zmianom, był IPN wraz ze swoimi rekomendacjami i opiniami. Druga płaszczyzna to ubieganie się o uwzględnienie głosu społeczności lokalnej w procesie podejmowania decyzji o nazewnictwie przestrzeni. Trzeci wymiar konfliktu to spór na poziomie ustrojowym i obrona praw samorządów przed wkraczaniem władzy centralnej w ich kompetencje. W przypadku obrony ulicy Dąbrowszczaków w Warszawie staraliśmy się prowadzić działania na wszystkich tych trzech polach, aczkolwiek ich waga zmieniała się w czasie.
 
@@ -42,7 +42,7 @@ Trzeci poziom sporu nabrał znaczenia wraz z upływem terminu 12 miesięcy, podc
 
 Działalność oddolnych inicjatyw odbywała się na wszystkich trzech wskazanych płaszczyznach. Na polu faktów historycznych polegała na wskazywaniu błędów i manipulacji w opiniach IPN-u oraz kształtowaniu alternatywnej narracji mającej oparcie w rzetelnych opracowaniach i materiałach źródłowych. W zakresie podkreślania roli mieszkanek i mieszkańców w procesie decydowania o nazewnictwie przestrzeni w ich okolicy kluczowymi działaniami było informowanie oraz zbieranie głosów poparcia np. w formie petycji. Na płaszczyźnie sporu kompetencyjnego rola oddolnych ruchów była ograniczona i sprowadzała się do podkreślania tego aspektu w narracji o „dekomunizacji” oraz do prób przekonywania samorządowców do upominania się o swoje prawa. W Warszawie działalność na tych trzech poziomach (przede wszystkim w sprawie ulicy Dąbrowszczaków) doprowadziła najpierw do częściowego zatrzymania „dekomunizacji”, gdy ta była zależna jeszcze od władz samorządowych, a następnie do zaskarżenia decyzji wojewodów i późniejszych zwycięstw w sądach administracyjnych. Oczywiście ocena, na ile jest to zasługą oddolnych działań, a na ile wypadkową innych czynników, może być kwestią sporną. Niewątpliwie jednak nie były to działania bez znaczenia, o czym mogą świadczyć m.in. słowa Wiceprzewodniczącej Komisji ds. Nazewnictwa Rady m.st. Warszawy, która na antenie radiowej przyznała, że do zachowania ulicy Dąbrowszczaków Radę przekonały działania podjęte w ramach kampanii „Łapy precz od ul. Dąbrowszczaków”.
 
-Ulice to nie wszystko
+## Ulice to nie wszystko
 
 Powrót nazw związanych z historią i tradycją lewicy na ulice polskich miast to nie jedyny efekt oporu wobec „dekomunizacji”. W ciągu tych trzech lat zdarzyło się coś, co cieszy nie mniej niż ostatnie wyroki sądów administracyjnych.
 
@@ -56,13 +56,15 @@ Na bazie inicjatywy „Łapy precz od ul. Dąbrowszczaków” powstało Stowarzy
 
 O odwrotnych do zamierzonych skutkach „dekomunizacji” świadczyć może przypadek Stanisława Tołwińskiego na warszawskim Żoliborzu. W tegorocznej edycji budżetu partycypacyjnego mieszkanki i mieszkańcy będą mogli głosować na dwa projekty poświęcone upamiętnieniu tej postaci (tablica edukacyjna oraz publikacja książkowa połączona z wystawą). To niewątpliwie reakcja na przymusową zmianę nazwy ulicy, przeciwko której protestowała zarówno lokalna społeczność, jak i historycy. O Stanisławie Tołwińskim dawno na Żoliborzu nie było tak wiele słychać, jak w ciągu ostatnich kilku miesięcy. To samo tyczy się wielu innych patronów, których chcieli usunąć wojewodowie i IPN.
 
-Punkt zwrotny
+## Punkt zwrotny
 
 Przez wiele lat historia zadawała się być obszarem, w który lewica angażuje się niechętnie. Z jednej strony dominowało myślenie o „patrzeniu w przyszłość”, z drugiej pojawiały się obawy o możliwość prowadzenia lewicowej narracji historycznej po kilkudziesięciu latach PRL-u. Sfera historii niemal całkowicie została zagospodarowana przez nacjonalistyczną prawicę, która z projekcji przeszłości uczyniła jeden z fundamentów budowania tożsamości zbiorowej.
 
 Opór wobec „dekomunizacji” zdaje się być punktem zwrotnym, który spowodował powrót historii w zakres zainteresowania współczesnych ruchów wolnościowych i postępowych. Można zaryzykować tezę, że „dekomunizacja” przyniosła skutek zupełnie odwrotny do zamierzonego – zamiast wymazać pamięć historyczną lewicy, pośrednio przyczyniła się do jej przywrócenia. Zarówno w środowiskach działaczek i działaczy, którzy zdali sobie sprawę z istotności tematów tego typu, jak i wśród mieszkanek i mieszkańców, którzy w reakcji na nadgorliwość „dekomunizatorów” zaczęli pogłębiać wiedzę na temat dotychczasowych patronów i zabiegać o ich pozostawienie.
 
 Aktualny rozwój wypadków w zakresie „dekomunizacji” nazw ulic napawa optymizmem – dawne ulice prawdopodobnie wrócą na swoje miejsce. W całym tym sporze nie chodzi jednak przecież tylko o upamiętnienia na tabliczkach informacyjnych. To tylko jedno z wielu pól, na którym ścierają i ścierać się będą różne wizje historii. Opór wobec „dekomunizacji” pokazał, że lewica chce, może i powinna zabierać głos w tych kwestiach i budować swoje narracje o przeszłości. Oparta na manipulacji „jedyna słuszna wizja” historii proponowana przez IPN wymaga stworzenia alternatywy i przeciwwagi. I chociaż ta walka jest nierówna to za nami pierwsze starcia. I pierwsze zwycięstwa.
+
+## Autor
 
 Michał Kowalczyk – absolwent Instytutu Socjologii UW, aktywista, współzałożyciel Stowarzyszenia Ochotnicy Wolności zajmującego się pamięcią historyczną lewicy, w tym przede wszystkim polskich ochotników i ochotniczek biorących udział w hiszpańskiej wojnie domowej, powstałego na bazie inicjatywy „Łapy przecz od ul. Dąbrowszczaków”.
 
