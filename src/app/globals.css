@@ -4636,78 +4636,91 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 /* —— Panel /admin —— */
 .admin-page {
   min-height: 100svh;
-  background: #f3f3f1;
+  background: #fafaf7;
 }
 
 .admin-page__inner {
   width: 100%;
-  max-width: 36rem;
+  max-width: 42rem;
   margin-inline: auto;
   padding:
-    clamp(2.5rem, 7svh, 4rem)
-    clamp(1.25rem, 4vw, 2rem)
-    clamp(3rem, 8svh, 5rem);
+    clamp(4.75rem, 11svh, 7.25rem)
+    var(--ow-page-x)
+    clamp(2.75rem, 8vw, 4rem);
 }
 
-.admin-page__header {
-  margin-bottom: 1.75rem;
+.admin-page__head {
+  margin-bottom: 1.85rem;
 }
 
-.admin-page__title {
-  margin: 0 0 0.65rem;
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
-  font-size: clamp(1.5rem, 3vw, 1.85rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: #111;
+.admin-page__head .home-head__bar {
+  border-bottom-color: color-mix(in srgb, var(--ow-navy) 16%, transparent);
+}
+
+.admin-page__head .home-head__title {
+  font-size: clamp(2.15rem, 6vw, 2.85rem);
 }
 
 .admin-page__lead {
-  margin: 0;
+  margin: 0 0 1.5rem;
   font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
-  font-size: 0.95rem;
+  font-size: clamp(1.02rem, 2vw, 1.12rem);
   line-height: 1.55;
-  color: rgba(17, 17, 17, 0.72);
+  color: var(--ow-text);
+  text-wrap: pretty;
 }
 
 .admin-form {
   display: flex;
   flex-direction: column;
-  gap: 1.1rem;
+  gap: 1.25rem;
+  padding: clamp(1.35rem, 3vw, 1.85rem);
+  background: #fff;
+  border: 1px solid color-mix(in srgb, var(--ow-navy) 10%, transparent);
+  box-shadow:
+    0 1px 2px rgba(1, 22, 39, 0.04),
+    0 12px 28px rgba(1, 22, 39, 0.06);
 }
 
 .admin-form__field {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.4rem;
   font-family: var(--font-montserrat), "Montserrat", sans-serif;
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #111;
+  color: color-mix(in srgb, var(--ow-heading) 72%, transparent);
 }
 
 .admin-form__field input,
 .admin-form__field textarea {
   font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
-  font-size: 1rem;
+  font-size: 1.02rem;
   font-weight: 400;
   letter-spacing: 0;
   text-transform: none;
-  color: #111;
-  background: #fff;
-  border: 1px solid #111;
+  color: var(--ow-heading);
+  background: #fafaf7;
+  border: 1px solid color-mix(in srgb, var(--ow-navy) 14%, transparent);
   border-radius: 0;
-  padding: 0.65rem 0.75rem;
+  padding: 0.7rem 0.85rem;
   width: 100%;
   box-sizing: border-box;
+  transition: border-color 0.2s ease;
+}
+
+.admin-form__field input:focus,
+.admin-form__field textarea:focus {
+  outline: none;
+  border-color: color-mix(in srgb, var(--ow-accent) 55%, transparent);
 }
 
 .admin-form__field textarea {
   resize: vertical;
-  min-height: 6rem;
-  line-height: 1.5;
+  min-height: 7rem;
+  line-height: 1.55;
 }
 
 .admin-form__check {
@@ -4715,9 +4728,9 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   align-items: flex-start;
   gap: 0.55rem;
   font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
-  font-size: 0.92rem;
-  line-height: 1.4;
-  color: #111;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--ow-text);
   text-transform: none;
   letter-spacing: 0;
   font-weight: 400;
@@ -4725,24 +4738,36 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
 .admin-form__check input {
   margin-top: 0.2rem;
+  accent-color: var(--ow-accent);
 }
 
 .admin-form__submit {
+  align-self: flex-start;
   margin-top: 0.35rem;
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.8rem 1.65rem;
   font-family: var(--font-montserrat), "Montserrat", sans-serif;
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #fff;
-  background: #111;
-  border: 1px solid #111;
-  padding: 0.85rem 1.25rem;
+  background: var(--ow-accent);
+  border: 2px solid var(--ow-accent);
+  border-radius: 999px;
   cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .admin-form__submit:hover:not(:disabled) {
-  background: #333;
+  background: var(--ow-accent-deep);
+  border-color: var(--ow-accent-deep);
 }
 
 .admin-form__submit:disabled {
@@ -4753,41 +4778,47 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 .admin-form__msg {
   margin: 0.25rem 0 0;
   font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   line-height: 1.45;
 }
 
 .admin-form__msg--error {
-  color: #8a1f1f;
+  color: var(--ow-accent-deep);
 }
 
 .admin-form__msg--ok {
-  color: #1a4d2e;
+  color: var(--ow-navy);
 }
 
 .admin-form__msg a {
-  color: inherit;
+  color: var(--ow-accent-dark);
+  font-weight: 600;
+  text-underline-offset: 0.18em;
 }
 
 .admin-toolbar {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
-  margin-bottom: 0.45rem;
+  gap: 0.4rem;
+  margin-bottom: 0.5rem;
 }
 
 .admin-toolbar__btn {
-  min-width: 2rem;
-  height: 1.85rem;
+  min-width: 2.15rem;
+  height: 2rem;
   padding: 0 0.55rem;
   font-family: var(--font-montserrat), "Montserrat", sans-serif;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.02em;
-  color: #111;
+  color: var(--ow-navy);
   background: #fff;
-  border: 1px solid #111;
+  border: 1px solid color-mix(in srgb, var(--ow-navy) 18%, transparent);
   cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .admin-toolbar__btn--italic {
@@ -4797,21 +4828,13 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 }
 
 .admin-toolbar__btn:hover {
-  background: #111;
+  background: var(--ow-accent);
+  border-color: var(--ow-accent);
   color: #fff;
 }
 
-.admin-page {
-  background: #ececec;
-}
-
-.admin-page__inner {
-  max-width: 40rem;
-}
-
-.admin-form__field input,
-.admin-form__field textarea {
-  background: #fafaf7;
+.admin-page .post__back {
+  margin-bottom: 1.35rem;
 }
 
 /* —— Polityka prywatności —— */

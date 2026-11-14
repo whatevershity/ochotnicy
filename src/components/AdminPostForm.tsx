@@ -19,6 +19,32 @@ function wrapSelection(
   textarea.dispatchEvent(new Event("input", { bubbles: true }));
 }
 
+/** ISO `YYYY-MM-DD` → `DD/MM/YYYY` */
+function isoToPl(iso: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso.trim());
+  if (!m) return iso;
+  return `${m[3]}/${m[2]}/${m[1]}`;
+}
+
+/** `DD/MM/YYYY` lub `DD.MM.YYYY` → ISO `YYYY-MM-DD` */
+function plToIso(pl: string): string | null {
+  const m = /^(\d{1,2})[./](\d{1,2})[./](\d{4})$/.exec(pl.trim());
+  if (!m) return null;
+  const day = Number(m[1]);
+  const month = Number(m[2]);
+  const year = Number(m[3]);
+  if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+  const dt = new Date(Date.UTC(year, month - 1, day));
+  if (
+    dt.getUTCFullYear() !== year ||
+    dt.getUTCMonth() !== month - 1 ||
+    dt.getUTCDate() !== day
+  ) {
+    return null;
+  }
+  return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+}
+
 export function AdminPostForm({
   defaultDate,
   needsPassword,
@@ -29,6 +55,7 @@ export function AdminPostForm({
   const bodyRef = useRef<HTMLTextAreaElement>(null);
   const [unlocked, setUnlocked] = useState(!needsPassword);
   const [password, setPassword] = useState("");
+  const [datePl, setDatePl] = useState(() => isoToPl(defaultDate));
   const [status, setStatus] = useState<
     | { type: "idle" }
     | { type: "loading" }
@@ -62,9 +89,18 @@ export function AdminPostForm({
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
+    const isoDate = plToIso(datePl);
+    if (!isoDate) {
+      setStatus({
+        type: "error",
+        message: "Podaj datę w formacie DD/MM/RRRR.",
+      });
+      return;
+    }
     setStatus({ type: "loading" });
     try {
       const data = new FormData(form);
+      data.set("date", isoDate);
       if (listOnly) data.set("listOnly", "true");
       const res = await fetch("/api/aktualnosci", {
         method: "POST",
@@ -87,6 +123,7 @@ export function AdminPostForm({
         title: String(data.get("title") || "Wpis"),
       });
       form.reset();
+      setDatePl(isoToPl(defaultDate));
       setListOnly(false);
     } catch {
       setStatus({
@@ -133,8 +170,19 @@ export function AdminPostForm({
       </label>
 
       <label className="admin-form__field">
-        <span>Data</span>
-        <input name="date" type="date" required defaultValue={defaultDate} />
+        <span>Data (dzień/miesiąc/rok)</span>
+        <input
+          name="dateDisplay"
+          type="text"
+          inputMode="numeric"
+          required
+          placeholder="DD/MM/RRRR"
+          autoComplete="off"
+          value={datePl}
+          onChange={(ev) => setDatePl(ev.target.value)}
+          pattern="\d{1,2}[./]\d{1,2}[./]\d{4}"
+          title="Format: DD/MM/RRRR"
+        />
       </label>
 
       <label className="admin-form__field">
