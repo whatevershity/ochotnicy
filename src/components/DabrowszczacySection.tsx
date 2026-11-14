@@ -107,14 +107,16 @@ export function DabrowszczacySection() {
       {/* —— Mobile „O nas”: prawdziwy tekst, obrys jako tło —— */}
       <div className="dabrow-m" aria-labelledby="dabrowszczacy-heading-m">
         <div className="dabrow-m__bg" aria-hidden="true">
-          <Image
-            src="/brand/historia/obrys-light-red.png"
-            alt=""
-            fill
-            sizes="100vw"
-            className="dabrow-m__obrys"
-            unoptimized
-          />
+          <div className="dabrow-m__obrys-wrap">
+            <Image
+              src="/brand/historia/obrys-light-red.png"
+              alt=""
+              fill
+              sizes="80vw"
+              className="dabrow-m__obrys"
+              unoptimized
+            />
+          </div>
         </div>
         <div className="dabrow-m__copy">
           <p className="dabrow-m__eyebrow">O nas</p>

@@ -1874,15 +1874,20 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   }
 
   /*
-   * Obrys = prawie cała wysokość sekcji (min-height 100svh).
-   * Przesunięty w prawo — głowa obok tytułu, nie na nim.
+   * Obrys w prawej kolumnie sekcji — nie na tekście, nie wystaje poza overflow.
    */
+  .dabrow-m__obrys-wrap {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: -12%;
+    width: 72%;
+    overflow: hidden;
+  }
+
   .dabrow-m__obrys {
     object-fit: contain !important;
-    object-position: 160% 50% !important;
-    /* celowo duży: figura ≈ wysokość całej sekcji */
-    transform: scale(1.35) translateX(26%);
-    transform-origin: 100% 50%;
+    object-position: right center !important;
     opacity: 0.58;
   }
 
