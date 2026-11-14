@@ -3423,11 +3423,14 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   }
 }
 
-/* Karta darowizn — same dane (bez zdjęcia) */
+/* Desktop: wypukła, pozioma karta — dane + zdjęcie */
 .darowizny__card {
-  display: block;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(18rem, 26rem);
+  align-items: stretch;
+  gap: 0;
   width: 100%;
-  max-width: 44rem;
+  max-width: 72rem;
   background: #fff;
   border: 1px solid color-mix(in srgb, var(--ow-navy) 8%, transparent);
   border-radius: 1.15rem;
@@ -3436,6 +3439,17 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     0 12px 28px rgba(1, 22, 39, 0.08),
     0 28px 48px rgba(1, 22, 39, 0.06);
   overflow: hidden;
+}
+
+.darowizny__card-media {
+  position: relative;
+  min-height: 100%;
+  background: #d8d2c8;
+}
+
+.darowizny__photo {
+  object-fit: cover;
+  object-position: center 20%;
 }
 
 .darowizny__card-main {
@@ -3546,6 +3560,17 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 .darowizny__callout strong {
   font-weight: 700;
   color: var(--ow-accent-dark);
+}
+
+@media (max-width: 900px) {
+  .darowizny__card {
+    grid-template-columns: 1fr;
+    max-width: 44rem;
+  }
+
+  .darowizny__card-media {
+    display: none;
+  }
 }
 
 @media (max-width: 640px) {
