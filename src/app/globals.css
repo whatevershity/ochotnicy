@@ -1021,11 +1021,76 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   }
 }
 
+/* —— Home: sekcje poniżej hero — ciche „mignięcie” przy wejściu —— */
+.home-below--anim:not(.is-ready) > .dabrow,
+.home-below--anim:not(.is-ready) > .news,
+.home-below--anim:not(.is-ready) > .projekty,
+.home-below--anim:not(.is-ready) > .darowizny,
+.home-below--anim:not(.is-ready) > .site-footer {
+  opacity: 0;
+  transform: translateY(0.55rem);
+}
+
+.home-below--anim.is-ready > .dabrow,
+.home-below--anim.is-ready > .news,
+.home-below--anim.is-ready > .projekty,
+.home-below--anim.is-ready > .darowizny,
+.home-below--anim.is-ready > .site-footer {
+  animation: home-section-in 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.home-below--anim.is-ready > .dabrow {
+  animation-delay: 0.95s;
+}
+
+.home-below--anim.is-ready > .news {
+  animation-delay: 1.12s;
+}
+
+.home-below--anim.is-ready > .projekty {
+  animation-delay: 1.28s;
+}
+
+.home-below--anim.is-ready > .darowizny {
+  animation-delay: 1.42s;
+}
+
+.home-below--anim.is-ready > .site-footer {
+  animation-delay: 1.55s;
+}
+
+/* Po oknie animacji — treść zawsze widoczna (late Suspense itd.) */
+.home-below--anim.is-settled > .dabrow,
+.home-below--anim.is-settled > .news,
+.home-below--anim.is-settled > .projekty,
+.home-below--anim.is-settled > .darowizny,
+.home-below--anim.is-settled > .site-footer {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes home-section-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.45rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .manifest__bg-img,
   .manifest__bg-wash,
   .manifest__reveal,
-  .site-menu {
+  .site-menu,
+  .home-below--anim > .dabrow,
+  .home-below--anim > .news,
+  .home-below--anim > .projekty,
+  .home-below--anim > .darowizny,
+  .home-below--anim > .site-footer {
     animation: none !important;
     opacity: revert-layer;
     transform: none !important;
@@ -1038,6 +1103,14 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
   .site-menu {
     transform: translateY(0) !important;
+  }
+
+  .home-below--anim > .dabrow,
+  .home-below--anim > .news,
+  .home-below--anim > .projekty,
+  .home-below--anim > .darowizny,
+  .home-below--anim > .site-footer {
+    opacity: 1 !important;
   }
 }
 
