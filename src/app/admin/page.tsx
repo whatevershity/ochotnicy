@@ -25,11 +25,6 @@ export default async function AdminPage() {
     return (
       <main className="admin-page">
         <div className="admin-page__inner">
-          <header className="home-head admin-page__head">
-            <div className="home-head__bar">
-              <h1 className="home-head__title">Dodaj</h1>
-            </div>
-          </header>
           <p className="admin-page__lead">
             Ta strona jest tylko dla osób zalogowanych do aplikacji.
           </p>
@@ -42,11 +37,6 @@ export default async function AdminPage() {
     return (
       <main className="admin-page">
         <div className="admin-page__inner">
-          <header className="home-head admin-page__head">
-            <div className="home-head__bar">
-              <h1 className="home-head__title">Dodaj</h1>
-            </div>
-          </header>
           <p className="admin-page__lead">
             Panel jest wyłączony: brak skonfigurowanego hasła administratora.
           </p>
@@ -67,11 +57,6 @@ export default async function AdminPage() {
   return (
     <main className="admin-page">
       <div className="admin-page__inner">
-        <header className="home-head admin-page__head">
-          <div className="home-head__bar">
-            <h1 className="home-head__title">Dodaj</h1>
-          </div>
-        </header>
         <AdminPostForm
           defaultDate={new Date().toISOString().slice(0, 10)}
           needsPassword={needsPassword}

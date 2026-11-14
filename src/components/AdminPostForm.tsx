@@ -63,7 +63,7 @@ export function AdminPostForm({
   const bodyRef = useRef<HTMLTextAreaElement>(null);
   const [unlocked, setUnlocked] = useState(!needsPassword);
   const [password, setPassword] = useState("");
-  const [kind, setKind] = useState<EntryKind | null>(null);
+  const [kind, setKind] = useState<EntryKind>("aktualnosc");
   const [datePl, setDatePl] = useState(() => isoToPl(defaultDate));
   const [status, setStatus] = useState<
     | { type: "idle" }
@@ -72,8 +72,6 @@ export function AdminPostForm({
     | { type: "error"; message: string }
   >({ type: "idle" });
   const [listOnly, setListOnly] = useState(false);
-
-  const isProjekt = kind === "projekt";
 
   async function unlock(e: React.FormEvent) {
     e.preventDefault();
@@ -99,10 +97,9 @@ export function AdminPostForm({
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (!kind) return;
-
     const form = e.currentTarget;
     const data = new FormData(form);
+    const isProjekt = kind === "projekt";
 
     if (!isProjekt) {
       const isoDate = plToIso(datePl);
@@ -183,16 +180,18 @@ export function AdminPostForm({
     );
   }
 
-  if (!kind) {
-    return (
+  return (
+    <div className="admin-compose">
       <div className="admin-kind">
-        <p className="admin-kind__label">Co chcesz dodać?</p>
-        <div className="admin-kind__options" role="group" aria-label="Typ wpisu">
+        <p className="admin-kind__label">Wybierz sekcję</p>
+        <div className="admin-kind__options" role="radiogroup" aria-label="Sekcja">
           {KIND_OPTIONS.map((opt) => (
             <button
               key={opt.id}
               type="button"
-              className="admin-kind__btn"
+              role="radio"
+              aria-checked={kind === opt.id}
+              className={`admin-kind__btn${kind === opt.id ? " is-active" : ""}`}
               onClick={() => {
                 setKind(opt.id);
                 setStatus({ type: "idle" });
@@ -203,41 +202,20 @@ export function AdminPostForm({
           ))}
         </div>
       </div>
-    );
-  }
 
-  const kindLabel =
-    KIND_OPTIONS.find((o) => o.id === kind)?.label ?? "Wpis";
+      <form className="admin-form" onSubmit={onSubmit}>
+        <label className="admin-form__field">
+          <span>Tytuł</span>
+          <input name="title" type="text" required maxLength={200} />
+        </label>
 
-  return (
-    <form className="admin-form" onSubmit={onSubmit}>
-      <div className="admin-form__meta">
-        <p className="admin-form__kind-tag">{kindLabel}</p>
-        <button
-          type="button"
-          className="admin-form__change-kind"
-          onClick={() => {
-            setKind(null);
-            setStatus({ type: "idle" });
-          }}
-        >
-          Zmień typ
-        </button>
-      </div>
-
-      <label className="admin-form__field">
-        <span>Tytuł</span>
-        <input name="title" type="text" required maxLength={200} />
-      </label>
-
-      {!isProjekt ? (
         <label className="admin-form__field">
           <span>Data (dzień/miesiąc/rok)</span>
           <input
             name="dateDisplay"
             type="text"
             inputMode="numeric"
-            required
+            required={kind !== "projekt"}
             placeholder="DD/MM/RRRR"
             autoComplete="off"
             value={datePl}
@@ -246,94 +224,84 @@ export function AdminPostForm({
             title="Format: DD/MM/RRRR"
           />
         </label>
-      ) : null}
 
-      <label className="admin-form__field">
-        <span>
-          {isProjekt
-            ? "Krótki opis (widoczny na liście projektów)"
-            : "Krótki opis (widoczny na stronie głównej)"}
-        </span>
-        <textarea name="excerpt" rows={2} maxLength={400} required={isProjekt} />
-      </label>
+        <label className="admin-form__field">
+          <span>Krótki opis (widoczny na stronie głównej)</span>
+          <textarea name="excerpt" rows={2} maxLength={400} />
+        </label>
 
-      <div className="admin-form__field">
-        <span>Treść</span>
-        <div className="admin-toolbar" role="toolbar" aria-label="Formatowanie">
-          <button
-            type="button"
-            className="admin-toolbar__btn"
-            onClick={() => {
-              const el = bodyRef.current;
-              if (el) wrapSelection(el, "**", "**");
-            }}
-          >
-            B
-          </button>
-          <button
-            type="button"
-            className="admin-toolbar__btn admin-toolbar__btn--italic"
-            onClick={() => {
-              const el = bodyRef.current;
-              if (el) wrapSelection(el, "*", "*");
-            }}
-          >
-            I
-          </button>
-          <button
-            type="button"
-            className="admin-toolbar__btn"
-            onClick={() => {
-              const el = bodyRef.current;
-              if (!el) return;
-              const url = window.prompt("Adres linku (https://…)");
-              if (!url) return;
-              wrapSelection(el, "[", `](${url})`);
-            }}
-          >
-            Link
-          </button>
-          <button
-            type="button"
-            className="admin-toolbar__btn"
-            onClick={() => {
-              const el = bodyRef.current;
-              if (!el) return;
-              const start = el.selectionStart;
-              const value = el.value;
-              el.value = `${value.slice(0, start)}\n\n${value.slice(start)}`;
-              el.focus();
-              el.setSelectionRange(start + 2, start + 2);
-            }}
-          >
-            ¶
-          </button>
+        <div className="admin-form__field">
+          <span>Treść</span>
+          <div className="admin-toolbar" role="toolbar" aria-label="Formatowanie">
+            <button
+              type="button"
+              className="admin-toolbar__btn"
+              onClick={() => {
+                const el = bodyRef.current;
+                if (el) wrapSelection(el, "**", "**");
+              }}
+            >
+              B
+            </button>
+            <button
+              type="button"
+              className="admin-toolbar__btn admin-toolbar__btn--italic"
+              onClick={() => {
+                const el = bodyRef.current;
+                if (el) wrapSelection(el, "*", "*");
+              }}
+            >
+              I
+            </button>
+            <button
+              type="button"
+              className="admin-toolbar__btn"
+              onClick={() => {
+                const el = bodyRef.current;
+                if (!el) return;
+                const url = window.prompt("Adres linku (https://…)");
+                if (!url) return;
+                wrapSelection(el, "[", `](${url})`);
+              }}
+            >
+              Link
+            </button>
+            <button
+              type="button"
+              className="admin-toolbar__btn"
+              onClick={() => {
+                const el = bodyRef.current;
+                if (!el) return;
+                const start = el.selectionStart;
+                const value = el.value;
+                el.value = `${value.slice(0, start)}\n\n${value.slice(start)}`;
+                el.focus();
+                el.setSelectionRange(start + 2, start + 2);
+              }}
+            >
+              ¶
+            </button>
+          </div>
+          <textarea
+            ref={bodyRef}
+            name="body"
+            rows={10}
+            required={!listOnly || kind === "projekt"}
+            placeholder="Treść wpisu…"
+          />
         </div>
-        <textarea
-          ref={bodyRef}
-          name="body"
-          rows={10}
-          required={isProjekt || !listOnly}
-          placeholder={
-            isProjekt
-              ? "Opis projektu — akapity oddzielaj pustą linią…"
-              : "Treść wpisu…"
-          }
-        />
-      </div>
 
-      <label className="admin-form__field">
-        <span>Zdjęcie</span>
-        <span className="admin-form__hint">Wybierz folder</span>
-        <input name="image" type="file" accept="image/*" />
-      </label>
+        <label className="admin-form__field">
+          <span>Zdjęcie</span>
+          <span className="admin-form__hint">Wybierz folder</span>
+          <input name="image" type="file" accept="image/*" />
+        </label>
 
-      <label className="admin-form__field">
-        <span>albo URL zdjęcia</span>
-        <input name="imageUrl" type="url" placeholder="https://…" inputMode="url" />
-      </label>
+        <label className="admin-form__field">
+          <span>albo URL zdjęcia</span>
+          <input name="imageUrl" type="url" placeholder="https://…" inputMode="url" />
+        </label>
 
-      {!isProjekt ? (
         <label className="admin-form__check">
           <input
             type="checkbox"
@@ -342,27 +310,27 @@ export function AdminPostForm({
           />
           <span>Krótki artykuł — tylko na liście, bez osobnej strony</span>
         </label>
-      ) : null}
 
-      <button
-        type="submit"
-        className="admin-form__submit"
-        disabled={status.type === "loading"}
-      >
-        {status.type === "loading" ? "Zapisywanie…" : "Opublikuj"}
-      </button>
+        <button
+          type="submit"
+          className="admin-form__submit"
+          disabled={status.type === "loading"}
+        >
+          {status.type === "loading" ? "Zapisywanie…" : "Opublikuj"}
+        </button>
 
-      {status.type === "error" ? (
-        <p className="admin-form__msg admin-form__msg--error" role="alert">
-          {status.message}
-        </p>
-      ) : null}
-      {status.type === "ok" ? (
-        <p className="admin-form__msg admin-form__msg--ok" role="status">
-          Gotowe: „{status.title}”.{" "}
-          <a href={status.href}>Zobacz na stronie</a>
-        </p>
-      ) : null}
-    </form>
+        {status.type === "error" ? (
+          <p className="admin-form__msg admin-form__msg--error" role="alert">
+            {status.message}
+          </p>
+        ) : null}
+        {status.type === "ok" ? (
+          <p className="admin-form__msg admin-form__msg--ok" role="status">
+            Gotowe: „{status.title}”.{" "}
+            <a href={status.href}>Zobacz na stronie</a>
+          </p>
+        ) : null}
+      </form>
+    </div>
   );
 }
