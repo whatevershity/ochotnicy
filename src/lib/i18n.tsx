@@ -61,7 +61,7 @@ const pl: Dict = {
   "donations.mobileTitle": "Wesprzyj nas!",
   "donations.lead":
     "Jeśli chcesz wesprzeć opiekę nad dziedzictwem Dąbrowszczaków — badania archiwalne, uroczystości i codzienną pracę Stowarzyszenia — najwygodniej zrobisz to przez BuyCoffee albo klasycznym przelewem.",
-  "donations.coffeeBadge": "BuyCoffee.to",
+  "donations.coffeeBadge": "BuyCoffee",
   "donations.coffeeTitle": "Postaw nam kawę",
   "donations.coffeeText":
     "Szybkie, jednorazowe wsparcie online — bez przepisywania numeru konta. Każda wpłata pomaga utrzymać badania, upamiętnienia i pracę Stowarzyszenia.",
