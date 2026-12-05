@@ -10,10 +10,7 @@ export const metadata = {
 
 export const instant = false;
 
-/**
- * Na razie panel jest otwarty dla wszystkich (isAdminOpenAccess).
- * Gdy zamkniemy dostęp, wróci wymóg logowania / hasła.
- */
+/** Panel dodawania wpisów — hasło z ADMIN_PASSWORD. */
 export default async function AdminPage() {
   await connection();
 
@@ -22,14 +19,14 @@ export default async function AdminPage() {
       <main className="admin-page">
         <div className="admin-page__inner">
           <p className="admin-page__lead">
-            Panel jest wyłączony: brak skonfigurowanego hasła administratora.
+            Panel jest wyłączony: brak skonfigurowanego hasła administratora
+            (ustaw ADMIN_PASSWORD w Vercel).
           </p>
         </div>
       </main>
     );
   }
 
-  // Otwarty dostęp: bez hasła. (Zamknięty tryb wróci w osobnej zmianie.)
   const needsPassword = !isAdminOpenAccess();
 
   return (
@@ -38,8 +35,9 @@ export default async function AdminPage() {
         <AdminPostForm
           defaultDate={new Date().toISOString().slice(0, 10)}
           needsPassword={needsPassword}
-        />
-        <AdminGlossaryForm />
+        >
+          <AdminGlossaryForm />
+        </AdminPostForm>
       </div>
     </main>
   );

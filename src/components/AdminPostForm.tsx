@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 
 type EntryKind = "aktualnosc" | "projekt";
 
@@ -55,9 +55,11 @@ function plToIso(pl: string): string | null {
 export function AdminPostForm({
   defaultDate,
   needsPassword,
+  children,
 }: {
   defaultDate: string;
   needsPassword: boolean;
+  children?: ReactNode;
 }) {
   const bodyRef = useRef<HTMLTextAreaElement>(null);
   const [unlocked, setUnlocked] = useState(!needsPassword);
@@ -377,6 +379,7 @@ export function AdminPostForm({
           </p>
         ) : null}
       </form>
+      {children}
     </div>
   );
 }

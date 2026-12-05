@@ -3,8 +3,8 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 const COOKIE = "ow_admin";
 const MAX_AGE_SEC = 60 * 60 * 24 * 14; // 14 dni
 
-/** Tymczasowo: otwarty panel bez logowania / hasła. Ustaw `false`, żeby znów zamknąć. */
-const TEMP_SKIP_ADMIN_PASSWORD = true;
+/** Panel zamknięty hasłem z ADMIN_PASSWORD (Vercel / Cursor secrets). */
+const TEMP_SKIP_ADMIN_PASSWORD = false;
 
 function secret(): string {
   return process.env.ADMIN_PASSWORD?.trim() ?? "";
