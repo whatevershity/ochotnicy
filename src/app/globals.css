@@ -36,6 +36,20 @@
   --background: var(--ow-bg);
   --foreground: var(--ow-text);
 
+  /* Skala typografii — bezszeryfowa, ograniczona liczba stopni */
+  --font-body: var(--font-montserrat), "Montserrat", system-ui, sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.125rem;
+  --text-xl: clamp(1.25rem, 1.8vw, 1.45rem);
+  --text-2xl: clamp(1.55rem, 2.6vw, 2rem);
+  --text-3xl: clamp(1.85rem, 3.4vw, 2.45rem);
+  --text-hero: clamp(2rem, 4vw, 3rem);
+  --leading-body: 1.6;
+  --leading-tight: 1.2;
+
   --space-section-x: clamp(1.75rem, 6vw, 5.5rem);
   /* Przerwa jak między zdjęciem „o nas” a tłem historii */
   --ow-section-gap: clamp(4.5rem, 10vw, 7.5rem);
@@ -63,9 +77,9 @@
   --color-ow-surface: var(--ow-surface);
   --color-ow-border: var(--ow-border);
   --font-sans: var(--font-montserrat);
-  --font-script: var(--font-caveat);
-  --font-serif: var(--font-baskerville);
-  --font-display: var(--font-cormorant);
+  --font-script: var(--font-montserrat);
+  --font-serif: var(--font-montserrat);
+  --font-display: var(--font-montserrat);
 }
 
 html {
@@ -77,7 +91,9 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
   overflow-x: clip;
   max-width: 100%;
 }
@@ -145,7 +161,7 @@ body {
 
 /* —— Manifest section (London Gallery Weekend–inspired) —— */
 .manifest {
-  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-family: var(--font-body);
   overflow: visible;
   z-index: 0;
 }
@@ -338,10 +354,10 @@ body {
   }
 }
 
-/* Menu: na podstronach w flow (nie sticky); na home absolute nad hero */
+/* Menu: desktop sticky/fixed — zawsze widoczne u góry przy scrollu */
 .site-menu {
   position: relative;
-  z-index: 40;
+  z-index: 50;
   width: 100%;
   min-height: 0;
   padding: 0;
@@ -356,6 +372,21 @@ body:has(.manifest) .site-menu {
   top: 0;
   left: 0;
   right: 0;
+}
+
+@media (min-width: 821px) {
+  .site-menu {
+    position: sticky;
+    top: 0;
+  }
+
+  /* Home: fixed nad hero — zostaje przy przewijaniu całej strony */
+  body:has(.manifest) .site-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+  }
 }
 
 .site-menu__bar {
@@ -385,7 +416,7 @@ body:has(.manifest) .site-menu {
 }
 
 .site-menu__link {
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
   font-size: clamp(0.72rem, 1.1vw, 0.82rem);
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -574,7 +605,7 @@ body:has(.manifest) .site-menu {
     padding: 1.15rem 1.1rem;
     border: 0;
     background: transparent;
-    font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+    font-family: var(--font-body);
     font-size: clamp(1.35rem, 5.5vw, 1.75rem);
     font-weight: 700;
     letter-spacing: 0.04em;
@@ -717,7 +748,7 @@ body:has(.manifest) .site-menu {
   margin: 0 0 0.85rem;
   padding-bottom: 0.55rem;
   border-bottom: 1px solid rgba(250, 250, 247, 0.28);
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -760,7 +791,7 @@ body:has(.manifest) .site-menu {
 }
 
 .site-footer__links a {
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.72rem;
   font-weight: 400;
   letter-spacing: 0.03em;
@@ -793,7 +824,7 @@ body:has(.manifest) .site-menu {
 }
 
 .site-footer__muted {
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.7rem;
   line-height: 1.45;
   color: rgba(250, 250, 247, 0.55);
@@ -801,7 +832,7 @@ body:has(.manifest) .site-menu {
 
 .site-footer__account {
   margin: 0 0 0.45rem;
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.7rem;
   line-height: 1.45;
   letter-spacing: 0.02em;
@@ -821,7 +852,7 @@ body:has(.manifest) .site-menu {
   isolation: isolate;
   display: inline-block;
   margin: 0;
-  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   font-size: clamp(1.4rem, 2.15vw, 1.85rem);
   font-weight: 700;
   line-height: 1.1;
@@ -857,7 +888,7 @@ body:has(.manifest) .site-menu {
 
 .site-footer__mail {
   display: inline-block;
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.9rem;
   font-weight: 400;
   letter-spacing: 0.03em;
@@ -874,7 +905,7 @@ body:has(.manifest) .site-menu {
 
 .site-footer__address {
   margin: 0;
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.9rem;
   font-weight: 400;
   font-style: normal;
@@ -908,7 +939,7 @@ body:has(.manifest) .site-menu {
 
 .site-footer__legal-link {
   display: inline-block;
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.72rem;
   font-weight: 400;
   letter-spacing: 0.03em;
@@ -1090,7 +1121,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   padding-inline: 0.35rem;
   white-space: normal;
   overflow-wrap: anywhere;
-  font-size: clamp(0.68rem, 1.55vw + 0.35rem, 1.05rem);
+  font-size: var(--text-sm);
   font-weight: 400;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1103,9 +1134,9 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   justify-self: center;
   width: 100%;
   max-width: 100%;
-  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(1.55rem, 5.8vw, 4.5rem);
-  font-weight: 300;
+  font-family: var(--font-body);
+  font-size: var(--text-hero);
+  font-weight: 600;
   line-height: 1.08;
   letter-spacing: 0.015em;
   text-transform: uppercase;
@@ -1139,7 +1170,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   max-width: min(30rem, 100%);
   width: 100%;
   justify-self: center;
-  font-size: clamp(0.88rem, 1.5vw, 1rem);
+  font-size: var(--text-md);
   font-weight: 400;
   line-height: 1.55;
   text-align: center;
@@ -1154,11 +1185,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   }
 
   .manifest__title {
-    font-size: clamp(
-      1.85rem,
-      calc((100vw - 2 * clamp(3.75rem, 10vw, 7rem) - 0.75rem) / 12.2),
-      4.5rem
-    );
+    font-size: var(--text-hero);
   }
 
   .manifest__title-line {
@@ -1251,7 +1278,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     justify-self: start;
     margin: 0;
     /* trochę mniejsze — „STOWARZYSZENIE” / „OCHOTNICY” nie wychodzą poza krawędź */
-    font-size: clamp(1.85rem, calc((100vw - 2.4rem) / 9.4), 2.55rem);
+    font-size: var(--text-3xl);
     font-weight: 700;
     letter-spacing: -0.01em;
     line-height: 1.06;
@@ -1319,8 +1346,8 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
 .home-head__title {
   margin: 0;
-  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(1.85rem, 3.6vw, 2.65rem);
+  font-family: var(--font-body);
+  font-size: var(--text-3xl);
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: 0.045em;
@@ -1344,7 +1371,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   }
 
   .home-head__title {
-    font-size: clamp(1.45rem, 6.2vw, 1.95rem);
+    font-size: var(--text-2xl);
     letter-spacing: 0.03em;
   }
 }
@@ -1411,7 +1438,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   top: calc(var(--lead-size) * var(--lead-lh) * 0.5);
   margin: 0;
   transform: translateY(-50%);
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
   font-size: clamp(0.65rem, 1vw, 0.75rem);
   font-weight: 500;
   letter-spacing: 0.04em;
@@ -1423,7 +1450,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 .dabrow__lead {
   margin: 0;
   text-indent: 4ch;
-  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   font-size: var(--lead-size);
   font-weight: 500;
   line-height: var(--lead-lh);
@@ -1470,7 +1497,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   width: 100%;
   max-width: 28rem;
   margin: 0;
-  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-family: var(--font-body);
   font-size: clamp(0.88rem, 1.25vw, 0.98rem);
   line-height: 1.7;
   color: var(--ow-text);
@@ -1517,7 +1544,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   margin: 0;
   padding: 0 0 0.1rem;
   max-width: 9.5rem;
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.6rem;
   font-weight: 500;
   letter-spacing: 0.03em;
@@ -1557,7 +1584,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   min-height: 3.15rem;
   padding: 0.85rem 1.75rem;
   border-radius: 999px;
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -1771,7 +1798,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   height: calc(var(--lead-size) * var(--lead-lh));
   display: flex;
   align-items: center;
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
   font-size: clamp(0.65rem, 1vw, 0.75rem);
   font-weight: 500;
   letter-spacing: 0.04em;
@@ -1783,7 +1810,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 .historia__lead {
   margin: 0;
   text-indent: 0;
-  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   font-size: var(--lead-size);
   font-weight: 500;
   line-height: var(--lead-lh);
@@ -1793,7 +1820,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 }
 
 .historia__body {
-  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-family: var(--font-body);
   font-size: clamp(0.88rem, 1.25vw, 0.98rem);
   line-height: 1.75;
   color: #f5f4f0;
@@ -1874,7 +1901,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
   .dabrow-m__eyebrow {
     margin: 0 0 1.15rem;
-    font-family: var(--font-montserrat), "Montserrat", sans-serif;
+    font-family: var(--font-body);
     font-size: 0.82rem;
     font-weight: 600;
     letter-spacing: 0.16em;
@@ -1884,8 +1911,8 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
   .dabrow-m__title {
     margin: 0 0 1.65rem;
-    font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-    font-size: clamp(2rem, 8.5vw, 2.65rem);
+    font-family: var(--font-body);
+    font-size: var(--text-2xl);
     font-weight: 700;
     line-height: 1.05;
     letter-spacing: 0.015em;
@@ -1899,7 +1926,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
   .dabrow-m__lead {
     margin: 0 0 1.2rem;
-    font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+    font-family: var(--font-body);
     font-size: clamp(1.08rem, 4.2vw, 1.22rem);
     line-height: 1.55;
     color: #1a1a1a;
@@ -1922,7 +1949,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
   .historia-m__eyebrow {
     margin: 0 0 1.15rem;
-    font-family: var(--font-montserrat), "Montserrat", sans-serif;
+    font-family: var(--font-body);
     font-size: 0.82rem;
     font-weight: 600;
     letter-spacing: 0.16em;
@@ -1932,8 +1959,8 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
   .historia-m__title {
     margin: 0 0 1.65rem;
-    font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-    font-size: clamp(1.85rem, 8vw, 2.45rem);
+    font-family: var(--font-body);
+    font-size: var(--text-2xl);
     font-weight: 700;
     line-height: 1.08;
     letter-spacing: 0.015em;
@@ -1946,7 +1973,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     margin: 0 0 1.15rem;
     max-width: none;
     width: calc(100% - 2ch);
-    font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+    font-family: var(--font-body);
     font-size: clamp(1.05rem, 4vw, 1.18rem);
     line-height: 1.55;
     color: rgba(255, 255, 255, 0.94);
@@ -2068,7 +2095,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
   .projekty-m__row-title {
     margin: 0;
-    font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+    font-family: var(--font-body);
     font-size: clamp(1.85rem, 7.5vw, 2.35rem);
     font-weight: 700;
     line-height: 1.05;
@@ -2080,7 +2107,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   .projekty-m__row-teaser {
     margin: 0;
     flex: 1 1 auto;
-    font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+    font-family: var(--font-body);
     font-size: clamp(0.92rem, 3.4vw, 1.02rem);
     line-height: 1.4;
     color: color-mix(in srgb, var(--ow-text) 88%, transparent);
@@ -2118,7 +2145,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
     z-index: 1;
     display: block;
     width: 100%;
-    font-family: var(--font-montserrat), "Montserrat", sans-serif;
+    font-family: var(--font-body);
     font-size: 1.85rem;
     font-weight: 400;
     letter-spacing: 0.55em;
@@ -2188,7 +2215,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
 .projekty-index__item-title {
   margin: 0 0 0.65rem;
-  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   font-size: clamp(2rem, 8vw, 2.65rem);
   font-weight: 700;
   line-height: 1.05;
@@ -2199,7 +2226,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
 .projekty-index__item-teaser {
   margin: 0 0 1.35rem;
-  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-family: var(--font-body);
   font-size: clamp(1.05rem, 3.8vw, 1.15rem);
   line-height: 1.5;
   color: var(--ow-text);
@@ -2227,7 +2254,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
 .projekty-index__item-lead,
 .projekty-index__item-body {
-  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-family: var(--font-body);
   font-size: clamp(1.02rem, 3.7vw, 1.12rem);
   line-height: 1.65;
   color: #1a1a1a;
@@ -2388,7 +2415,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   margin: 0 0 0.75rem;
   max-width: 22rem;
   text-align: right;
-  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   font-size: clamp(1.85rem, 4vw, 3rem);
   font-weight: 500;
   line-height: 1.15;
@@ -2401,7 +2428,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   margin: 0;
   max-width: 22rem;
   text-align: right;
-  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-family: var(--font-body);
   font-size: clamp(0.9rem, 1.3vw, 1.05rem);
   line-height: 1.65;
   color: var(--ow-text);
@@ -2522,7 +2549,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 /* Tekst na ciemnym tle — jak w sekcji Dąbrowszczaków */
 .projekty__feature-label {
   margin: 0 0 10px;
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
   font-size: clamp(0.68rem, 1vw, 0.75rem);
   font-weight: 500;
   letter-spacing: 0.14em;
@@ -2532,8 +2559,8 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
 .projekty__feature-title {
   margin: 0;
-  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(1.55rem, 2.4vw, 2rem);
+  font-family: var(--font-body);
+  font-size: var(--text-2xl);
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: 0.03em;
@@ -2544,7 +2571,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
 .projekty__feature-lead {
   margin: 1rem 0 0;
-  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-family: var(--font-body);
   font-size: clamp(1rem, 1.3vw, 1.12rem);
   line-height: 1.55;
   color: rgba(245, 244, 240, 0.92);
@@ -2553,7 +2580,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
 .projekty__feature-body {
   margin: 0.95rem 0 0;
-  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-family: var(--font-body);
   font-size: clamp(0.92rem, 1.2vw, 1.02rem);
   line-height: 1.7;
   color: rgba(245, 244, 240, 0.78);
@@ -2661,7 +2688,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 }
 
 .projekty__thumb-title {
-  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   font-size: clamp(1.05rem, 1.4vw, 1.2rem);
   font-weight: 700;
   line-height: 1.2;
@@ -2669,7 +2696,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 }
 
 .projekty__thumb-teaser {
-  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-family: var(--font-body);
   font-size: 0.82rem;
   line-height: 1.45;
   color: rgba(245, 244, 240, 0.72);
@@ -2742,7 +2769,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   place-items: center;
   margin: 0;
   padding: 0.75rem 1.15rem;
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
   font-size: clamp(1.35rem, 6.5vw, 1.85rem);
   font-weight: 700;
   line-height: 1.1;
@@ -2786,7 +2813,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
 .projekt-page__label {
   margin: 0 0 0.55rem;
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.14em;
@@ -2796,7 +2823,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
 .projekt-page__title {
   margin: 0;
-  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   font-size: clamp(2rem, 7vw, 3rem);
   font-weight: 700;
   line-height: 1.1;
@@ -2807,7 +2834,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
 .projekt-page__teaser {
   margin: 1rem 0 0;
-  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-family: var(--font-body);
   font-size: clamp(1.05rem, 3.5vw, 1.15rem);
   line-height: 1.55;
   color: color-mix(in srgb, var(--ow-heading) 72%, transparent);
@@ -2832,7 +2859,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
 .projekt-page__lead {
   margin: 1.85rem 0 0;
-  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-family: var(--font-body);
   font-size: clamp(1.08rem, 3.8vw, 1.2rem);
   line-height: 1.6;
   color: #1a1a1a;
@@ -2841,7 +2868,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
 .projekt-page__body {
   margin: 1.15rem 0 0;
-  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-family: var(--font-body);
   font-size: clamp(1rem, 3.6vw, 1.08rem);
   line-height: 1.7;
   color: var(--ow-text);
@@ -2954,7 +2981,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
 .news__eyebrow {
   margin: 0 0 0.55rem;
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
   font-size: clamp(0.68rem, 1vw, 0.75rem);
   font-weight: 500;
   letter-spacing: 0.14em;
@@ -2965,8 +2992,8 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 .news__title {
   margin: 0;
   width: 100%;
-  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(1.85rem, 3.6vw, 2.65rem);
+  font-family: var(--font-body);
+  font-size: var(--text-3xl);
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: 0.045em;
@@ -2979,7 +3006,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 .news__lead {
   margin: 0.65rem 0 0;
   max-width: 36rem;
-  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-family: var(--font-body);
   font-size: clamp(0.92rem, 1.25vw, 1.05rem);
   font-weight: 400;
   line-height: 1.45;
@@ -2988,7 +3015,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
 .news-page__title {
   margin: 0;
-  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   font-size: clamp(1.85rem, 3.5vw, 2.75rem);
   font-weight: 500;
   line-height: 1.15;
@@ -3015,7 +3042,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 }
 
 .news__grid .news__card-title {
-  font-size: clamp(1.22rem, 1.7vw, 1.45rem);
+  font-size: var(--text-xl);
 }
 
 .news__card {
@@ -3086,7 +3113,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 }
 
 .news__date {
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.04em;
@@ -3106,7 +3133,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
 .news__card-title {
   margin: 0;
-  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   font-size: clamp(1.15rem, 1.55vw, 1.35rem);
   font-weight: 700;
   line-height: 1.25;
@@ -3126,7 +3153,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
 .news__excerpt {
   margin: 0;
-  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-family: var(--font-body);
   font-size: clamp(0.78rem, 1.05vw, 0.86rem);
   line-height: 1.5;
   color: var(--ow-text);
@@ -3139,7 +3166,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   margin-top: auto;
   padding-top: 0.45rem;
   padding-inline: 0.15rem;
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.03em;
@@ -3248,7 +3275,7 @@ a.news__more-inline:hover {
 
 .news__row-title {
   margin: 0;
-  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   font-size: clamp(1.38rem, 5.4vw, 1.62rem);
   font-weight: 600;
   line-height: 1.2;
@@ -3268,7 +3295,7 @@ a.news__more-inline:hover {
 }
 
 .news__row-more {
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.78rem;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -3374,7 +3401,7 @@ a.news__more-inline:hover {
 
 .news__more-link {
   display: inline-block;
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.92rem;
   font-weight: 500;
   letter-spacing: 0.03em;
@@ -3411,7 +3438,7 @@ a.news__more-inline:hover {
 
 .news__empty {
   margin: 0;
-  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-family: var(--font-body);
   color: var(--ow-text);
 }
 
@@ -3445,7 +3472,7 @@ a.news__more-inline:hover {
   margin: 0 0 clamp(1.5rem, 3vw, 2rem);
   width: 100%;
   max-width: 72rem;
-  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-family: var(--font-body);
   font-size: clamp(1.1rem, 1.55vw, 1.25rem);
   line-height: 1.55;
   color: #1f2937;
@@ -3527,7 +3554,7 @@ a.news__more-inline:hover {
   padding: 0.35rem 0.7rem;
   border-radius: 0.35rem;
   background: var(--ow-accent-dark);
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -3537,7 +3564,7 @@ a.news__more-inline:hover {
 
 .darowizny__org {
   margin: 0;
-  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   font-size: clamp(1.35rem, 2vw, 1.7rem);
   font-weight: 700;
   line-height: 1.2;
@@ -3565,7 +3592,7 @@ a.news__more-inline:hover {
 
 .darowizny__label {
   margin: 0 0 0.2rem;
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -3575,7 +3602,7 @@ a.news__more-inline:hover {
 
 .darowizny__value {
   margin: 0;
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
   font-size: clamp(1.05rem, 1.4vw, 1.18rem);
   font-weight: 500;
   line-height: 1.5;
@@ -3595,7 +3622,7 @@ a.news__more-inline:hover {
 .darowizny__sub {
   display: block;
   margin-top: 0.4rem;
-  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-family: var(--font-body);
   font-size: 0.95rem;
   font-weight: 400;
   letter-spacing: 0;
@@ -3606,7 +3633,7 @@ a.news__more-inline:hover {
   margin: 1.75rem 0 0;
   padding: 1.15rem 0 0;
   border-top: 1px solid color-mix(in srgb, var(--ow-navy) 12%, transparent);
-  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-family: var(--font-body);
   font-size: clamp(1.02rem, 1.3vw, 1.12rem);
   line-height: 1.45;
   color: #1f2937;
@@ -3677,7 +3704,7 @@ a.news__more-inline:hover {
 
 .news-page__back {
   margin: 0 0 1.5rem;
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.8rem;
 }
 
@@ -3788,7 +3815,7 @@ a.news__more-inline:hover {
 
 .news-page__title {
   margin: 0;
-  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   font-size: clamp(1.85rem, 3.5vw, 2.75rem);
   font-weight: 500;
   line-height: 1.15;
@@ -3903,7 +3930,7 @@ a.news__more-inline:hover {
 
 .news-list__title {
   margin: 0;
-  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   font-size: clamp(1.2rem, 2vw, 1.55rem);
   font-weight: 700;
   line-height: 1.2;
@@ -3917,7 +3944,7 @@ a.news__more-inline:hover {
 
 .news-list__excerpt {
   margin: 0.15rem 0 0;
-  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-family: var(--font-body);
   font-size: clamp(0.84rem, 1.15vw, 0.94rem);
   line-height: 1.55;
   color: var(--ow-text);
@@ -3927,7 +3954,7 @@ a.news__more-inline:hover {
 .news-list__more {
   margin-top: auto;
   padding-top: 0.45rem;
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.03em;
@@ -3984,7 +4011,7 @@ a.news__more-inline:hover {
 
 .news-list__inline-body {
   margin: 0.15rem 0 0;
-  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-family: var(--font-body);
   font-size: clamp(0.84rem, 1.15vw, 0.94rem);
   line-height: 1.55;
   color: var(--ow-text);
@@ -4054,7 +4081,7 @@ a.news__more-inline:hover {
 
 .post__category {
   margin: 0 0 12px;
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
   font-size: clamp(0.68rem, 1vw, 0.75rem);
   font-weight: 500;
   letter-spacing: 0.14em;
@@ -4064,8 +4091,8 @@ a.news__more-inline:hover {
 
 .post__title {
   margin: 0;
-  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(1.85rem, 3.6vw, 2.65rem);
+  font-family: var(--font-body);
+  font-size: var(--text-3xl);
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: 0.01em;
@@ -4080,7 +4107,7 @@ a.news__more-inline:hover {
   align-items: center;
   gap: 0.35rem 0.15rem;
   margin: 16px 0 0;
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.78rem;
   letter-spacing: 0.02em;
   color: rgba(31, 41, 55, 0.55);
@@ -4094,8 +4121,8 @@ a.news__more-inline:hover {
 .post__lead {
   max-width: 40rem;
   margin: 28px 0 0;
-  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
-  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
   line-height: 1.55;
   color: #1f2937;
   text-align: left;
@@ -4118,7 +4145,7 @@ a.news__more-inline:hover {
 
 .post__hero-cap {
   margin: 0.55rem 0 0;
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.72rem;
   letter-spacing: 0.04em;
   color: rgba(24, 24, 24, 0.5);
@@ -4127,8 +4154,8 @@ a.news__more-inline:hover {
 .post__body {
   max-width: 40rem; /* ~65ch */
   margin: 0;
-  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
-  font-size: clamp(1.05rem, 1.35vw, 1.2rem); /* ~18–20px */
+  font-family: var(--font-body);
+  font-size: var(--text-base); /* ~18–20px */
   line-height: 1.65;
   color: #1f2937;
   text-align: left;
@@ -4195,7 +4222,7 @@ a.news__more-inline:hover {
 .post__gallery-cap {
   margin: 0.45rem 0 0;
   padding: 0 0.15rem 0.35rem;
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.72rem;
   letter-spacing: 0.04em;
   line-height: 1.35;
@@ -4212,8 +4239,8 @@ a.news__more-inline:hover {
 
 .post__h2 {
   margin: 2.5em 0 0.75em;
-  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(1.45rem, 2.2vw, 1.75rem);
+  font-family: var(--font-body);
+  font-size: var(--text-2xl);
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: 0.02em;
@@ -4222,8 +4249,8 @@ a.news__more-inline:hover {
 
 .post__h3 {
   margin: 1.85em 0 0.55em;
-  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(1.2rem, 1.7vw, 1.4rem);
+  font-family: var(--font-body);
+  font-size: var(--text-xl);
   font-weight: 700;
   line-height: 1.3;
   color: #1f2937;
@@ -4271,7 +4298,7 @@ a.news__more-inline:hover {
 
 .post__back-link {
   display: inline-block;
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.92rem;
   font-weight: 500;
   letter-spacing: 0.03em;
@@ -4330,8 +4357,8 @@ a.news__more-inline:hover {
 .kampania__title {
   margin: 0;
   width: 100%;
-  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(1.55rem, 2.85vw, 2.35rem);
+  font-family: var(--font-body);
+  font-size: var(--text-3xl);
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: 0.03em;
@@ -4362,8 +4389,8 @@ a.news__more-inline:hover {
 
 .kampania__lead {
   margin: 1.15rem 0 0;
-  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
-  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
   line-height: 1.55;
   color: #1f2937;
 }
@@ -4383,7 +4410,7 @@ a.news__more-inline:hover {
 
 .kampania__hero-cap {
   margin: 0.55rem 0 0;
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.72rem;
   letter-spacing: 0.04em;
   color: rgba(24, 24, 24, 0.5);
@@ -4401,7 +4428,7 @@ a.news__more-inline:hover {
 
 .kampania__fact-value {
   margin: 0;
-  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   font-size: clamp(1.55rem, 2.8vw, 2.1rem);
   font-weight: 700;
   line-height: 1.1;
@@ -4411,7 +4438,7 @@ a.news__more-inline:hover {
 
 .kampania__fact-label {
   margin: 0.35rem 0 0;
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -4421,7 +4448,7 @@ a.news__more-inline:hover {
 
 .kampania__fact-note {
   margin: 0.35rem 0 0;
-  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-family: var(--font-body);
   font-size: 0.86rem;
   line-height: 1.45;
   color: var(--ow-text);
@@ -4434,7 +4461,7 @@ a.news__more-inline:hover {
 
 .kampania__subtitle {
   margin: 0 0 1.15rem;
-  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   font-size: clamp(1.45rem, 2.6vw, 1.9rem);
   font-weight: 700;
   letter-spacing: 0.03em;
@@ -4444,7 +4471,7 @@ a.news__more-inline:hover {
 
 .kampania__section-lead {
   margin: 0.55rem 0 0;
-  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-family: var(--font-body);
   font-size: clamp(0.95rem, 1.2vw, 1.05rem);
   line-height: 1.45;
   color: color-mix(in srgb, var(--ow-heading) 62%, transparent);
@@ -4455,7 +4482,7 @@ a.news__more-inline:hover {
 }
 
 .kampania__prose {
-  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-family: var(--font-body);
   font-size: clamp(0.92rem, 1.25vw, 1.02rem);
   line-height: 1.7;
   color: var(--ow-text);
@@ -4475,7 +4502,7 @@ a.news__more-inline:hover {
 
 .kampania__h3 {
   margin: 1.75em 0 0.65em;
-  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   font-size: clamp(1.15rem, 1.8vw, 1.35rem);
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -4537,7 +4564,7 @@ a.news__more-inline:hover {
 
 .kampania__gallery-cap {
   margin: 0.4rem 0 0;
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.68rem;
   letter-spacing: 0.03em;
   line-height: 1.35;
@@ -4614,7 +4641,7 @@ a.news__more-inline:hover {
 
 .kampania__event-date {
   margin: 0 0 0.55rem;
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -4624,7 +4651,7 @@ a.news__more-inline:hover {
 
 .kampania__event-text {
   margin: 0;
-  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-family: var(--font-body);
   font-size: clamp(0.88rem, 1.15vw, 0.98rem);
   line-height: 1.6;
   color: var(--ow-text);
@@ -4650,7 +4677,7 @@ a.news__more-inline:hover {
 
 .kampania__axis-links {
   margin: 0.65rem 0 0;
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.78rem;
 }
 
@@ -4677,7 +4704,7 @@ a.news__more-inline:hover {
 }
 
 .kampania__follow-link {
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -4837,7 +4864,7 @@ a.news__more-inline:hover {
 
 .admin-page__lead {
   margin: 0 0 1.5rem;
-  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-family: var(--font-body);
   font-size: clamp(1.02rem, 2vw, 1.12rem);
   line-height: 1.55;
   color: var(--ow-text);
@@ -4861,7 +4888,7 @@ a.news__more-inline:hover {
 
 .admin-kind__label {
   margin: 0 0 1rem;
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -4882,7 +4909,7 @@ a.news__more-inline:hover {
   justify-content: center;
   min-height: 3rem;
   padding: 0.75rem 1.5rem;
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.88rem;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -4920,7 +4947,7 @@ a.news__more-inline:hover {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -4952,7 +4979,7 @@ a.news__more-inline:hover {
 }
 
 .admin-form__file-label {
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.82rem;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -4963,7 +4990,7 @@ a.news__more-inline:hover {
 
 .admin-form__field input,
 .admin-form__field textarea {
-  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-family: var(--font-body);
   font-size: 1.02rem;
   font-weight: 400;
   letter-spacing: 0;
@@ -4994,7 +5021,7 @@ a.news__more-inline:hover {
   display: flex;
   align-items: flex-start;
   gap: 0.55rem;
-  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-family: var(--font-body);
   font-size: 0.95rem;
   line-height: 1.45;
   color: var(--ow-text);
@@ -5017,7 +5044,7 @@ a.news__more-inline:hover {
   justify-content: center;
   min-height: 3rem;
   padding: 0.8rem 1.65rem;
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.88rem;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -5044,7 +5071,7 @@ a.news__more-inline:hover {
 
 .admin-form__msg {
   margin: 0.25rem 0 0;
-  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-family: var(--font-body);
   font-size: 0.95rem;
   line-height: 1.45;
 }
@@ -5074,7 +5101,7 @@ a.news__more-inline:hover {
   min-width: 2.15rem;
   height: 2rem;
   padding: 0 0.55rem;
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -5090,7 +5117,7 @@ a.news__more-inline:hover {
 
 .admin-toolbar__btn--italic {
   font-style: italic;
-  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-family: var(--font-body);
   font-weight: 400;
 }
 
@@ -5120,7 +5147,7 @@ a.news__more-inline:hover {
 
 .legal-page__eyebrow {
   margin: 0 0 1.35rem;
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -5131,7 +5158,7 @@ a.news__more-inline:hover {
 .legal-page__list {
   margin: 0;
   padding: 0 0 0 1.25rem;
-  font-family: var(--font-baskerville), "Libre Baskerville", Georgia, serif;
+  font-family: var(--font-body);
   font-size: clamp(0.98rem, 1.25vw, 1.08rem);
   line-height: 1.7;
   color: var(--ow-text);

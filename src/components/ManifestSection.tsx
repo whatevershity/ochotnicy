@@ -58,7 +58,7 @@ export function ManifestSection() {
         <div className="manifest__grid relative z-10 w-full">
           <div className="manifest__eyebrow manifest__reveal manifest__reveal--eyebrow">
             <Image
-              src="/brand/logo-mark.png"
+              src="/brand/logo.png"
               alt=""
               width={160}
               height={160}
