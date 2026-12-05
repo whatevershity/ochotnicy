@@ -220,16 +220,24 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>("pl");
 
   useEffect(() => {
-    const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved === "pl" || saved === "en") {
-      setLangState(saved);
-      document.documentElement.lang = saved;
+    try {
+      const saved = window.localStorage.getItem(STORAGE_KEY);
+      if (saved === "pl" || saved === "en") {
+        setLangState(saved);
+        document.documentElement.lang = saved;
+      }
+    } catch {
+      /* private mode / blocked storage */
     }
   }, []);
 
   const setLang = useCallback((next: Lang) => {
     setLangState(next);
-    window.localStorage.setItem(STORAGE_KEY, next);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, next);
+    } catch {
+      /* private mode / blocked storage */
+    }
     document.documentElement.lang = next;
   }, []);
 

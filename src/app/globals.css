@@ -1038,28 +1038,12 @@ body:has(.manifest) .site-menu {
   }
 }
 
-body:has(.manifest--anim):not(:has(.manifest.is-ready)) .site-menu {
-  transform: translateY(-100%);
-}
-
-body:has(.manifest.is-ready.manifest--anim) .site-menu {
-  animation: site-menu-down 0.75s cubic-bezier(0.16, 1, 0.3, 1) 3.35s both;
-}
-
-@keyframes site-menu-down {
-  from {
-    transform: translateY(-100%);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
+/* Menu + EN zawsze widoczne — bez chowania poza ekran na czas animacji hero */
 
 @media (prefers-reduced-motion: reduce) {
   .manifest__bg-img,
   .manifest__bg-wash,
-  .manifest__reveal,
-  .site-menu {
+  .manifest__reveal {
     animation: none !important;
     opacity: revert-layer;
     transform: none !important;
@@ -1068,10 +1052,6 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
   .manifest__bg-img {
     opacity: 0.4;
-  }
-
-  .site-menu {
-    transform: translateY(0) !important;
   }
 }
 
