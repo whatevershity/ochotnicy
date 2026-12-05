@@ -1,4 +1,5 @@
 import { connection } from "next/server";
+import { AdminGlossaryForm } from "@/components/AdminGlossaryForm";
 import { AdminPostForm } from "@/components/AdminPostForm";
 import { adminWritesAllowed, isAdminOpenAccess } from "@/lib/admin-auth";
 
@@ -38,6 +39,7 @@ export default async function AdminPage() {
           defaultDate={new Date().toISOString().slice(0, 10)}
           needsPassword={needsPassword}
         />
+        <AdminGlossaryForm />
       </div>
     </main>
   );

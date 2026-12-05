@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
+import { AutoTranslate } from "@/components/AutoTranslate";
 import {
   formatAktualnoscDate,
   hostForExternalHref,
@@ -146,14 +147,16 @@ export function NewsPostCard({
         </time>
         <TitleTag className="news__card-title">
           {external ? (
-            post.title
+            <AutoTranslate text={post.title} />
           ) : (
             <CardLink href={href} external={false}>
-              {post.title}
+              <AutoTranslate text={post.title} />
             </CardLink>
           )}
         </TitleTag>
-        {excerpt ? <p className="news__excerpt">{excerpt}</p> : null}
+        {excerpt ? (
+          <AutoTranslate as="p" className="news__excerpt" text={excerpt} />
+        ) : null}
         {external && host ? (
           <p className="news__more-inline news__more-inline--external">
             {t("news.learnMore")}{" "}

@@ -1,7 +1,9 @@
 import Image from "next/image";
+import { AutoTranslate } from "@/components/AutoTranslate";
 import { LocalizedDate } from "@/components/LocalizedDate";
 import { NewsBackLink, ReadingTimeLabel } from "@/components/NewsBackLink";
 import { SiteFooter } from "@/components/SiteFooter";
+import { TranslatedArticleBody } from "@/components/TranslatedArticleBody";
 import {
   bodyWithoutLead,
   captionForPost,
@@ -37,7 +39,7 @@ export function LongformAktualnosc({ post }: Props) {
       <div className="kampania__inner">
         <header className="kampania__header">
           <p className="news__eyebrow">{category}</p>
-          <h1 className="kampania__title">{post.title}</h1>
+          <AutoTranslate as="h1" className="kampania__title" text={post.title} />
           <p className="post__meta">
             <LocalizedDate iso={post.date} />
             <span className="post__meta-sep" aria-hidden>
@@ -45,7 +47,9 @@ export function LongformAktualnosc({ post }: Props) {
             </span>
             <ReadingTimeLabel minutes={minutes} />
           </p>
-          {lead ? <p className="kampania__lead">{lead}</p> : null}
+          {lead ? (
+            <AutoTranslate as="p" className="kampania__lead" text={lead} />
+          ) : null}
         </header>
 
         {post.image ? (
@@ -62,26 +66,28 @@ export function LongformAktualnosc({ post }: Props) {
                 post.image.startsWith("/api/") || post.image.startsWith("http")
               }
             />
-            <figcaption className="kampania__hero-cap">{caption}</figcaption>
+            <AutoTranslate as="figcaption" className="kampania__hero-cap" text={caption} />
           </figure>
         ) : null}
 
-        {sections.map((section) => (
-          <section
-            key={section.id}
-            className="kampania__section"
-            {...(section.title
-              ? { "aria-labelledby": section.id }
-              : { "aria-label": "Wstęp" })}
-          >
-            {section.title ? (
-              <h2 id={section.id} className="kampania__subtitle">
-                {section.title}
-              </h2>
-            ) : null}
-            <div className="kampania__prose">{section.blocks}</div>
-          </section>
-        ))}
+        <TranslatedArticleBody source={bodyWork} className="kampania__prose">
+          {sections.map((section) => (
+            <section
+              key={section.id}
+              className="kampania__section"
+              {...(section.title
+                ? { "aria-labelledby": section.id }
+                : { "aria-label": "Wstęp" })}
+            >
+              {section.title ? (
+                <h2 id={section.id} className="kampania__subtitle">
+                  {section.title}
+                </h2>
+              ) : null}
+              <div className="kampania__prose">{section.blocks}</div>
+            </section>
+          ))}
+        </TranslatedArticleBody>
 
         {post.gallery && post.gallery.length > 0 ? (
           <div className="kampania__gallery" aria-label="Galeria">
@@ -99,9 +105,11 @@ export function LongformAktualnosc({ post }: Props) {
                   }
                 />
                 {item.caption ? (
-                  <figcaption className="kampania__gallery-cap">
-                    {item.caption}
-                  </figcaption>
+                  <AutoTranslate
+                    as="figcaption"
+                    className="kampania__gallery-cap"
+                    text={item.caption}
+                  />
                 ) : null}
               </figure>
             ))}

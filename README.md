@@ -50,6 +50,11 @@ Bez nich strona działa na treściach z `content/` (Markdown). Panel `/admin` i 
 | `DATABASE_URL` | Postgres (np. Vercel Storage → Neon) |
 | `DATABASE_URL_UNPOOLED` | Migracje (Neon: connection string bez poolera) |
 | `ADMIN_PASSWORD` | Hasło do `/admin` (gdy włączona ochrona) |
+| `DEEPL_AUTH_KEY` | Auto-tłumaczenie PL→EN (DeepL) + słownik wyjątków w `/admin` |
+
+Bez `DEEPL_AUTH_KEY` działa przełącznik EN dla UI (menu, stałe teksty). Treści wpisów zostają po polsku, dopóki nie dodasz klucza DeepL w Vercel → Environment Variables.
+
+Słownik historycznych haseł: `/admin` → sekcja „Słownik tłumaczeń”, albo plik `content/glossary.json`.
 
 Po dodaniu bazy: redeploy — skrypt `npm run build` odpala migracje.
 
