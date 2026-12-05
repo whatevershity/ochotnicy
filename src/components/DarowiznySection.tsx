@@ -54,16 +54,6 @@ export function DarowiznySection() {
             >
               <span className="ow-btn__label">{t("donations.coffeeBtn")}</span>
             </a>
-            <p className="darowizny__coffee-host">
-              <a
-                href={BUY_COFFEE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="news__more-host"
-              >
-                buycoffee.to/ochotnicywolnosci
-              </a>
-            </p>
           </div>
         </aside>
 

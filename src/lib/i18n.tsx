@@ -156,7 +156,7 @@ const en: Dict = {
   "donations.mobileTitle": "Support us!",
   "donations.lead":
     "If you want to support care for the Dąbrowszczacy heritage — archival research, commemorations and the Association’s everyday work — the easiest way is BuyCoffee or a classic bank transfer.",
-  "donations.coffeeBadge": "BuyCoffee.to",
+  "donations.coffeeBadge": "BuyCoffee",
   "donations.coffeeTitle": "Buy us a coffee",
   "donations.coffeeText":
     "Quick one-off online support — no need to copy an account number. Every gift helps sustain research, commemorations and the Association’s work.",
