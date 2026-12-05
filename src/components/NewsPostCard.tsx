@@ -5,8 +5,6 @@ import {
   formatAktualnoscDate,
   hostForExternalHref,
   hrefForAktualnoscCard,
-  isArtykulyKind,
-  labelForKind,
   type Aktualnosc,
 } from "@/lib/aktualnosci";
 
@@ -95,8 +93,6 @@ export function NewsPostCard({
   sizes = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw",
   headingLevel = "h3",
 }: NewsPostCardProps) {
-  const showKindLabel = isArtykulyKind(post.kind);
-  const kindLabel = labelForKind(post.kind);
   const source = (post.excerpt || post.body).replace(/\s+/g, " ").trim();
   const excerpt = shortenNewsExcerpt(source);
   const { href, external } = hrefForAktualnoscCard(post);
@@ -141,13 +137,9 @@ export function NewsPostCard({
     <li id={post.slug} className="news__card">
       <article className="news__card-inner">
         {thumb}
-        {showKindLabel ? (
-          <p className="news__date news__date--kind">{kindLabel}</p>
-        ) : (
-          <time className="news__date" dateTime={post.date}>
-            {formatAktualnoscDate(post.date)}
-          </time>
-        )}
+        <time className="news__date" dateTime={post.date}>
+          {formatAktualnoscDate(post.date)}
+        </time>
         <TitleTag className="news__card-title">
           {external ? (
             post.title

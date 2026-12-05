@@ -2,11 +2,10 @@
 
 import { useRef, useState } from "react";
 
-type EntryKind = "aktualnosc" | "artykul" | "projekt";
+type EntryKind = "aktualnosc" | "projekt";
 
 const KIND_OPTIONS: { id: EntryKind; label: string }[] = [
   { id: "aktualnosc", label: "Aktualność" },
-  { id: "artykul", label: "Artykuł" },
   { id: "projekt", label: "Projekt" },
 ];
 

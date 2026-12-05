@@ -11,7 +11,6 @@ import {
   formatAktualnoscDate,
   getAktualnosc,
   getPagedAktualnosci,
-  isArtykulyKind,
   labelForKind,
   readingTimeMinutes,
   resolvePostLead,
@@ -53,7 +52,6 @@ export default async function AktualnoscPage({ params }: Props) {
   const lead = compactLead(resolvePostLead(post.excerpt, post.body));
   const bodySource = bodyWithoutLead(post.body, lead);
   const minutes = readingTimeMinutes(`${lead}\n${post.body}`);
-  const archiveHash = isArtykulyKind(post.kind) ? "#artykuly" : "#aktualnosci";
   const hasImage = Boolean(post.image);
   const caption = captionForPost(post);
 
@@ -123,10 +121,8 @@ export default async function AktualnoscPage({ params }: Props) {
         ) : null}
 
         <p className="post__back">
-          <Link className="post__back-link" href={`/aktualnosci${archiveHash}`}>
-            {isArtykulyKind(post.kind)
-              ? "Wróć do artykułów"
-              : "Wróć do aktualności"}
+          <Link className="post__back-link" href="/aktualnosci">
+            Wróć do aktualności
           </Link>
         </p>
       </article>

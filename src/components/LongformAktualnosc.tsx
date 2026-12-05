@@ -7,7 +7,6 @@ import {
   compactLead,
   extractLeadingImageCaption,
   formatAktualnoscDate,
-  isArtykulyKind,
   labelForKind,
   readingTimeMinutes,
   resolvePostLead,
@@ -27,7 +26,6 @@ export function LongformAktualnosc({ post }: Props) {
   const bodyWork = bodyWithoutLead(pulled.body, lead);
 
   const minutes = readingTimeMinutes(`${lead}\n${post.body}`);
-  const archiveHash = isArtykulyKind(post.kind) ? "#artykuly" : "#aktualnosci";
   const caption = captionForPost({
     ...post,
     caption: pulled.caption ?? post.caption,
@@ -113,11 +111,9 @@ export function LongformAktualnosc({ post }: Props) {
         <p className="kampania__back">
           <Link
             className="kampania__follow-link kampania__follow-link--ghost"
-            href={`/aktualnosci${archiveHash}`}
+            href="/aktualnosci"
           >
-            {isArtykulyKind(post.kind)
-              ? "Wróć do artykułów"
-              : "Wróć do aktualności"}
+            Wróć do aktualności
           </Link>
         </p>
       </div>
