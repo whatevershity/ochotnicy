@@ -13,6 +13,9 @@ export default function Home() {
       {/* Hero v1 ukryty — plik zostaje w src/components/Hero.tsx */}
       <ManifestSection />
       <DabrowszczacySection />
+      <Reveal delay={40}>
+        <DarowiznySection />
+      </Reveal>
       <Reveal delay={60}>
         <Suspense
           fallback={
@@ -28,9 +31,6 @@ export default function Home() {
       </Reveal>
       <Reveal delay={80}>
         <ProjektySection />
-      </Reveal>
-      <Reveal delay={40}>
-        <DarowiznySection />
       </Reveal>
       <Reveal>
         <SiteFooter />

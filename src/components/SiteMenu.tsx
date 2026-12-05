@@ -16,6 +16,11 @@ const LINKS = [
     tracking: "wide" as const,
   },
   {
+    href: "/historia",
+    label: "Dąbrowszczacy",
+    tracking: "wider" as const,
+  },
+  {
     href: "/#projekty",
     label: "Projekty",
     tracking: "wider" as const,
@@ -24,6 +29,11 @@ const LINKS = [
     href: "/kampania",
     label: "Kampania „Łapy precz…”",
     tracking: "normal" as const,
+  },
+  {
+    href: "/#darowizny",
+    label: "Darowizny",
+    tracking: "wide" as const,
   },
   {
     href: "#kontakt",

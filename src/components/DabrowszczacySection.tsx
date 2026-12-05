@@ -11,37 +11,9 @@ const ASIDE = [
   "Pamięć o ochotnikach Brygad Międzynarodowych, ich odwadze i wartościach, pozostaje dla nas szczególnie ważna wobec narastającego nacjonalizmu, uprzedzeń i nierówności. Wierzymy, że historia Dąbrowszczaków i ich walki „za wolność waszą i naszą” zasługuje na pamięć i pielęgnowanie.",
 ] as const;
 
-const HISTORIA_LEAD =
-  "Dąbrowszczacy to polskie ochotniczki i ochotnicy, którzy w latach 1936–1939 wzięli udział w hiszpańskiej wojnie domowej. Po wybuchu buntu faszystowskich generałów przeciwko Republice Hiszpańskiej do Hiszpanii przybyły dziesiątki tysięcy antyfaszystów z całego świata. Wśród nich znalazło się około 5 tysięcy osób z Polski – jedna z najliczniejszych grup narodowych w Brygadach Międzynarodowych.";
-
-const HISTORIA_BODY = [
-  "Polscy ochotnicy utworzyli własny batalion, a później XIII Brygadę Międzynarodową imienia Jarosława Dąbrowskiego. Od nazwiska patrona zaczęto ich nazywać Dąbrowszczakami. Walczyli w niemal wszystkich najważniejszych bitwach wojny – pod Madrytem, nad Jaramą, pod Brunete czy nad Ebro. Wierzyli, że jeśli padnie Madryt, padnie też Warszawa, i że ich walka jest walką „za wolność waszą i naszą”.",
-  "W szeregach Brygad Międzynarodowych znaleźli się ludzie o różnych poglądach – komuniści, socjaliści, anarchiści, demokraci i inni. Łączyła ich przede wszystkim chęć obrony Republiki przed faszyzmem. Wielu z nich nie mogło później wrócić do Polski, bo władze pozbawiły ich obywatelstwa za udział w wojnie w Hiszpanii.",
-  "Dziś Stowarzyszenie Ochotnicy Wolności przypomina ich historię i postawy, uznając, że pamięć o tych antyfaszystowskich ochotnikach zasługuje na to, by była pielęgnowana i przywracana.",
-] as const;
-
-const HISTORIA_PHOTOS = [
-  {
-    src: "/brand/historia/historia-1.jpg",
-    alt: "Grupa Dąbrowszczaków w terenie",
-  },
-  {
-    src: "/brand/historia/historia-2.jpg",
-    alt: "Uroczystość przy fladze batalionu",
-  },
-  {
-    src: "/brand/historia/historia-3.jpg",
-    alt: "Trzech Dąbrowszczaków z uniesionymi pięściami",
-  },
-  {
-    src: "/brand/historia/historia-4.jpg",
-    alt: "Grupa ochotników na tle wzgórza",
-  },
-] as const;
-
 /**
- * Desktop: asymetryczne „O nas” + granatowa Historia.
- * Mobile: jasny ekran z obrysem + czerwono-jasny split z falą 1:1 jak we wzorze.
+ * „O nas” na stronie głównej.
+ * Sekcja „Kim byli Dąbrowszczacy?” jest na podstronie /historia.
  */
 export function DabrowszczacySection() {
   return (
@@ -83,6 +55,11 @@ export function DabrowszczacySection() {
                   {ASIDE.map((paragraph) => (
                     <p key={paragraph.slice(0, 32)}>{paragraph}</p>
                   ))}
+                  <p className="dabrow__aside-cta">
+                    <Link href="/historia" className="news__more-inline">
+                      Kim byli Dąbrowszczacy?
+                    </Link>
+                  </p>
                 </div>
               </div>
             </div>
@@ -146,82 +123,11 @@ export function DabrowszczacySection() {
               haśle „za wolność waszą i naszą”, pozostaje dla nas ważna i zasługuje
               na pielęgnowanie.
             </p>
-            <Link href="/#projekty" className="ow-btn ow-btn--sweep">
-              <span className="ow-btn__label">NASZE PROJEKTY</span>
+            <Link href="/historia" className="ow-btn ow-btn--sweep">
+              <span className="ow-btn__label">KIM BYLI DĄBROWSZCZACY?</span>
             </Link>
           </div>
         </Reveal>
-      </div>
-
-      <div id="historia">
-        {/* —— Historia desktop: tło zawsze, karta wjeżdża —— */}
-        <div className="historia historia--desktop">
-          <div className="historia__bg" aria-hidden="true">
-            <div className="historia__bg-shade" />
-          </div>
-
-          <Reveal>
-            <div className="historia__inner">
-              <div className="historia__card">
-                <header className="home-head home-head--on-dark">
-                  <div className="home-head__bar">
-                    <h2 id="historia-heading" className="home-head__title">
-                      Kim byli Dąbrowszczacy?
-                    </h2>
-                  </div>
-                </header>
-
-                <div className="historia__stage">
-                  <ul className="historia__photos">
-                    {HISTORIA_PHOTOS.map((photo) => (
-                      <li key={photo.src} className="historia__photo">
-                        <Image
-                          src={photo.src}
-                          alt={photo.alt}
-                          fill
-                          className="historia__photo-img"
-                          sizes="14rem"
-                        />
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="historia__copy">
-                    <div className="historia__copy-inner">
-                      <div className="historia__lead-block">
-                        <p className="historia__label">HISTORIA</p>
-                        <h3 className="historia__lead">{HISTORIA_LEAD}</h3>
-                      </div>
-                      <div className="historia__body">
-                        {HISTORIA_BODY.map((paragraph) => (
-                          <p key={paragraph.slice(0, 40)}>{paragraph}</p>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-
-        {/* —— Historia mobile: czerwone tło zawsze, treść wjeżdża —— */}
-        <div className="historia-m" aria-labelledby="historia-heading-m">
-          <Reveal>
-            <p className="historia-m__eyebrow">Historia</p>
-            <h2 id="historia-heading-m" className="historia-m__title">
-              Kim byli Dąbrowszczacy?
-            </h2>
-            <p className="historia-m__text">{HISTORIA_LEAD}</p>
-            <p className="historia-m__text">{HISTORIA_BODY[0]}</p>
-            <Link
-              href="/aktualnosci#artykuly"
-              className="ow-btn ow-btn--sweep historia-m__btn"
-            >
-              <span className="ow-btn__label">DOWIEDZ SIĘ WIĘCEJ</span>
-            </Link>
-          </Reveal>
-        </div>
       </div>
     </section>
   );

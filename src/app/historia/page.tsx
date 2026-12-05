@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter } from "@/components/SiteFooter";
 
@@ -16,6 +17,25 @@ const BODY = [
   "Dziś Stowarzyszenie Ochotnicy Wolności przypomina ich historię i postawy, uznając, że pamięć o tych antyfaszystowskich ochotnikach zasługuje na to, by była pielęgnowana i przywracana.",
 ] as const;
 
+const PHOTOS = [
+  {
+    src: "/brand/historia/historia-1.jpg",
+    alt: "Grupa Dąbrowszczaków w terenie",
+  },
+  {
+    src: "/brand/historia/historia-2.jpg",
+    alt: "Uroczystość przy fladze batalionu",
+  },
+  {
+    src: "/brand/historia/historia-3.jpg",
+    alt: "Trzech Dąbrowszczaków z uniesionymi pięściami",
+  },
+  {
+    src: "/brand/historia/historia-4.jpg",
+    alt: "Grupa ochotników na tle wzgórza",
+  },
+] as const;
+
 export default function HistoriaPage() {
   return (
     <main className="post-page">
@@ -25,13 +45,31 @@ export default function HistoriaPage() {
           <h1 className="post__title">Kim byli Dąbrowszczacy?</h1>
           <p className="post__lead">{LEAD}</p>
         </header>
+
+        <div className="post__gallery" aria-label="Zdjęcia archiwalne">
+          {PHOTOS.map((photo) => (
+            <figure key={photo.src} className="post__gallery-item">
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                width={900}
+                height={675}
+                className="post__gallery-img"
+                sizes="(max-width: 700px) 94vw, 420px"
+              />
+              <figcaption className="post__gallery-cap">{photo.alt}</figcaption>
+            </figure>
+          ))}
+        </div>
+
         <div className="post__body">
           {BODY.map((p) => (
             <p key={p.slice(0, 40)}>{p}</p>
           ))}
         </div>
+
         <p className="post__back">
-          <Link href="/#historia" className="post__back-link">
+          <Link href="/" className="post__back-link">
             Wróć do strony głównej
           </Link>
         </p>

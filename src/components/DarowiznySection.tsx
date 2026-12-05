@@ -1,9 +1,10 @@
 import Image from "next/image";
 
+const BUY_COFFEE_URL = "https://buycoffee.to/ochotnicywolnosci";
+
 /**
- * Sekcja darowizn — desktop: Darowizny + lead + karta ze zdjęciem;
- * mobile: Wesprzyj nas! + sama karta.
- * Dane ze https://www.ochotnicywolnosci.org/kontakt/
+ * Sekcja darowizn — najpierw BuyCoffee.to, potem przelew.
+ * Profil: https://buycoffee.to/ochotnicywolnosci
  */
 export function DarowiznySection() {
   return (
@@ -24,7 +25,7 @@ export function DarowiznySection() {
         <p className="darowizny__lead">
           Jeśli chcesz wesprzeć opiekę nad dziedzictwem&nbsp;Dąbrowszczaków —
           badania archiwalne, uroczystości i codzienną pracę Stowarzyszenia —
-          możesz przekazać darowiznę przelewem na konto poniżej.
+          najwygodniej zrobisz to przez BuyCoffee albo klasycznym przelewem.
         </p>
 
         <header className="home-head darowizny__head darowizny__head--mobile">
@@ -32,6 +33,41 @@ export function DarowiznySection() {
             <h2 className="home-head__title">Wesprzyj nas!</h2>
           </div>
         </header>
+
+        <aside
+          className="darowizny__coffee"
+          aria-label="Wsparcie przez BuyCoffee"
+        >
+          <div className="darowizny__coffee-copy">
+            <p className="darowizny__badge darowizny__badge--coffee">
+              BuyCoffee.to
+            </p>
+            <h3 className="darowizny__coffee-title">Postaw nam kawę</h3>
+            <p className="darowizny__coffee-text">
+              Szybkie, jednorazowe wsparcie online — bez przepisywania numeru
+              konta. Każda wpłata pomaga utrzymać badania, upamiętnienia i pracę
+              Stowarzyszenia.
+            </p>
+            <a
+              href={BUY_COFFEE_URL}
+              className="ow-btn ow-btn--sweep darowizny__coffee-btn"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span className="ow-btn__label">Wesprzyj na BuyCoffee</span>
+            </a>
+            <p className="darowizny__coffee-host">
+              <a
+                href={BUY_COFFEE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="news__more-host"
+              >
+                buycoffee.to/ochotnicywolnosci
+              </a>
+            </p>
+          </div>
+        </aside>
 
         <aside className="darowizny__card" aria-label="Dane do przelewu">
           <div className="darowizny__card-main">
