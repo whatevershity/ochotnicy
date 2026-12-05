@@ -2468,11 +2468,11 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   }
 }
 
-/* —— Sekcja Projekty (nad aktualnościami) —— */
+/* —— Sekcja Projekty (pas jasny po ciemnych Aktualnościach) —— */
 .projekty {
   position: relative;
   z-index: 1;
-  background: #0f1c2e;
+  background: #fafaf7;
   scroll-margin-top: 2rem;
   overflow: hidden;
 }
@@ -2528,7 +2528,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   aspect-ratio: 3 / 2;
   overflow: hidden;
   background: #e8e8e4;
-  box-shadow: 0 12px 32px rgba(1, 12, 24, 0.35);
+  box-shadow: 0 12px 32px rgba(1, 12, 24, 0.12);
 }
 
 .projekty__feature-img {
@@ -2562,7 +2562,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   max-width: 40rem;
 }
 
-/* Tekst na ciemnym tle — jak w sekcji Dąbrowszczaków */
+/* Tekst na jasnym pasie */
 .projekty__feature-label {
   margin: 0 0 10px;
   font-family: var(--font-body);
@@ -2570,7 +2570,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: color-mix(in srgb, var(--ow-accent) 85%, #fff);
+  color: var(--ow-accent-dark);
 }
 
 .projekty__feature-title {
@@ -2581,7 +2581,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   line-height: 1.15;
   letter-spacing: 0.03em;
   text-transform: uppercase;
-  color: #f5f4f0;
+  color: var(--ow-heading);
   text-wrap: balance;
 }
 
@@ -2590,7 +2590,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   font-family: var(--font-body);
   font-size: clamp(1rem, 1.3vw, 1.12rem);
   line-height: 1.55;
-  color: rgba(245, 244, 240, 0.92);
+  color: var(--ow-text);
   text-wrap: pretty;
 }
 
@@ -2599,7 +2599,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   font-family: var(--font-body);
   font-size: clamp(0.92rem, 1.2vw, 1.02rem);
   line-height: 1.7;
-  color: rgba(245, 244, 240, 0.78);
+  color: var(--ow-text);
 }
 
 .projekty__feature-body p {
@@ -2613,7 +2613,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
 .projekty__feature-body a,
 .projekty__feature-lead a {
-  color: #f5f4f0;
+  color: var(--ow-navy);
   font-weight: 600;
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -2623,7 +2623,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 
 .projekty__feature-body a:hover,
 .projekty__feature-lead a:hover {
-  color: #fff;
+  color: var(--ow-accent);
   text-decoration-color: var(--ow-accent);
 }
 
@@ -2632,11 +2632,11 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 }
 
 .projekty__feature-cta .news__more-inline {
-  color: #f5f4f0;
+  color: var(--ow-navy);
 }
 
 .projekty__feature-cta .news__more-inline:hover {
-  color: color-mix(in srgb, var(--ow-accent) 80%, #fff);
+  color: var(--ow-accent);
 }
 
 .projekty__side {
@@ -2677,7 +2677,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
 }
 
 .projekty__thumb.is-active .projekty__thumb-media {
-  outline: 2px solid rgba(245, 244, 240, 0.88);
+  outline: 2px solid color-mix(in srgb, var(--ow-navy) 55%, transparent);
   outline-offset: 2px;
 }
 
@@ -2688,7 +2688,7 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   aspect-ratio: 4 / 3;
   overflow: hidden;
   background: #e8e8e4;
-  box-shadow: 0 8px 22px rgba(1, 12, 24, 0.3);
+  box-shadow: 0 8px 22px rgba(1, 12, 24, 0.12);
 }
 
 .projekty__thumb-img {
@@ -2708,14 +2708,14 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   font-size: clamp(1.05rem, 1.4vw, 1.2rem);
   font-weight: 700;
   line-height: 1.2;
-  color: #f5f4f0;
+  color: var(--ow-heading);
 }
 
 .projekty__thumb-teaser {
   font-family: var(--font-body);
   font-size: 0.82rem;
   line-height: 1.45;
-  color: rgba(245, 244, 240, 0.72);
+  color: var(--ow-muted);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2966,12 +2966,13 @@ body:has(.manifest.is-ready.manifest--anim) .site-menu {
   }
 }
 
-/* —— Sekcja 4: aktualności — 8 kart, 4 w rzędzie (+ stały artykuł w 3. kol.) —— */
+/* —— Sekcja 4: aktualności — ciemny pas (po jasnych darowiznach) —— */
 .news {
   position: relative;
   z-index: 1;
-  background: #fafaf7;
+  background: #0f1c2e;
   scroll-margin-top: 2rem;
+  color: #f5f4f0;
 }
 
 .news__inner,
@@ -3267,7 +3268,7 @@ a.news__more-inline:hover {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid color-mix(in srgb, var(--ow-navy) 18%, transparent);
+  border-top: 1px solid rgba(245, 244, 240, 0.22);
 }
 
 .news__row {
@@ -3276,7 +3277,7 @@ a.news__more-inline:hover {
   gap: 1rem 1.15rem;
   align-items: center;
   padding: 1.25rem 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--ow-navy) 18%, transparent);
+  border-bottom: 1px solid rgba(245, 244, 240, 0.22);
 }
 
 .news__row-copy {
@@ -3297,7 +3298,7 @@ a.news__more-inline:hover {
   line-height: 1.2;
   letter-spacing: 0.01em;
   text-transform: none;
-  color: var(--ow-heading);
+  color: #f5f4f0;
   text-wrap: balance;
 }
 
@@ -3307,7 +3308,7 @@ a.news__more-inline:hover {
 }
 
 .news__row-title a:hover {
-  color: var(--ow-accent-dark);
+  color: color-mix(in srgb, var(--ow-accent) 80%, #fff);
 }
 
 .news__row-more {
@@ -3317,14 +3318,14 @@ a.news__more-inline:hover {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   text-decoration: none;
-  color: var(--ow-navy);
+  color: rgba(245, 244, 240, 0.88);
 }
 
 .news__row-more--external {
   margin: 0;
   text-transform: none;
   letter-spacing: 0.03em;
-  color: var(--ow-muted, #5c5c58);
+  color: rgba(245, 244, 240, 0.72);
 }
 
 .news__row-more--external::after {
@@ -3339,12 +3340,16 @@ a.news__more-inline:hover {
 
 .news__row-more:hover,
 .news__row-more:focus-visible {
-  color: var(--ow-accent-dark);
+  color: color-mix(in srgb, var(--ow-accent) 80%, #fff);
 }
 
 .news__row-more--external:hover,
 .news__row-more--external:focus-visible {
-  color: var(--ow-muted, #5c5c58);
+  color: #f5f4f0;
+}
+
+.news__row-more--external .news__more-host {
+  color: #f5f4f0;
 }
 
 .news__row-more:hover::after,
@@ -3423,7 +3428,7 @@ a.news__more-inline:hover {
   letter-spacing: 0.03em;
   text-transform: uppercase;
   text-decoration: none;
-  color: var(--ow-navy);
+  color: #f5f4f0;
   transition: color 0.25s ease;
 }
 
@@ -3434,7 +3439,19 @@ a.news__more-inline:hover {
 }
 
 .news__more-link:hover {
-  color: var(--ow-accent-dark);
+  color: color-mix(in srgb, var(--ow-accent) 80%, #fff);
+}
+
+/* Przycisk „ZOBACZ WIĘCEJ” na ciemnym pasie */
+.news .ow-btn--sweep {
+  border-color: #f5f4f0;
+  color: #f5f4f0;
+}
+
+.news .ow-btn--sweep:hover,
+.news .ow-btn--sweep:focus-visible {
+  border-color: #fff;
+  color: #fff;
 }
 
 .news__more-link:hover::after {
@@ -3455,7 +3472,12 @@ a.news__more-inline:hover {
 .news__empty {
   margin: 0;
   font-family: var(--font-body);
-  color: var(--ow-text);
+  color: rgba(245, 244, 240, 0.82);
+}
+
+/* Karty zostają jasne na ciemnym pasie */
+.news .news__card-inner {
+  box-shadow: 0 10px 28px rgba(1, 12, 24, 0.28);
 }
 
 /* —— Sekcja Darowizny (pod aktualnościami) —— */

@@ -153,7 +153,7 @@ export function ProjektySection() {
   return (
     <section id="projekty" aria-labelledby="projekty-heading" className="projekty">
       <div className="projekty__inner">
-        <header className="home-head home-head--on-dark projekty__head--desktop">
+        <header className="home-head projekty__head--desktop">
           <div className="home-head__bar">
             <h2 id="projekty-heading" className="home-head__title">
               {t("projects.title")}

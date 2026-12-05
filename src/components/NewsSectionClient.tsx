@@ -115,7 +115,7 @@ export function NewsSectionClient({
     >
       <div className="news__inner">
         <div className="news__desktop">
-          <header className="home-head">
+          <header className="home-head home-head--on-dark">
             <div className="home-head__bar">
               <h2 id="news-heading" className="home-head__title">
                 {t("news.title")}
@@ -132,7 +132,7 @@ export function NewsSectionClient({
 
         <div className="news__mobile">
           <section className="news__block" aria-labelledby="news-mobile-akt">
-            <header className="home-head">
+            <header className="home-head home-head--on-dark">
               <div className="home-head__bar">
                 <h2 id="news-mobile-akt" className="home-head__title">
                   {t("news.title")}
