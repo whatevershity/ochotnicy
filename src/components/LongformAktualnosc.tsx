@@ -1,12 +1,12 @@
 import Image from "next/image";
-import Link from "next/link";
+import { LocalizedDate } from "@/components/LocalizedDate";
+import { NewsBackLink, ReadingTimeLabel } from "@/components/NewsBackLink";
 import { SiteFooter } from "@/components/SiteFooter";
 import {
   bodyWithoutLead,
   captionForPost,
   compactLead,
   extractLeadingImageCaption,
-  formatAktualnoscDate,
   labelForKind,
   readingTimeMinutes,
   resolvePostLead,
@@ -39,11 +39,11 @@ export function LongformAktualnosc({ post }: Props) {
           <p className="news__eyebrow">{category}</p>
           <h1 className="kampania__title">{post.title}</h1>
           <p className="post__meta">
-            <time dateTime={post.date}>{formatAktualnoscDate(post.date)}</time>
+            <LocalizedDate iso={post.date} />
             <span className="post__meta-sep" aria-hidden>
               ·
             </span>
-            <span>{minutes} min czytania</span>
+            <ReadingTimeLabel minutes={minutes} />
           </p>
           {lead ? <p className="kampania__lead">{lead}</p> : null}
         </header>
@@ -108,14 +108,7 @@ export function LongformAktualnosc({ post }: Props) {
           </div>
         ) : null}
 
-        <p className="kampania__back">
-          <Link
-            className="kampania__follow-link kampania__follow-link--ghost"
-            href="/aktualnosci"
-          >
-            Wróć do aktualności
-          </Link>
-        </p>
+        <NewsBackLink />
       </div>
       <SiteFooter />
     </main>

@@ -2,14 +2,14 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { useI18n } from "@/lib/i18n";
 
 /**
  * Sekcja centralna — pełny viewport, kompozycja na środku.
  * Wejście: zoom tła (jak W1) + mask reveal napisów.
- * Tło jest rodzeństwem sekcji (w main), żeby overflow-x-clip nie ucinał dołu.
- * Menu jest w layoutcie (SiteMenu).
  */
 export function ManifestSection() {
+  const { t } = useI18n();
   const [animating, setAnimating] = useState(false);
   const [ready, setReady] = useState(false);
 
@@ -20,8 +20,8 @@ export function ManifestSection() {
       return;
     }
     setAnimating(true);
-    const t = window.setTimeout(() => setReady(true), 40);
-    return () => window.clearTimeout(t);
+    const timer = window.setTimeout(() => setReady(true), 40);
+    return () => window.clearTimeout(timer);
   }, []);
 
   const animClass = [
@@ -33,8 +33,10 @@ export function ManifestSection() {
 
   return (
     <>
-      {/* W main: nie w h-[100svh], żeby dół z maską wchodził w sekcję 2 */}
-      <div className={["manifest__bg", animClass].filter(Boolean).join(" ")} aria-hidden>
+      <div
+        className={["manifest__bg", animClass].filter(Boolean).join(" ")}
+        aria-hidden
+      >
         <Image
           src="/brand/manifest-bg-march.jpg"
           alt=""
@@ -66,23 +68,22 @@ export function ManifestSection() {
               aria-hidden
             />
             <p className="manifest__eyebrow-text relative z-10">
-              Upowszechnianie wiedzy historycznej
+              {t("hero.eyebrow")}
             </p>
           </div>
 
           <h1 id="manifest-heading" className="manifest__title">
             <span className="manifest__reveal manifest__reveal--title-a block">
-              Stowarzyszenie
+              {t("hero.titleA")}
             </span>
             <span className="manifest__title-line manifest__reveal manifest__reveal--title-b block">
-              <span className="manifest__title-word">Ochotnicy</span>
-              <span className="manifest__title-word">Wolności</span>
+              <span className="manifest__title-word">{t("hero.titleB1")}</span>
+              <span className="manifest__title-word">{t("hero.titleB2")}</span>
             </span>
           </h1>
 
           <p className="manifest__lead manifest__reveal manifest__reveal--lead">
-            Przywracamy pamięć o osobach, organizacjach i ruchach, które zostały
-            pominięte lub wyparte z głównego nurtu narracji historycznej.
+            {t("hero.lead")}
           </p>
         </div>
       </section>

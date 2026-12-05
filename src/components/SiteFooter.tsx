@@ -1,17 +1,11 @@
+"use client";
+
+import { useMemo } from "react";
+import { useI18n } from "@/lib/i18n";
+
 /**
  * Stopka: Nawigacja (+ Admin) | Kontakt.
- * Na mobile (≤900px) zostaje sam blok Kontakt.
  */
-
-const NAV = [
-  { href: "/#dabrowszczacy", label: "O nas" },
-  { href: "/aktualnosci", label: "Aktualności" },
-  { href: "/historia", label: "Dąbrowszczacy" },
-  { href: "/#projekty", label: "Projekty" },
-  { href: "/kampania", label: "„Łapy precz…”" },
-  { href: "/#darowizny", label: "Darowizny" },
-  { href: "#kontakt", label: "Kontakt" },
-] as const;
 
 const MEDIA = [
   {
@@ -65,6 +59,20 @@ function MediaIcon({ name }: { name: (typeof MEDIA)[number]["icon"] }) {
 }
 
 export function SiteFooter() {
+  const { t } = useI18n();
+  const nav = useMemo(
+    () => [
+      { href: "/#dabrowszczacy", label: t("footer.about") },
+      { href: "/aktualnosci", label: t("nav.news") },
+      { href: "/historia", label: t("nav.dabrowszczacy") },
+      { href: "/#projekty", label: t("nav.projects") },
+      { href: "/kampania", label: t("footer.campaign") },
+      { href: "/#darowizny", label: t("nav.donations") },
+      { href: "#kontakt", label: t("nav.contact") },
+    ],
+    [t],
+  );
+
   return (
     <footer
       id="kontakt"
@@ -74,9 +82,9 @@ export function SiteFooter() {
       <div className="site-footer__inner">
         <div className="site-footer__layout site-footer__layout--compact">
           <div className="site-footer__col">
-            <p className="site-footer__col-name">Nawigacja</p>
+            <p className="site-footer__col-name">{t("footer.nav")}</p>
             <ul className="site-footer__links">
-              {NAV.map((item) => (
+              {nav.map((item) => (
                 <li key={item.href}>
                   <a href={item.href}>{item.label}</a>
                 </li>
@@ -84,11 +92,11 @@ export function SiteFooter() {
             </ul>
 
             <p className="site-footer__col-name site-footer__col-name--stack">
-              Admin
+              {t("footer.admin")}
             </p>
             <ul className="site-footer__links">
               <li>
-                <a href="/admin">Dodaj wpis</a>
+                <a href="/admin">{t("footer.addPost")}</a>
               </li>
             </ul>
           </div>
@@ -98,7 +106,9 @@ export function SiteFooter() {
           <div className="site-footer__contact site-footer__col--wide">
             <h2 id="kontakt-heading" className="site-footer__contact-title">
               <span className="site-footer__kontakt-mark" aria-hidden />
-              <span className="site-footer__kontakt-label">Kontakt</span>
+              <span className="site-footer__kontakt-label">
+                {t("footer.contact")}
+              </span>
             </h2>
 
             <div className="site-footer__contact-body">
@@ -138,7 +148,7 @@ export function SiteFooter() {
 
             <div className="site-footer__legal">
               <a className="site-footer__legal-link" href="/polityka-prywatnosci">
-                Polityka prywatności
+                {t("footer.privacy")}
               </a>
             </div>
           </div>

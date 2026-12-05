@@ -2,53 +2,16 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { sql } from "@/lib/db";
+import type { Aktualnosc, AktualnoscKind, GalleryItem } from "@/lib/aktualnosci-shared";
 
-export type AktualnoscKind =
-  | "aktualnosc"
-  | "artykul"
-  | "historia"
-  | "recenzja";
-
-export type GalleryItem = {
-  src: string;
-  caption?: string;
-};
-
-export type Aktualnosc = {
-  slug: string;
-  title: string;
-  date: string; // ISO YYYY-MM-DD
-  excerpt: string;
-  image: string; // ścieżka w /public lub /api/media/...
-  /** Prawdziwy podpis pod zdjęciem hero (archiwum), jeśli znany */
-  caption?: string;
-  /** Dodatkowe zdjęcia galerii (po hero / treści) */
-  gallery?: GalleryItem[];
-  source?: string;
-  kind: AktualnoscKind;
-  listOnly: boolean;
-  body: string;
-  /** wpis z formularza /admin (baza), nie z Markdowna */
-  fromDb?: boolean;
-};
-
-/** Wpisy w tabie „Artykuły” (artykuł / historia / recenzja). */
-export function isArtykulyKind(kind: AktualnoscKind): boolean {
-  return kind === "artykul" || kind === "historia" || kind === "recenzja";
-}
-
-export function labelForKind(kind: AktualnoscKind): string {
-  switch (kind) {
-    case "artykul":
-      return "Artykuł";
-    case "historia":
-      return "Historia";
-    case "recenzja":
-      return "Recenzja";
-    default:
-      return "Aktualność";
-  }
-}
+export type { Aktualnosc, AktualnoscKind, GalleryItem } from "@/lib/aktualnosci-shared";
+export {
+  formatAktualnoscDate,
+  hostForExternalHref,
+  hrefForAktualnoscCard,
+  isArtykulyKind,
+  labelForKind,
+} from "@/lib/aktualnosci-shared";
 
 /** Przybliżony czas czytania (PL ≈ 180 słów/min). */
 export function readingTimeMinutes(text: string): number {
@@ -212,38 +175,6 @@ export function bodyWithoutLead(body: string, lead: string): string {
   }
 
   return out.join("\n\n").trim();
-}
-
-/**
- * Link karty: pełny wpis albo zewnętrzne `source` / link z treści (listOnly).
- */
-export function hrefForAktualnoscCard(
-  post: Pick<Aktualnosc, "slug" | "body" | "source" | "listOnly">,
-): { href: string; external: boolean } {
-  if (!post.listOnly) {
-    return { href: `/aktualnosci/${post.slug}`, external: false };
-  }
-
-  const fromBody = post.body.match(/\[[^\]]+\]\((https?:\/\/[^)\s]+)\)/);
-  if (fromBody?.[1]) {
-    return { href: fromBody[1], external: true };
-  }
-
-  const source = (post.source ?? "").trim();
-  if (/^https?:\/\//i.test(source)) {
-    return { href: source, external: true };
-  }
-
-  return { href: `/aktualnosci#${post.slug}`, external: false };
-}
-
-/** Domena do CTA zewnętrznego („Dowiedz się więcej: domena” — link tylko na domenę). */
-export function hostForExternalHref(href: string): string {
-  try {
-    return new URL(href).hostname.replace(/^www\./i, "") || href;
-  } catch {
-    return href;
-  }
 }
 
 /** Krótki podpis pod zdjęciem hero — najpierw prawdziwy z treści/frontmatter. */
@@ -480,10 +411,6 @@ export async function getAktualnosc(slug: string): Promise<Aktualnosc | null> {
 export async function slugExists(slug: string): Promise<boolean> {
   const posts = await getAllAktualnosci();
   return posts.some((p) => p.slug === slug);
-}
-
-export function formatAktualnoscDate(iso: string): string {
-  return formatDatePl(iso);
 }
 
 export function layoutForIndex(index: number): AktualnoscLayout {

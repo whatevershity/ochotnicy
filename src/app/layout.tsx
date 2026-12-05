@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Montserrat } from "next/font/google";
+import { LanguageProvider } from "@/components/LanguageProvider";
 import { SiteMenu } from "@/components/SiteMenu";
 import "./globals.css";
 
@@ -20,8 +21,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="pl" className={`${montserrat.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col bg-white font-sans text-[var(--ow-text)]">
-        <SiteMenu />
-        {children}
+        <LanguageProvider>
+          <SiteMenu />
+          {children}
+        </LanguageProvider>
       </body>
     </html>
   );

@@ -9,6 +9,7 @@ import {
   PROJEKTY_DEFAULT_ID,
   type Projekt,
 } from "@/lib/projekty";
+import { useI18n } from "@/lib/i18n";
 import { renderInlineMarkdown } from "@/lib/simple-markdown";
 
 function ProjectMedia({
@@ -130,6 +131,7 @@ function ThumbCard({
  * Mobile: jasne pigułki jak Cool Cat (tytuł + teaser) → podstrona.
  */
 export function ProjektySection() {
+  const { t } = useI18n();
   const [activeId, setActiveId] = useState<string>(PROJEKTY_DEFAULT_ID);
   const [fade, setFade] = useState(true);
 
@@ -154,7 +156,7 @@ export function ProjektySection() {
         <header className="home-head home-head--on-dark projekty__head--desktop">
           <div className="home-head__bar">
             <h2 id="projekty-heading" className="home-head__title">
-              Nasze projekty
+              {t("projects.title")}
             </h2>
           </div>
         </header>
@@ -185,7 +187,7 @@ export function ProjektySection() {
       <div className="projekty-m">
         <header className="home-head">
           <div className="home-head__bar">
-            <h2 className="home-head__title">Nasze projekty</h2>
+            <h2 className="home-head__title">{t("projects.title")}</h2>
           </div>
         </header>
         <ul className="projekty-m__rows" aria-label="Lista projektów">

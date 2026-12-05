@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
@@ -6,7 +8,8 @@ import {
   hostForExternalHref,
   hrefForAktualnoscCard,
   type Aktualnosc,
-} from "@/lib/aktualnosci";
+} from "@/lib/aktualnosci-shared";
+import { useI18n } from "@/lib/i18n";
 
 /**
  * Długość opisu jak na karcie stałego artykułu (Dąbrowszczacy…)
@@ -93,6 +96,7 @@ export function NewsPostCard({
   sizes = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw",
   headingLevel = "h3",
 }: NewsPostCardProps) {
+  const { lang, t } = useI18n();
   const source = (post.excerpt || post.body).replace(/\s+/g, " ").trim();
   const excerpt = shortenNewsExcerpt(source);
   const { href, external } = hrefForAktualnoscCard(post);
@@ -138,7 +142,7 @@ export function NewsPostCard({
       <article className="news__card-inner">
         {thumb}
         <time className="news__date" dateTime={post.date}>
-          {formatAktualnoscDate(post.date)}
+          {formatAktualnoscDate(post.date, lang)}
         </time>
         <TitleTag className="news__card-title">
           {external ? (
@@ -152,7 +156,7 @@ export function NewsPostCard({
         {excerpt ? <p className="news__excerpt">{excerpt}</p> : null}
         {external && host ? (
           <p className="news__more-inline news__more-inline--external">
-            Dowiedz się więcej:{" "}
+            {t("news.learnMore")}{" "}
             <a
               href={href}
               className="news__more-host"
@@ -164,7 +168,7 @@ export function NewsPostCard({
           </p>
         ) : (
           <CardLink href={href} external={false} className="news__more-inline">
-            czytaj dalej
+            {t("news.readMore")}
           </CardLink>
         )}
       </article>

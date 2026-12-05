@@ -1,53 +1,50 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import { LangToggle } from "@/components/LangToggle";
-
-const LINKS = [
-  {
-    href: "/",
-    label: "Strona główna",
-    tracking: "wide" as const,
-  },
-  {
-    href: "/aktualnosci",
-    label: "Aktualności",
-    // Krótszy napis — większy tracking, żeby zajął całą szerokość jak Kampania
-    tracking: "wide" as const,
-  },
-  {
-    href: "/historia",
-    label: "Dąbrowszczacy",
-    tracking: "wider" as const,
-  },
-  {
-    href: "/#projekty",
-    label: "Projekty",
-    tracking: "wider" as const,
-  },
-  {
-    href: "/kampania",
-    label: "Kampania „Łapy precz…”",
-    tracking: "normal" as const,
-  },
-  {
-    href: "/#darowizny",
-    label: "Darowizny",
-    tracking: "wide" as const,
-  },
-  {
-    href: "#kontakt",
-    label: "Kontakt",
-    tracking: "wider" as const,
-  },
-] as const;
+import { useI18n } from "@/lib/i18n";
 
 /**
  * Górne menu — na desktopie pasek, na mobile hamburger.
  */
 export function SiteMenu() {
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const panelId = useId();
+
+  const links = useMemo(
+    () =>
+      [
+        { href: "/", label: t("nav.home"), tracking: "wide" as const },
+        { href: "/aktualnosci", label: t("nav.news"), tracking: "wide" as const },
+        {
+          href: "/historia",
+          label: t("nav.dabrowszczacy"),
+          tracking: "wider" as const,
+        },
+        {
+          href: "/#projekty",
+          label: t("nav.projects"),
+          tracking: "wider" as const,
+        },
+        {
+          href: "/kampania",
+          label: t("nav.campaign"),
+          tracking: "normal" as const,
+        },
+        {
+          href: "/#darowizny",
+          label: t("nav.donations"),
+          tracking: "wide" as const,
+        },
+        {
+          href: "#kontakt",
+          label: t("nav.contact"),
+          tracking: "wider" as const,
+        },
+      ] as const,
+    [t],
+  );
 
   useEffect(() => {
     if (!open) return;
@@ -73,12 +70,12 @@ export function SiteMenu() {
   return (
     <nav
       className={`site-menu${open ? " is-open" : ""}`}
-      aria-label="Menu główne"
+      aria-label={t("footer.nav")}
     >
       <div className="site-menu__bar">
         <div className="site-menu__desktop">
           <div className="site-menu__left">
-            {LINKS.slice(0, -1).map((item) =>
+            {links.slice(0, -1).map((item) =>
               item.href === "/" ? (
                 <a
                   key={item.href}
@@ -95,8 +92,8 @@ export function SiteMenu() {
             )}
           </div>
           <div className="site-menu__right">
-            <a className="site-menu__link" href={LINKS[LINKS.length - 1].href}>
-              {LINKS[LINKS.length - 1].label}
+            <a className="site-menu__link" href={links[links.length - 1].href}>
+              {links[links.length - 1].label}
             </a>
             <LangToggle />
           </div>
@@ -109,7 +106,7 @@ export function SiteMenu() {
             className="ow-btn ow-btn--sweep site-menu__burger"
             aria-expanded={open}
             aria-controls={panelId}
-            aria-label={open ? "Zamknij menu" : "Otwórz menu"}
+            aria-label={open ? t("nav.closeMenu") : t("nav.openMenu")}
             onClick={() => setOpen((v) => !v)}
           >
             <span className="ow-btn__label site-menu__burger-icon" aria-hidden>
@@ -124,15 +121,15 @@ export function SiteMenu() {
       <button
         type="button"
         className="site-menu__scrim"
-        aria-label="Zamknij menu"
+        aria-label={t("nav.closeMenuScrim")}
         tabIndex={open ? 0 : -1}
         hidden={!open}
         onClick={() => setOpen(false)}
       />
 
       <div id={panelId} className="site-menu__panel" hidden={!open}>
-        <ul className="site-menu__panel-list" aria-label="Menu">
-          {LINKS.map((item) => (
+        <ul className="site-menu__panel-list" aria-label={t("footer.nav")}>
+          {links.map((item) => (
             <li key={item.href}>
               <a
                 href={item.href}
