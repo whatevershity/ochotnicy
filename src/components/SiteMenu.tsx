@@ -15,8 +15,13 @@ export function SiteMenu() {
   const links = useMemo(
     () =>
       [
+        // Kotwice na home; osobne podstrony tylko: historia + kampania
         { href: "/", label: t("nav.home"), tracking: "wide" as const },
-        { href: "/aktualnosci", label: t("nav.news"), tracking: "wide" as const },
+        {
+          href: "/#aktualnosci",
+          label: t("nav.news"),
+          tracking: "wide" as const,
+        },
         {
           href: "/historia",
           label: t("nav.dabrowszczacy"),
@@ -38,7 +43,7 @@ export function SiteMenu() {
           tracking: "wide" as const,
         },
         {
-          href: "#kontakt",
+          href: "/#kontakt",
           label: t("nav.contact"),
           tracking: "wider" as const,
         },

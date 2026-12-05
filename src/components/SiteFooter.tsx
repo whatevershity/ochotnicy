@@ -63,12 +63,12 @@ export function SiteFooter() {
   const nav = useMemo(
     () => [
       { href: "/#dabrowszczacy", label: t("footer.about") },
-      { href: "/aktualnosci", label: t("nav.news") },
+      { href: "/#aktualnosci", label: t("nav.news") },
       { href: "/historia", label: t("nav.dabrowszczacy") },
       { href: "/#projekty", label: t("nav.projects") },
       { href: "/kampania", label: t("footer.campaign") },
       { href: "/#darowizny", label: t("nav.donations") },
-      { href: "#kontakt", label: t("nav.contact") },
+      { href: "/#kontakt", label: t("nav.contact") },
     ],
     [t],
   );
